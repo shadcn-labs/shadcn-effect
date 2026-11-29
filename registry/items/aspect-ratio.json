@@ -1,0 +1,17 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "Displays content within a desired ratio.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/aspect-ratio.ts"
+  ],
+  "examples": [
+    {
+      "name": "aspect-ratio-demo",
+      "title": "Demo"
+    }
+  ]
+}

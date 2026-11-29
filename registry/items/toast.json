@@ -1,0 +1,9 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "Generates toast notifications. The same component as Sonner: both are the kit's ToastProvider.",
+  "kit": "Toast",
+  "registryDependencies": ["utils"],
+  "files": ["ui/sonner.ts"],
+  "examples": [{ "name": "toast-demo", "title": "Demo" }]
+}

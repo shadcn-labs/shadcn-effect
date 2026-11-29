@@ -1,0 +1,19 @@
+{
+  "name": "trace",
+  "title": "Trace",
+  "description": "The steps an agent took, with collapsible details and status.",
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "collapsible"
+  ],
+  "files": [
+    "ui/trace.ts"
+  ],
+  "examples": [
+    {
+      "name": "trace-demo",
+      "title": "Demo"
+    }
+  ]
+}

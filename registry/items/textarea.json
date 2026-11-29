@@ -1,0 +1,33 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "Displays a form textarea or a component that looks like a textarea.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/textarea.ts"
+  ],
+  "examples": [
+    {
+      "name": "textarea-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "textarea-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "textarea-with-button",
+      "title": "With Button"
+    },
+    {
+      "name": "textarea-with-label",
+      "title": "With Label"
+    },
+    {
+      "name": "textarea-with-text",
+      "title": "With Text"
+    }
+  ]
+}

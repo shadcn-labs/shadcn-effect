@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-01",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 01",
+  "description": "A simple sidebar with navigation grouped by section.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-01.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

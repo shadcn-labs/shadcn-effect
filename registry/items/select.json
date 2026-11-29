@@ -1,0 +1,26 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "Displays a list of options for the user to pick from—triggered by a button.",
+  "kit": "Select",
+  "dependencies": [
+    "lucide"
+  ],
+  "registryDependencies": [
+    "utils",
+    "icon"
+  ],
+  "files": [
+    "ui/select.ts"
+  ],
+  "examples": [
+    {
+      "name": "select-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "select-scrollable",
+      "title": "Scrollable"
+    }
+  ]
+}

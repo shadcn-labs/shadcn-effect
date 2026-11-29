@@ -1,0 +1,35 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A date field component that allows users to enter and edit date.",
+  "kit": "Calendar",
+  "dependencies": [
+    "lucide"
+  ],
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "button"
+  ],
+  "files": [
+    "ui/calendar.ts"
+  ],
+  "examples": [
+    {
+      "name": "calendar-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "calendar-range",
+      "title": "Range Calendar"
+    },
+    {
+      "name": "calendar-multiple-months",
+      "title": "Multiple Months"
+    },
+    {
+      "name": "calendar-unavailable",
+      "title": "Unavailable Days"
+    }
+  ]
+}

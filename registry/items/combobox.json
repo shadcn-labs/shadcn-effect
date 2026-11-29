@@ -1,0 +1,22 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Autocomplete input and command palette with a list of suggestions.",
+  "kit": "Combobox",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/combobox.ts"
+  ],
+  "examples": [
+    {
+      "name": "combobox-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "combobox-multiple",
+      "title": "Multiple"
+    }
+  ]
+}

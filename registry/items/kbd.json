@@ -1,0 +1,25 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "Used to display textual user input from keyboard.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/kbd.ts"
+  ],
+  "examples": [
+    {
+      "name": "kbd-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "kbd-button",
+      "title": "Button"
+    },
+    {
+      "name": "kbd-group",
+      "title": "Group"
+    }
+  ]
+}

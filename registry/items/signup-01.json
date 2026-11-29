@@ -1,0 +1,13 @@
+{
+  "name": "signup-01",
+  "type": "registry:block",
+  "category": "signup",
+  "title": "Signup 01",
+  "description": "A simple signup form.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/signup-01.ts",
+    "blocks/shared/auth.ts"
+  ],
+  "examples": []
+}

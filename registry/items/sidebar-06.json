@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-06",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 06",
+  "description": "A sidebar with submenus as dropdowns.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-06.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

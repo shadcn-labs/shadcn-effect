@@ -1,0 +1,29 @@
+{
+  "name": "empty",
+  "title": "Empty",
+  "description": "Use the Empty component to display an empty state.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/empty.ts"
+  ],
+  "examples": [
+    {
+      "name": "empty-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "empty-avatar",
+      "title": "Avatar"
+    },
+    {
+      "name": "empty-background",
+      "title": "Background"
+    },
+    {
+      "name": "empty-outline",
+      "title": "Outline"
+    }
+  ]
+}

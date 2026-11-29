@@ -1,0 +1,13 @@
+{
+  "name": "login-03",
+  "type": "registry:block",
+  "category": "login",
+  "title": "Login 03",
+  "description": "A login page with a muted background color.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/login-03.ts",
+    "blocks/shared/auth.ts"
+  ],
+  "examples": []
+}

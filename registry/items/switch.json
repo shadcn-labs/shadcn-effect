@@ -1,0 +1,26 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "A control that allows the user to toggle between checked and not checked.",
+  "kit": "Switch",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/switch.ts"
+  ],
+  "examples": [
+    {
+      "name": "switch-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "switch-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "switch-size",
+      "title": "Size"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Use to show a placeholder while content is loading.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/skeleton.ts"
+  ],
+  "examples": [
+    {
+      "name": "skeleton-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "skeleton-card",
+      "title": "Card"
+    }
+  ]
+}

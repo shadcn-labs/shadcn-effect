@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-08",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 08",
+  "description": "An inset sidebar with secondary navigation.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-08.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

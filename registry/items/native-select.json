@@ -1,0 +1,21 @@
+{
+  "name": "native-select",
+  "title": "Native Select",
+  "description": "A styled native HTML select element with consistent design system integration.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/native-select.ts"
+  ],
+  "examples": [
+    {
+      "name": "native-select-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "native-select-groups",
+      "title": "Groups"
+    }
+  ]
+}

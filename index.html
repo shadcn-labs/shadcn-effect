@@ -1,0 +1,38 @@
+<!doctype html>
+<html class="style-nova">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/src/styles.css" rel="stylesheet" />
+    <!--
+      The mode, and the design system picked on the Create page, are applied
+      before the first paint, so the page never flashes another theme.
+      src/design/design.ts writes the same localStorage key.
+    -->
+    <script>
+      try {
+        const html = document.documentElement
+        const mode = localStorage.getItem("theme")
+        if (mode === "dark" || (mode === null && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          html.classList.add("dark")
+        }
+        const design = JSON.parse(localStorage.getItem("shadcn-effect:design") || "null")
+        if (design) {
+          html.classList.remove("style-nova")
+          html.classList.add(design.className)
+          for (const name in design.attributes) html.setAttribute(name, design.attributes[name])
+          const style = document.createElement("style")
+          style.id = "design-theme"
+          style.textContent = design.css
+          document.head.append(style)
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "description": "Displays a callout for user attention.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/alert.ts"
+  ],
+  "examples": [
+    {
+      "name": "alert-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "alert-destructive",
+      "title": "Destructive"
+    }
+  ]
+}

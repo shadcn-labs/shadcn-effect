@@ -1,0 +1,22 @@
+{
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "An opinionated toast component.",
+  "kit": "Toast",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/sonner.ts"
+  ],
+  "examples": [
+    {
+      "name": "sonner-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "sonner-types",
+      "title": "Types"
+    }
+  ]
+}

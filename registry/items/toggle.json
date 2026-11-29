@@ -1,0 +1,26 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A two-state button that can be either on or off.",
+  "kit": "Toggle",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/toggle.ts"
+  ],
+  "examples": [
+    {
+      "name": "toggle-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "toggle-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "toggle-outline",
+      "title": "Outline"
+    }
+  ]
+}

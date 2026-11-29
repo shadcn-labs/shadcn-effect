@@ -1,0 +1,18 @@
+{
+  "name": "meter",
+  "title": "Meter",
+  "description": "A measurement within a known range, such as disk usage.",
+  "kit": "Meter",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/meter.ts"
+  ],
+  "examples": [
+    {
+      "name": "meter-demo",
+      "title": "Demo"
+    }
+  ]
+}

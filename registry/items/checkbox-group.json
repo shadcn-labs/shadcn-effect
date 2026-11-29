@@ -1,0 +1,26 @@
+{
+  "name": "checkbox-group",
+  "title": "Checkbox Group",
+  "description": "Shares one list of ticked values among the checkboxes inside it, with a parent checkbox.",
+  "kit": "CheckboxGroup",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/checkbox-group.ts"
+  ],
+  "examples": [
+    {
+      "name": "checkbox-group-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "checkbox-group-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "checkbox-group-sidebar",
+      "title": "Sidebar"
+    }
+  ]
+}

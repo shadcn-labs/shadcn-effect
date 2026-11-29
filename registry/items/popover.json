@@ -1,0 +1,18 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "Displays rich content in a portal, triggered by a button.",
+  "kit": "Popover",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/popover.ts"
+  ],
+  "examples": [
+    {
+      "name": "popover-demo",
+      "title": "Demo"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "For sighted users to preview content available behind a link.",
+  "kit": "PreviewCard",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/hover-card.ts"
+  ],
+  "examples": [
+    {
+      "name": "hover-card-demo",
+      "title": "Demo"
+    }
+  ]
+}

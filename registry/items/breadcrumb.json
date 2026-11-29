@@ -1,0 +1,21 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Displays the path to the current resource using a hierarchy of links.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/breadcrumb.ts"
+  ],
+  "examples": [
+    {
+      "name": "breadcrumb-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "breadcrumb-separator",
+      "title": "Separator"
+    }
+  ]
+}

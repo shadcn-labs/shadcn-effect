@@ -1,0 +1,22 @@
+{
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "A composable, themeable and customizable sidebar component.",
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "button",
+    "input",
+    "separator",
+    "skeleton"
+  ],
+  "files": [
+    "ui/sidebar.ts"
+  ],
+  "examples": [
+    {
+      "name": "sidebar-demo",
+      "title": "Demo"
+    }
+  ]
+}

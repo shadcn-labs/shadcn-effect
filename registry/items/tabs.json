@@ -1,0 +1,26 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+  "kit": "Tabs",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/tabs.ts"
+  ],
+  "examples": [
+    {
+      "name": "tabs-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "tabs-line",
+      "title": "Line"
+    },
+    {
+      "name": "tabs-vertical",
+      "title": "Vertical"
+    }
+  ]
+}

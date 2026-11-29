@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-09",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 09",
+  "description": "Collapsible nested sidebars.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-09.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

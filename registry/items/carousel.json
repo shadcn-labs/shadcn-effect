@@ -1,0 +1,12 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "A carousel with motion and swipe built using CSS scroll snapping.",
+  "registryDependencies": ["utils", "icon", "button"],
+  "files": ["ui/carousel.ts"],
+  "examples": [
+    { "name": "carousel-demo", "title": "Demo" },
+    { "name": "carousel-size", "title": "Sizes" },
+    { "name": "carousel-api", "title": "API" }
+  ]
+}

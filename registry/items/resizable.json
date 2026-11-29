@@ -1,0 +1,8 @@
+{
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Resizable panel groups and layouts with keyboard support.",
+  "registryDependencies": ["utils"],
+  "files": ["ui/resizable.ts"],
+  "examples": [{ "name": "resizable-demo", "title": "Demo" }]
+}

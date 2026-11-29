@@ -1,0 +1,17 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Pagination with page navigation, next and previous links.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/pagination.ts"
+  ],
+  "examples": [
+    {
+      "name": "pagination-demo",
+      "title": "Demo"
+    }
+  ]
+}

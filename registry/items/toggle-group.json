@@ -1,0 +1,22 @@
+{
+  "name": "toggle-group",
+  "title": "Toggle Group",
+  "description": "A set of two-state buttons that can be toggled on or off.",
+  "kit": "ToggleGroup",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/toggle-group.ts"
+  ],
+  "examples": [
+    {
+      "name": "toggle-group-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "toggle-group-single",
+      "title": "Single"
+    }
+  ]
+}

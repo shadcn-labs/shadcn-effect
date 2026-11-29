@@ -1,0 +1,17 @@
+{
+  "name": "marker",
+  "title": "Marker",
+  "description": "A line in a conversation that isn't a message, such as a date or an event.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/marker.ts"
+  ],
+  "examples": [
+    {
+      "name": "marker-demo",
+      "title": "Demo"
+    }
+  ]
+}

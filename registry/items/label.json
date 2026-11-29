@@ -1,0 +1,17 @@
+{
+  "name": "label",
+  "title": "Label",
+  "description": "Renders an accessible label associated with controls.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/label.ts"
+  ],
+  "examples": [
+    {
+      "name": "label-demo",
+      "title": "Demo"
+    }
+  ]
+}

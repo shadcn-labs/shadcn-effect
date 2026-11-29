@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-13",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 13",
+  "description": "A sidebar in a dialog.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-13.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

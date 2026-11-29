@@ -1,0 +1,22 @@
+{
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "A numeric input with stepper buttons, locale formatting and an area to drag across.",
+  "kit": "NumberField",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/number-field.ts"
+  ],
+  "examples": [
+    {
+      "name": "number-field-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "number-field-currency",
+      "title": "Currency"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "message",
+  "title": "Message",
+  "description": "A chat message: an avatar beside a header, content and footer.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/message.ts"
+  ],
+  "examples": [
+    {
+      "name": "message-demo",
+      "title": "Demo"
+    }
+  ]
+}

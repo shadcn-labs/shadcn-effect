@@ -1,0 +1,33 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "An indicator that can be used to show a loading state.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/spinner.ts"
+  ],
+  "examples": [
+    {
+      "name": "spinner-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "spinner-badge",
+      "title": "Badge"
+    },
+    {
+      "name": "spinner-button",
+      "title": "Button"
+    },
+    {
+      "name": "spinner-empty",
+      "title": "Empty"
+    },
+    {
+      "name": "spinner-size",
+      "title": "Size"
+    }
+  ]
+}

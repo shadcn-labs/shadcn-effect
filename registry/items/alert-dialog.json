@@ -1,0 +1,22 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A modal dialog that interrupts the user with important content and expects a response.",
+  "kit": "AlertDialog",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/alert-dialog.ts"
+  ],
+  "examples": [
+    {
+      "name": "alert-dialog-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "alert-dialog-destructive",
+      "title": "Destructive"
+    }
+  ]
+}

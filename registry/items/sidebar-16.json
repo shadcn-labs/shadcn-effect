@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-16",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 16",
+  "description": "A sidebar with a sticky site header.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-16.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

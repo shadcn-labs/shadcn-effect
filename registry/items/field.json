@@ -1,0 +1,18 @@
+{
+  "name": "field",
+  "title": "Field",
+  "description": "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
+  "kit": "Field",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/field.ts"
+  ],
+  "examples": [
+    {
+      "name": "field-demo",
+      "title": "Demo"
+    }
+  ]
+}

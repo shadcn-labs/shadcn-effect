@@ -1,0 +1,13 @@
+{
+  "name": "signup-02",
+  "type": "registry:block",
+  "category": "signup",
+  "title": "Signup 02",
+  "description": "A two column signup page with a cover image.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/signup-02.ts",
+    "blocks/shared/auth.ts"
+  ],
+  "examples": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "Displays a badge or a component that looks like a badge.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/badge.ts"
+  ],
+  "examples": [
+    {
+      "name": "badge-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "badge-link",
+      "title": "Link"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "login-01",
+  "type": "registry:block",
+  "category": "login",
+  "title": "Login 01",
+  "description": "A simple login form.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/login-01.ts",
+    "blocks/shared/auth.ts"
+  ],
+  "examples": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-10",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 10",
+  "description": "A sidebar in a popover.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-10.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

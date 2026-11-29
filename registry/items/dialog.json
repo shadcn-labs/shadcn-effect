@@ -1,0 +1,35 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+  "kit": "Dialog",
+  "dependencies": [
+    "lucide"
+  ],
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "button"
+  ],
+  "files": [
+    "ui/dialog.ts"
+  ],
+  "examples": [
+    {
+      "name": "dialog-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "dialog-close-button",
+      "title": "Close Button"
+    },
+    {
+      "name": "dialog-nested",
+      "title": "Nested"
+    },
+    {
+      "name": "dialog-scrollable",
+      "title": "Scrollable"
+    }
+  ]
+}

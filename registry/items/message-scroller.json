@@ -1,0 +1,19 @@
+{
+  "name": "message-scroller",
+  "title": "Message Scroller",
+  "description": "A scrolling conversation that sticks to its end as messages arrive.",
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "button"
+  ],
+  "files": [
+    "ui/message-scroller.ts"
+  ],
+  "examples": [
+    {
+      "name": "message-scroller-demo",
+      "title": "Demo"
+    }
+  ]
+}

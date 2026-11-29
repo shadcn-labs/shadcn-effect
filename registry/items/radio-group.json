@@ -1,0 +1,22 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.",
+  "kit": "RadioGroup",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/radio-group.ts"
+  ],
+  "examples": [
+    {
+      "name": "radio-group-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "radio-group-cards",
+      "title": "Cards"
+    }
+  ]
+}

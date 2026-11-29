@@ -1,0 +1,33 @@
+{
+  "name": "item",
+  "title": "Item",
+  "description": "A versatile component that you can use to display any content.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/item.ts"
+  ],
+  "examples": [
+    {
+      "name": "item-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "item-avatar",
+      "title": "Avatar"
+    },
+    {
+      "name": "item-group",
+      "title": "Group"
+    },
+    {
+      "name": "item-icon",
+      "title": "Icon"
+    },
+    {
+      "name": "item-variant",
+      "title": "Variant"
+    }
+  ]
+}

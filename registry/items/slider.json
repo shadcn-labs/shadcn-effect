@@ -1,0 +1,30 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "An input where the user selects a value from within a given range.",
+  "kit": "Slider",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/slider.ts"
+  ],
+  "examples": [
+    {
+      "name": "slider-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "slider-label",
+      "title": "Label"
+    },
+    {
+      "name": "slider-range",
+      "title": "Range"
+    },
+    {
+      "name": "slider-vertical",
+      "title": "Vertical"
+    }
+  ]
+}

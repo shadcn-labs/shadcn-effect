@@ -1,0 +1,9 @@
+{
+  "name": "direction",
+  "title": "Direction",
+  "description": "A provider that sets the text direction for the components inside it.",
+  "kit": "DirectionProvider",
+  "registryDependencies": [],
+  "files": ["ui/direction.ts"],
+  "examples": [{ "name": "direction-demo", "title": "Demo" }]
+}

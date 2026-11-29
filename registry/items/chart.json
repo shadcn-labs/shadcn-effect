@@ -1,0 +1,198 @@
+{
+  "name": "chart",
+  "title": "Chart",
+  "description": "Beautiful charts. Built with SVG. Copy and paste into your apps.",
+  "registryDependencies": [
+    "utils",
+    "icon"
+  ],
+  "files": [
+    "ui/chart.ts"
+  ],
+  "examples": [
+    {
+      "name": "chart-area-interactive",
+      "title": "Area Chart - Interactive"
+    },
+    {
+      "name": "chart-bar-interactive",
+      "title": "Bar Chart - Interactive"
+    },
+    {
+      "name": "chart-area-default",
+      "title": "Area Chart"
+    },
+    {
+      "name": "chart-area-linear",
+      "title": "Area Chart - Linear"
+    },
+    {
+      "name": "chart-area-step",
+      "title": "Area Chart - Step"
+    },
+    {
+      "name": "chart-area-stacked",
+      "title": "Area Chart - Stacked"
+    },
+    {
+      "name": "chart-area-gradient",
+      "title": "Area Chart - Gradient"
+    },
+    {
+      "name": "chart-area-legend",
+      "title": "Area Chart - Legend"
+    },
+    {
+      "name": "chart-area-axes",
+      "title": "Area Chart - Axes"
+    },
+    {
+      "name": "chart-bar-default",
+      "title": "Bar Chart"
+    },
+    {
+      "name": "chart-bar-horizontal",
+      "title": "Bar Chart - Horizontal"
+    },
+    {
+      "name": "chart-bar-multiple",
+      "title": "Bar Chart - Multiple"
+    },
+    {
+      "name": "chart-bar-stacked",
+      "title": "Bar Chart - Stacked + Legend"
+    },
+    {
+      "name": "chart-bar-label",
+      "title": "Bar Chart - Label"
+    },
+    {
+      "name": "chart-bar-negative",
+      "title": "Bar Chart - Negative"
+    },
+    {
+      "name": "chart-bar-mixed",
+      "title": "Bar Chart - Mixed"
+    },
+    {
+      "name": "chart-line-default",
+      "title": "Line Chart"
+    },
+    {
+      "name": "chart-line-linear",
+      "title": "Line Chart - Linear"
+    },
+    {
+      "name": "chart-line-step",
+      "title": "Line Chart - Step"
+    },
+    {
+      "name": "chart-line-multiple",
+      "title": "Line Chart - Multiple"
+    },
+    {
+      "name": "chart-line-dots",
+      "title": "Line Chart - Dots"
+    },
+    {
+      "name": "chart-line-label",
+      "title": "Line Chart - Label"
+    },
+    {
+      "name": "chart-pie-simple",
+      "title": "Pie Chart"
+    },
+    {
+      "name": "chart-pie-donut",
+      "title": "Pie Chart - Donut"
+    },
+    {
+      "name": "chart-pie-donut-text",
+      "title": "Pie Chart - Donut with Text"
+    },
+    {
+      "name": "chart-pie-label",
+      "title": "Pie Chart - Label"
+    },
+    {
+      "name": "chart-pie-legend",
+      "title": "Pie Chart - Legend"
+    },
+    {
+      "name": "chart-pie-donut-active",
+      "title": "Pie Chart - Donut Active"
+    },
+    {
+      "name": "chart-radar-default",
+      "title": "Radar Chart"
+    },
+    {
+      "name": "chart-radar-dots",
+      "title": "Radar Chart - Dots"
+    },
+    {
+      "name": "chart-radar-multiple",
+      "title": "Radar Chart - Multiple"
+    },
+    {
+      "name": "chart-radar-lines-only",
+      "title": "Radar Chart - Lines Only"
+    },
+    {
+      "name": "chart-radar-grid-circle",
+      "title": "Radar Chart - Grid Circle"
+    },
+    {
+      "name": "chart-radar-legend",
+      "title": "Radar Chart - Legend"
+    },
+    {
+      "name": "chart-radial-simple",
+      "title": "Radial Chart"
+    },
+    {
+      "name": "chart-radial-label",
+      "title": "Radial Chart - Label"
+    },
+    {
+      "name": "chart-radial-grid",
+      "title": "Radial Chart - Grid"
+    },
+    {
+      "name": "chart-radial-text",
+      "title": "Radial Chart - Text"
+    },
+    {
+      "name": "chart-radial-shape",
+      "title": "Radial Chart - Shape"
+    },
+    {
+      "name": "chart-radial-stacked",
+      "title": "Radial Chart - Stacked"
+    },
+    {
+      "name": "chart-tooltip-default",
+      "title": "Tooltip - Default"
+    },
+    {
+      "name": "chart-tooltip-indicator-line",
+      "title": "Tooltip - Line Indicator"
+    },
+    {
+      "name": "chart-tooltip-indicator-none",
+      "title": "Tooltip - No Indicator"
+    },
+    {
+      "name": "chart-tooltip-label-none",
+      "title": "Tooltip - No Label"
+    },
+    {
+      "name": "chart-tooltip-label-formatter",
+      "title": "Tooltip - Label Formatter"
+    },
+    {
+      "name": "chart-tooltip-icons",
+      "title": "Tooltip - Icons"
+    }
+  ]
+}

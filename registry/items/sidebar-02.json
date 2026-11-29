@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-02",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 02",
+  "description": "A sidebar with collapsible sections.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-02.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}

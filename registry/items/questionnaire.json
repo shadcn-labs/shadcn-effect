@@ -1,0 +1,19 @@
+{
+  "name": "questionnaire",
+  "title": "Questionnaire",
+  "description": "Questions asked one at a time, with choices, text answers and keyboard shortcuts.",
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "button"
+  ],
+  "files": [
+    "ui/questionnaire.ts"
+  ],
+  "examples": [
+    {
+      "name": "questionnaire-demo",
+      "title": "Demo"
+    }
+  ]
+}

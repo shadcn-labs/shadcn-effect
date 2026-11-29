@@ -1,0 +1,17 @@
+{
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Add addons, buttons, and helper content to inputs.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/input-group.ts"
+  ],
+  "examples": [
+    {
+      "name": "input-group-demo",
+      "title": "Demo"
+    }
+  ]
+}

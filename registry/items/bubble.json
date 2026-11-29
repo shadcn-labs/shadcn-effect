@@ -1,0 +1,21 @@
+{
+  "name": "bubble",
+  "title": "Bubble",
+  "description": "A chat bubble for messages, with variants and reactions.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/bubble.ts"
+  ],
+  "examples": [
+    {
+      "name": "bubble-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "bubble-variants",
+      "title": "Variants"
+    }
+  ]
+}

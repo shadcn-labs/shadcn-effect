@@ -1,0 +1,10 @@
+{
+  "name": "dashboard-01",
+  "type": "registry:block",
+  "category": "dashboard",
+  "title": "Dashboard 01",
+  "description": "A dashboard with sidebar, charts and data table.",
+  "registryDependencies": [],
+  "files": ["blocks/dashboard-01.ts", "blocks/shared/sidebar.ts"],
+  "examples": []
+}

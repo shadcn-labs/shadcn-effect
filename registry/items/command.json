@@ -1,0 +1,9 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "Fast, composable command menu with filtering and keyboard navigation.",
+  "kit": "Autocomplete",
+  "registryDependencies": ["utils", "icon"],
+  "files": ["ui/command.ts"],
+  "examples": [{ "name": "command-demo", "title": "Demo" }]
+}

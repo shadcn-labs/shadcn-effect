@@ -1,0 +1,69 @@
+{
+  "name": "typography",
+  "title": "Typography",
+  "description": "Styles for headings, paragraphs, lists and more.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/typography.ts"
+  ],
+  "examples": [
+    {
+      "name": "typography-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "typography-blockquote",
+      "title": "Blockquote"
+    },
+    {
+      "name": "typography-h1",
+      "title": "H1"
+    },
+    {
+      "name": "typography-h2",
+      "title": "H2"
+    },
+    {
+      "name": "typography-h3",
+      "title": "H3"
+    },
+    {
+      "name": "typography-h4",
+      "title": "H4"
+    },
+    {
+      "name": "typography-inline-code",
+      "title": "Inline Code"
+    },
+    {
+      "name": "typography-large",
+      "title": "Large"
+    },
+    {
+      "name": "typography-lead",
+      "title": "Lead"
+    },
+    {
+      "name": "typography-list",
+      "title": "List"
+    },
+    {
+      "name": "typography-muted",
+      "title": "Muted"
+    },
+    {
+      "name": "typography-p",
+      "title": "P"
+    },
+    {
+      "name": "typography-small",
+      "title": "Small"
+    },
+    {
+      "name": "typography-table",
+      "title": "Table"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "input-otp",
+  "title": "Input Otp",
+  "description": "Accessible one-time password component with copy paste functionality.",
+  "kit": "OTPField",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/input-otp.ts"
+  ],
+  "examples": [
+    {
+      "name": "input-otp-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "input-otp-pattern",
+      "title": "Pattern"
+    }
+  ]
+}

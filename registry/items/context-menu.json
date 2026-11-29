@@ -1,0 +1,18 @@
+{
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Displays a menu to the user—such as a set of actions or functions—triggered by a right click.",
+  "kit": "ContextMenu",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/context-menu.ts"
+  ],
+  "examples": [
+    {
+      "name": "context-menu-demo",
+      "title": "Demo"
+    }
+  ]
+}

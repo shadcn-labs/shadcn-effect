@@ -1,0 +1,18 @@
+{
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "An interactive component which expands/collapses a panel.",
+  "kit": "Collapsible",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/collapsible.ts"
+  ],
+  "examples": [
+    {
+      "name": "collapsible-demo",
+      "title": "Demo"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "login-05",
+  "type": "registry:block",
+  "category": "login",
+  "title": "Login 05",
+  "description": "A simple email-only login page.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/login-05.ts",
+    "blocks/shared/auth.ts"
+  ],
+  "examples": []
+}

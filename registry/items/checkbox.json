@@ -1,0 +1,35 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A control that allows the user to toggle between checked and not checked.",
+  "kit": "Checkbox",
+  "dependencies": [
+    "lucide"
+  ],
+  "registryDependencies": [
+    "utils",
+    "icon",
+    "label"
+  ],
+  "files": [
+    "ui/checkbox.ts"
+  ],
+  "examples": [
+    {
+      "name": "checkbox-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "checkbox-card",
+      "title": "Card"
+    },
+    {
+      "name": "checkbox-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "checkbox-with-text",
+      "title": "With Text"
+    }
+  ]
+}

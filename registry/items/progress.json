@@ -1,0 +1,22 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+  "kit": "Progress",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/progress.ts"
+  ],
+  "examples": [
+    {
+      "name": "progress-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "progress-label",
+      "title": "Label"
+    }
+  ]
+}

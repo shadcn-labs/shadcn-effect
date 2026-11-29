@@ -1,0 +1,17 @@
+{
+  "name": "table",
+  "title": "Table",
+  "description": "A responsive table component.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/table.ts"
+  ],
+  "examples": [
+    {
+      "name": "table-demo",
+      "title": "Demo"
+    }
+  ]
+}

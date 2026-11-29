@@ -1,0 +1,18 @@
+{
+  "name": "navigation-menu",
+  "title": "Navigation Menu",
+  "description": "A collection of links for navigating websites.",
+  "kit": "NavigationMenu",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/navigation-menu.ts"
+  ],
+  "examples": [
+    {
+      "name": "navigation-menu-demo",
+      "title": "Demo"
+    }
+  ]
+}

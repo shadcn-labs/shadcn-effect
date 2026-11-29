@@ -1,0 +1,57 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "Displays a button or a component that looks like a button.",
+  "kit": "Button",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/button.ts"
+  ],
+  "examples": [
+    {
+      "name": "button-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "button-size",
+      "title": "Size"
+    },
+    {
+      "name": "button-secondary",
+      "title": "Secondary"
+    },
+    {
+      "name": "button-destructive",
+      "title": "Destructive"
+    },
+    {
+      "name": "button-outline",
+      "title": "Outline"
+    },
+    {
+      "name": "button-ghost",
+      "title": "Ghost"
+    },
+    {
+      "name": "button-link",
+      "title": "Link"
+    },
+    {
+      "name": "button-icon",
+      "title": "Icon"
+    },
+    {
+      "name": "button-with-icon",
+      "title": "With Icon"
+    },
+    {
+      "name": "button-loading",
+      "title": "Loading"
+    }
+  ]
+}

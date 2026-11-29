@@ -1,0 +1,38 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "Displays a form input field or a component that looks like an input field.",
+  "kit": "Input",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/input.ts"
+  ],
+  "examples": [
+    {
+      "name": "input-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "input-disabled",
+      "title": "Disabled"
+    },
+    {
+      "name": "input-file",
+      "title": "File"
+    },
+    {
+      "name": "input-with-button",
+      "title": "With Button"
+    },
+    {
+      "name": "input-with-label",
+      "title": "With Label"
+    },
+    {
+      "name": "input-with-text",
+      "title": "With Text"
+    }
+  ]
+}

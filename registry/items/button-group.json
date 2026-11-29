@@ -1,0 +1,37 @@
+{
+  "name": "button-group",
+  "title": "Button Group",
+  "description": "A container that groups related buttons together with consistent styling.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/button-group.ts"
+  ],
+  "examples": [
+    {
+      "name": "button-group-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "button-group-input",
+      "title": "Input"
+    },
+    {
+      "name": "button-group-nested",
+      "title": "Nested"
+    },
+    {
+      "name": "button-group-orientation",
+      "title": "Orientation"
+    },
+    {
+      "name": "button-group-separator",
+      "title": "Separator"
+    },
+    {
+      "name": "button-group-size",
+      "title": "Size"
+    }
+  ]
+}

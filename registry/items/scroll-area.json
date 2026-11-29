@@ -1,0 +1,22 @@
+{
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Augments native scroll functionality for custom, cross-browser styling.",
+  "kit": "ScrollArea",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/scroll-area.ts"
+  ],
+  "examples": [
+    {
+      "name": "scroll-area-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "scroll-area-horizontal-demo",
+      "title": "Horizontal Demo"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A drawer that slides in from the bottom of the screen and is swiped away.",
+  "kit": "Drawer",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/drawer.ts"
+  ],
+  "examples": [
+    {
+      "name": "drawer-demo",
+      "title": "Demo"
+    },
+    {
+      "name": "drawer-dialog",
+      "title": "Dialog"
+    },
+    {
+      "name": "drawer-direction",
+      "title": "Direction"
+    },
+    {
+      "name": "drawer-snap-points",
+      "title": "Snap Points"
+    }
+  ]
+}

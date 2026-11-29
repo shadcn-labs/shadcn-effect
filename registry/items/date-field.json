@@ -1,0 +1,18 @@
+{
+  "name": "date-field",
+  "title": "Date Field",
+  "description": "A text input that formats and parses a calendar date for a locale.",
+  "kit": "DateField",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    "ui/date-field.ts"
+  ],
+  "examples": [
+    {
+      "name": "date-field-demo",
+      "title": "Demo"
+    }
+  ]
+}

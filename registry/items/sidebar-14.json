@@ -1,0 +1,13 @@
+{
+  "name": "sidebar-14",
+  "type": "registry:block",
+  "category": "sidebar",
+  "title": "Sidebar 14",
+  "description": "A sidebar on the right.",
+  "registryDependencies": [],
+  "files": [
+    "blocks/sidebar-14.ts",
+    "blocks/shared/sidebar.ts"
+  ],
+  "examples": []
+}
