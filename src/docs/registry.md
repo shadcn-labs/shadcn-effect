@@ -7,7 +7,7 @@ shadcn-effect is a [shadcn registry](https://ui.shadcn.com/docs/registry): compo
 
 ## Initializing a project
 
-::Command{args="shadcn@latest init https://shadcn-effect.dev/r/init/nova.json"}
+::Command{args="shadcn@latest init https://shadcn-effect.com/r/init/nova.json"}
 
 The init item is a `registry:base`. It writes `components.json` with your style, icon library and base color, installs `effect@^4.2.0` (Effect UI and its kit are part of it), adds the theme's CSS variables, the font and the style's menu CSS, and adds `utils`.
 
@@ -25,13 +25,13 @@ There is a preset for each style at `/r/init/<style>.json`. Any other mix is `/i
 | `menuAccent` | `subtle`, `bold` |
 | `rtl` | `true` for right-to-left |
 
-::Command{args='shadcn@latest init "https://shadcn-effect.dev/init?style=maia&iconLibrary=hugeicons&baseColor=stone&theme=blue&font=figtree"'}
+::Command{args='shadcn@latest init "https://shadcn-effect.com/init?style=maia&iconLibrary=hugeicons&baseColor=stone&theme=blue&font=figtree"'}
 
 ## Installing an item
 
 Point the CLI at any item's JSON URL:
 
-::Command{args="shadcn@latest add https://shadcn-effect.dev/r/button.json"}
+::Command{args="shadcn@latest add https://shadcn-effect.com/r/button.json"}
 
 The CLI installs the npm packages the item needs, then the items it depends on, such as `utils`, `icons` and `button`, then the item's files, with their imports rewritten to your aliases. You own the code from that point on.
 
@@ -42,7 +42,7 @@ The CLI installs the npm packages the item needs, then the items it depends on, 
 ```json
 {
   "registries": {
-    "@shadcn-effect": "https://shadcn-effect.dev/r/nova/lucide/{name}.json"
+    "@shadcn-effect": "https://shadcn-effect.com/r/nova/lucide/{name}.json"
   }
 }
 ```
@@ -54,10 +54,10 @@ The CLI installs the npm packages the item needs, then the items it depends on, 
 The components carry shadcn/ui's `cn-*` style tokens. The registry resolves them into Tailwind classes for each style, and draws `lib/icons.ts` from each icon library, so there are 40 trees:
 
 ```
-https://shadcn-effect.dev/r/<style>/<iconLibrary>/<name>.json
+https://shadcn-effect.com/r/<style>/<iconLibrary>/<name>.json
 ```
 
-To switch later, change the URL in `components.json` and add the components again. `https://shadcn-effect.dev/r/<name>.json` is the default tree, Nova with Lucide.
+To switch later, change the URL in `components.json` and add the components again. `https://shadcn-effect.com/r/<name>.json` is the default tree, Nova with Lucide.
 
 ## Registry structure
 
@@ -69,10 +69,10 @@ Each tree's `registry.json` lists every item, for tools that browse a registry, 
   "type": "registry:ui",
   "dependencies": ["effect@^4.2.0"],
   "registryDependencies": [
-    "https://shadcn-effect.dev/r/nova/lucide/utils.json",
-    "https://shadcn-effect.dev/r/nova/lucide/icon.json",
-    "https://shadcn-effect.dev/r/nova/lucide/button.json",
-    "https://shadcn-effect.dev/r/nova/lucide/icons.json"
+    "https://shadcn-effect.com/r/nova/lucide/utils.json",
+    "https://shadcn-effect.com/r/nova/lucide/icon.json",
+    "https://shadcn-effect.com/r/nova/lucide/button.json",
+    "https://shadcn-effect.com/r/nova/lucide/icons.json"
   ],
   "files": [
     {

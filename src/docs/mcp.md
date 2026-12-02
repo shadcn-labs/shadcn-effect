@@ -12,7 +12,7 @@ The [shadcn MCP server](https://ui.shadcn.com/docs/mcp) lets AI coding agents br
 ```json
 {
   "registries": {
-    "@shadcn-effect": "https://shadcn-effect.dev/r/nova/lucide/{name}.json"
+    "@shadcn-effect": "https://shadcn-effect.com/r/nova/lucide/{name}.json"
   }
 }
 ```

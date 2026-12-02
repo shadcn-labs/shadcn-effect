@@ -18,7 +18,7 @@ Built on top of [effect/ui/kit](https://github.com/Effect-TS/effect/tree/main/pa
 
 ## Documentation
 
-Visit https://shadcn-effect.dev/docs to view the documentation.
+Visit https://shadcn-effect.com/docs to view the documentation.
 
 ## Contributing
 

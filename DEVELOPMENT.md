@@ -27,6 +27,8 @@ The site runs server-rendered at http://localhost:5173.
 | `pnpm build` | The registry, the docs for LLMs, the SEO files, then the site, prerendered to `dist/`. |
 | `pnpm preview` | Serves the build. |
 
+The site's base URL (`getBaseUrl` in `registry/meta.ts`, as on shadcn-cssinjs) is `http://localhost:5173` in development. In a production build it is Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, else `SITE_URL`, else `https://shadcn-effect.com`. The registry, the docs for LLMs, the meta tags, the sitemap and the install commands all use it.
+
 `SITE_URL=http://localhost:4000 pnpm registry:build` builds a registry whose items point at a local server, to try `shadcn init` and `shadcn add` before deploying.
 
 ## Project structure

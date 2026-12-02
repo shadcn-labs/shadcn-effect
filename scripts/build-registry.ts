@@ -33,7 +33,7 @@ const base = "registry/new-york"
 const out = path.join(root, "public/r")
 // `SITE_URL=http://localhost:4000 pnpm registry:build` builds a registry whose
 // items point at each other on a local server, to try `shadcn add` before deploying.
-const site = process.env["SITE_URL"] ?? SITE_URL
+const site = SITE_URL
 
 const metas: Array<ItemMeta> = await Promise.all(
   (await readdir(path.join(root, "registry/items")))

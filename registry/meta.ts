@@ -3,8 +3,29 @@
  * No imports, so plain `node` can load it.
  */
 
-/** Where the site, and so the registry under `/r`, is served. */
-export const SITE_URL = "https://shadcn-effect.dev"
+export const FALLBACK_SITE_ORIGIN = "https://shadcn-effect.com"
+
+/**
+ * Where the site, and so the registry under `/r`, is served, as shadcn-cssinjs
+ * decides it: the dev server in development; in production, Vercel's
+ * production domain, else `SITE_URL`, else shadcn-effect.com.
+ */
+export const getBaseUrl = (production: boolean = process.env["NODE_ENV"] === "production"): string => {
+  if (!production) {
+    return "http://localhost:5173"
+  }
+
+  if (process.env["VERCEL_PROJECT_PRODUCTION_URL"]) {
+    return `https://${process.env["VERCEL_PROJECT_PRODUCTION_URL"]}`
+  }
+
+  return process.env["SITE_URL"] ?? FALLBACK_SITE_ORIGIN
+}
+
+/** Vite writes the base URL it worked out into the site's code, so the browser, which has no `process.env`, gets the server's. */
+declare const __SITE_URL__: string | undefined
+
+export const SITE_URL: string = typeof __SITE_URL__ === "string" ? __SITE_URL__ : getBaseUrl()
 
 export const registryUrl = (name: string, site: string = SITE_URL) => `${site}/r/${name}.json`
 

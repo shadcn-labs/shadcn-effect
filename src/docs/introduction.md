@@ -9,7 +9,7 @@ Every component is a file of Tailwind CSS classes over a headless component from
 
 You add a component with the shadcn CLI, and it lands in your project as source:
 
-::Command{args="shadcn@latest add https://shadcn-effect.dev/r/dialog.json"}
+::Command{args="shadcn@latest add https://shadcn-effect.com/r/dialog.json"}
 
 ## How it differs from shadcn/ui
 

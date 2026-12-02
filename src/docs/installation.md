@@ -58,11 +58,11 @@ Replace `src/style.css` with Tailwind:
 
 Start from a preset, or pick a style, an icon library, a theme and a font as URL parameters ([Registry](/docs/registry#initializing-a-project)). `shadcn init` with the item it gives you writes `components.json`, installs `effect@^4.2.0`, adds the theme's CSS variables, the font and the style's menu CSS to `src/style.css`, and adds the `cn` helper:
 
-::Command{args="shadcn@latest init https://shadcn-effect.dev/r/init/nova.json"}
+::Command{args="shadcn@latest init https://shadcn-effect.com/r/init/nova.json"}
 
 There is a preset for each style: `vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `sera` and `rhea`. Any other mix is a URL with its options as parameters:
 
-::Command{args='shadcn@latest init "https://shadcn-effect.dev/init?style=maia&iconLibrary=hugeicons&baseColor=stone&theme=blue&font=figtree"'}
+::Command{args='shadcn@latest init "https://shadcn-effect.com/init?style=maia&iconLibrary=hugeicons&baseColor=stone&theme=blue&font=figtree"'}
 
 The `components.json` it writes names the `@shadcn-effect` registry for your style and icon library, so components come in matching both.
 

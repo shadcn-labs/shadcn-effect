@@ -1,12 +1,14 @@
 /**
  * What search engines and link previews read about the site, as on
- * shadcn-cssinjs. No imports: `scripts/build-seo.ts` runs it in Node, which
- * draws the Open Graph images, the sitemap and the icons from it.
+ * shadcn-cssinjs. `scripts/build-seo.ts` runs it in Node, which draws the
+ * Open Graph images, the sitemap and the icons from it, so it imports only
+ * `registry/meta.ts`, by a relative path.
  */
+import { SITE_URL } from "../../registry/meta.ts"
 
 export const SEO = {
   NAME: "shadcn-effect",
-  ORIGIN: "https://shadcn-effect.dev",
+  ORIGIN: SITE_URL,
   AUTHOR: { NAME: "Aniket Pawar", TWITTER: "@alaymanguy", URL: "https://aniketpawar.com" },
   DESCRIPTION: {
     LONG: "A shadcn registry of components built on Effect UI's headless kit and styled with Tailwind CSS. Copy, paste, and own the code.",

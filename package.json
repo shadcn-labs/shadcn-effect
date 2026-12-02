@@ -11,9 +11,9 @@
     "build": "pnpm registry:build && pnpm llms:build && pnpm seo:build && vite build",
     "preview": "vite preview",
     "check": "node scripts/check-examples.ts && tsc --noEmit",
-    "registry:build": "node scripts/build-registry.ts",
-    "llms:build": "node scripts/build-llms.ts",
-    "seo:build": "node scripts/build-seo.ts",
+    "registry:build": "NODE_ENV=production node scripts/build-registry.ts",
+    "llms:build": "NODE_ENV=production node scripts/build-llms.ts",
+    "seo:build": "NODE_ENV=production node scripts/build-seo.ts",
     "icons": "node scripts/build-icons.ts"
   },
   "dependencies": {
