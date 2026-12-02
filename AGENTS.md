@@ -20,6 +20,8 @@ Read `node_modules/effect/ui/AGENTS.md` (the Effect UI guide) before writing com
 | `registry/icon-map.json`, `icon-overrides.json` | Which icon of each library stands for each name. Add a name to the overrides when the guess is wrong. |
 | `scripts/build-registry.ts` | Writes `public/r/<style>/<iconLibrary>/*.json` (40 trees), fonts and preset init items. |
 | `scripts/build-llms.ts` | Writes `public/llms.txt`, `public/llms-full.txt` and `public/docs/**/*.md`. It turns each docs island into plain Markdown; a new island needs a case there. |
+| `scripts/build-seo.ts` | Writes `public/og/**.png` (a 1200×630 card per page, drawn with satori), the favicons, `robots.txt`, `sitemap.xml` and `manifest.webmanifest`, from `src/seo/config.ts` and `scripts/docs-pages.ts`. |
+| `src/seo/` | `config.ts`: the SEO constants, shared with the build script. `head.ts`: `siteHead` (in `App`), `pageHead` and `breadcrumbs` for every page's `head`. A new page needs `pageHead`, an entry in the sitemap and an Open Graph image in `build-seo.ts`. |
 | `src/docs/components/<name>.md` | A component's docs page. |
 | `src/docs/*.md` | Guides. |
 | `src/` | The website. `src/design/` holds the `DesignProvider` the whole site reads. |

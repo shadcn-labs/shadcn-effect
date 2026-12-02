@@ -1,4 +1,4 @@
-import { Command, Head, UiSchema } from "effect/ui"
+import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { Icon } from "#site/components/icon"
@@ -8,6 +8,8 @@ import { SITE_URL } from "@/registry/meta"
 import { buttonVariants } from "@/registry/new-york/ui/button"
 import { items } from "#site/registry"
 import { AppRoute } from "#site/routes"
+import { STATIC_PAGES } from "#site/seo/config"
+import { breadcrumbs, pageHead } from "#site/seo/head"
 import { MessageScrollerDemo } from "./home/Chat"
 import { CommandBox } from "./home/CommandBox"
 import { ClaimableBalance, ContributionHistory, DividendIncome, NewMilestone, PayoutThreshold } from "./home/Finance"
@@ -64,7 +66,7 @@ export const HomePage = Html.component({
 }).make({
   init: () => ({}),
   update: ($) => $.model,
-  head: () => [Head.title("The Foundation for your Design System")],
+  head: () => [...pageHead({ description: STATIC_PAGES.home.description, path: STATIC_PAGES.home.path }), breadcrumbs([{ name: "Home", path: "/" }])],
   view: (h) =>
     h.main.class("flex flex-1 flex-col").children(
       h.section.class("relative mx-auto w-full max-w-screen-2xl px-6").children(

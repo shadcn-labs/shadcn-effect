@@ -9,6 +9,7 @@ import { ghostIconSm, ghostSm } from "#site/components/chrome"
 import { LabsNav } from "#site/components/LabsNav"
 import { SearchMenu } from "#site/components/SearchMenu"
 import { AppRoute } from "#site/routes"
+import { THEME_COLORS } from "#site/seo/config"
 import { LINK, SITE, withUtm } from "#site/site"
 
 
@@ -20,6 +21,7 @@ const ToggleMode = Command.make("ToggleMode", {}, () =>
   Effect.sync(() => {
     const dark = document.documentElement.classList.toggle("dark")
     localStorage.setItem("theme", dark ? "dark" : "light")
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? THEME_COLORS.dark : THEME_COLORS.light)
   }))
 
 export const ThemeToggle = Html.component({

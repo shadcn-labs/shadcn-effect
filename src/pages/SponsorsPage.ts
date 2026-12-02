@@ -1,9 +1,11 @@
-import { Head, Mount, UiSchema } from "effect/ui"
-import { Html, HtmlHead } from "effect/ui/html"
+import { Mount, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { Icon } from "#site/components/icon"
 import { ExternalLinkIcon, HeartIcon, PlusIcon, StarIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
+import { STATIC_PAGES } from "#site/seo/config"
+import { pageHead } from "#site/seo/head"
 import { GITHUB, LINK, SITE, withUtm } from "#site/site"
 
 interface Sponsor {
@@ -58,8 +60,6 @@ const TIERS: ReadonlyArray<Tier> = [
     }
   }
 ]
-
-const description = "Support shadcn-effect — shadcn/ui for Effect UI. Sponsor tiers, stargazers, and how to contribute."
 
 /** pdfcn's `container`: a centred 1400px column. */
 const container = "mx-auto w-full max-w-[1400px] px-4 lg:px-8"
@@ -159,7 +159,7 @@ export const SponsorsPage = Html.component({
 }).make({
   init: () => ({ stargazers: [] }),
   update: { CompletedFetchStargazers: ($, { stargazers }) => $.evolve({ stargazers }) },
-  head: () => [Head.title("Sponsors"), HtmlHead.meta({ name: "description", content: description })],
+  head: () => pageHead(STATIC_PAGES.sponsors),
   view: (h, model) =>
     h.main
       .class("flex flex-1 flex-col")

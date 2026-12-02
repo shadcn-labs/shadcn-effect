@@ -1,5 +1,5 @@
 import { Head } from "effect/ui"
-import { Html, HtmlHead, Markdown } from "effect/ui/html"
+import { Html, Markdown } from "effect/ui/html"
 import { Schema } from "effect"
 import { ComponentPreview } from "#site/components/ComponentPreview"
 import { DocMarkdown, h2Class, slugify, tableOfContents } from "#site/components/DocMarkdown"
@@ -8,6 +8,9 @@ import { Installation } from "#site/components/Installation"
 import { componentDocs } from "#site/docs/guides"
 import { itemByName } from "#site/registry"
 import { AppRoute } from "#site/routes"
+import { docsBreadcrumbs, pageHead } from "#site/seo/head"
+
+const componentPath = (name: string) => AppRoute.print(AppRoute.Component({ params: { name } }))
 
 const kitSource = (kit: string) =>
   `https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/${kit}.ts`
@@ -28,7 +31,10 @@ export const ComponentPage = Html.component({
     const item = itemByName.get(props.name)
     return item === undefined
       ? [Head.title("Not found")]
-      : [Head.title(item.title), HtmlHead.meta({ name: "description", content: item.description })]
+      : [
+        ...pageHead({ title: item.title, description: item.description, path: componentPath(item.name), ogType: "article" }),
+        docsBreadcrumbs(item.title, componentPath(item.name), { name: "Components", path: AppRoute.print(AppRoute.Components()) })
+      ]
   },
   view: (h) => {
     const item = itemByName.get(h.props.name)

@@ -23,7 +23,8 @@ The site runs server-rendered at http://localhost:5173.
 | `pnpm icons` | Regenerates `registry/new-york/lib/icons.ts` from every `@/registry/new-york/lib/icons` import, in all five icon libraries. |
 | `pnpm registry:build` | Writes `public/r`: 40 trees (8 styles × 5 icon libraries), fonts, and the init presets. |
 | `pnpm llms:build` | Writes `public/llms.txt`, `public/llms-full.txt` and a `.md` of every docs page, from `src/docs` and the registry. |
-| `pnpm build` | The registry, the docs for LLMs, then the site, prerendered to `dist/`. |
+| `pnpm seo:build` | Writes an Open Graph image per page (`public/og`), the favicons, `robots.txt`, `sitemap.xml` and `manifest.webmanifest`. |
+| `pnpm build` | The registry, the docs for LLMs, the SEO files, then the site, prerendered to `dist/`. |
 | `pnpm preview` | Serves the build. |
 
 `SITE_URL=http://localhost:4000 pnpm registry:build` builds a registry whose items point at a local server, to try `shadcn init` and `shadcn add` before deploying.

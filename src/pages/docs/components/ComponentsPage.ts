@@ -1,9 +1,10 @@
-import { Head } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { DocsLayout } from "#site/components/DocsLayout"
 import { items } from "#site/registry"
 import { AppRoute } from "#site/routes"
+import { STATIC_PAGES } from "#site/seo/config"
+import { docsBreadcrumbs, pageHead } from "#site/seo/head"
 
 /** Every component, as a grid of links. */
 export const ComponentsPage = Html.component({
@@ -14,12 +15,12 @@ export const ComponentsPage = Html.component({
 }).make({
   init: () => ({}),
   update: ($) => $.model,
-  head: () => [Head.title("Components")],
+  head: () => [...pageHead(STATIC_PAGES.components), docsBreadcrumbs(STATIC_PAGES.components.title, STATIC_PAGES.components.path)],
   view: (h) =>
     DocsLayout(h, {
       route: h.props.route,
       title: "Components",
-      description: "Here you can find all the components available in the library. We are working on adding more components.",
+      description: STATIC_PAGES.components.description,
       toc: [],
       children: [h.div.class("grid gap-4 sm:grid-cols-2 sm:gap-x-12 md:grid-cols-3").children(
           items.map((item) =>

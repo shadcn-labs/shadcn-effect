@@ -1,5 +1,4 @@
-import { Head } from "effect/ui"
-import { Html, HtmlHead } from "effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { SiteFooter, SiteHeader } from "#site/components/SiteHeader"
 import { DesignProvider } from "#site/design/DesignProvider"
@@ -9,6 +8,7 @@ import { DocPage } from "#site/pages/docs/DocPage"
 import { HomePage } from "#site/pages/HomePage"
 import { SponsorsPage } from "#site/pages/SponsorsPage"
 import { AppRoute } from "#site/routes"
+import { siteHead } from "#site/seo/head"
 
 /**
  * The site. Every page is prerendered and every link loads a page, so the
@@ -23,7 +23,7 @@ export const App = Html.component({
 }).make({
   init: () => ({}),
   update: ($) => $.model,
-  head: () => [Head.titleTemplate((title) => `${title} - shadcn-effect`), HtmlHead.lang("en")],
+  head: ({ props }) => siteHead({ notFound: props.route._tag === "NotFound" }),
   view: (h) => {
     const route = h.props.route
     const page = AppRoute.match(route, {
