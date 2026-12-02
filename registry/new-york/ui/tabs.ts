@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Tabs } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Tabs } from "effect/ui/kit"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/new-york/lib/utils"
 

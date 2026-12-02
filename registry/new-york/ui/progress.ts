@@ -1,6 +1,6 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Progress as ProgressPrimitive } from "@effect/ui-kit"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Progress as ProgressPrimitive } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 type ProgressParts = Component.Headless.Parts<typeof ProgressPrimitive>

@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Avatar } from "@/registry/new-york/ui/avatar"
 import { buttonVariants } from "@/registry/new-york/ui/button"

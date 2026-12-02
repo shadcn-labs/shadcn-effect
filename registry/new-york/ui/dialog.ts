@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Dialog } from "effect/ui/kit"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { XIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
@@ -55,7 +55,7 @@ export const DialogContent = <Msg>(
     )
     .attr("data-slot", "dialog-content")
     .forward((popup) => {
-      const portal = dialog.portal(h.dialog)
+      const portal = dialog.portal(h.div)
       if (portal === undefined) return h.el("template")
       return portal.attr("data-slot", "dialog-portal").children(
         DialogOverlay(h, dialog),

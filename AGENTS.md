@@ -1,8 +1,8 @@
 # shadcn/effect
 
-shadcn/ui's components, ported to [Effect UI](https://ui.effect.website). Each component is a file of Tailwind classes over a headless component of `@effect/ui-kit`, distributed through a shadcn registry (`public/r/...`). Like shadcn/ui, it comes in every configuration shadcn/ui's Create page offers: 8 styles, 5 icon libraries, base colors, themes, fonts, radius and menu colors. The website is itself an Effect UI app, prerendered to static HTML.
+shadcn/ui's components, ported to [Effect UI](https://ui.effect.website). Each component is a file of Tailwind classes over a headless component of `effect/ui/kit`, distributed through a shadcn registry (`public/r/...`). Like shadcn/ui, it comes in every configuration shadcn/ui's Create page offers: 8 styles, 5 icon libraries, base colors, themes, fonts, radius and menu colors. The website is itself an Effect UI app, prerendered to static HTML.
 
-Read `node_modules/@effect/ui/AGENTS.md` (the Effect UI guide) before writing components. Each kit component documents its parts, data attributes, props and events in a long comment at the top of `node_modules/@effect/ui-kit/src/<Name>.ts`, with an executable example. Read it before styling the component.
+Read `node_modules/effect/ui/AGENTS.md` (the Effect UI guide) before writing components. Each kit component documents its parts, data attributes, props and events in a long comment at the top of `node_modules/effect/ui/kit/src/<Name>.ts`, with an executable example. Read it before styling the component.
 
 ## Layout
 
@@ -19,18 +19,19 @@ Read `node_modules/@effect/ui/AGENTS.md` (the Effect UI guide) before writing co
 | `registry/design/` | The design system: `config.ts` (options, presets, theme merging, `registry:base`), `resolve.ts` (inlines a style), shadcn/ui's `themes.json` and `fonts.json`. |
 | `registry/icon-map.json`, `icon-overrides.json` | Which icon of each library stands for each name. Add a name to the overrides when the guess is wrong. |
 | `scripts/build-registry.ts` | Writes `public/r/<style>/<iconLibrary>/*.json` (40 trees), fonts and preset init items. |
+| `scripts/build-llms.ts` | Writes `public/llms.txt`, `public/llms-full.txt` and `public/docs/**/*.md`. It turns each docs island into plain Markdown; a new island needs a case there. |
 | `src/docs/components/<name>.md` | A component's docs page. |
 | `src/docs/*.md` | Guides. |
 | `src/` | The website. `src/design/` holds the `DesignProvider` the whole site reads. |
 
 ## Writing a component
 
-Port shadcn/ui's component from its **Base UI** flavor, which uses the same data attributes as `@effect/ui-kit`: `data-open`/`data-closed`, `data-checked`/`data-unchecked`, `data-disabled`, `data-highlighted`, `data-selected`, `data-starting-style`/`data-ending-style`, `data-side`, `data-orientation`. The source is in a local clone: `/tmp/shadcn-repo/apps/v4/registry/bases/base/ui/<name>.tsx` (if it's gone: `https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/bases/base/ui/<name>.tsx`). Its examples are in `bases/base/examples/<name>-example.tsx`, and its blocks in `bases/base/blocks/<name>/`. Check the kit file for the attributes each part really sets.
+Port shadcn/ui's component from its **Base UI** flavor, which uses the same data attributes as `effect/ui/kit`: `data-open`/`data-closed`, `data-checked`/`data-unchecked`, `data-disabled`, `data-highlighted`, `data-selected`, `data-starting-style`/`data-ending-style`, `data-side`, `data-orientation`. The source is in a local clone: `/tmp/shadcn-repo/apps/v4/registry/bases/base/ui/<name>.tsx` (if it's gone: `https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/bases/base/ui/<name>.tsx`). Its examples are in `bases/base/examples/<name>-example.tsx`, and its blocks in `bases/base/blocks/<name>/`. Check the kit file for the attributes each part really sets.
 
 - **Classes**: copy every `className` string verbatim, `cn-*` classes included: `"cn-button group/button inline-flex shrink-0 ..."`. A `cn-*` class is defined by each style in `registry/styles/style-<name>.css`; the site applies them through the style class on `<html>`, and the registry build inlines the chosen style's classes into the file. Never write a style's look as plain classes where shadcn/ui uses a `cn-*` class. Keep `cn-menu-target` and `cn-menu-translucent` where shadcn has them: the menu color uses them.
-- A component `@effect/ui-kit` has and shadcn/ui doesn't (NumberField, FileDrop, DateField, Meter, Toolbar, SortableList, VirtualList, Autocomplete, CheckboxGroup, Form): compose the `cn-*` classes of the closest shadcn component (Meter takes `cn-progress-*`, Autocomplete `cn-combobox-*`, NumberField `cn-input-group-*` and `cn-button-*`, DateField `cn-input`, SortableList `cn-item-*`), so it follows every style.
+- A component `effect/ui/kit` has and shadcn/ui doesn't (NumberField, FileDrop, DateField, Meter, Toolbar, SortableList, VirtualList, Autocomplete, CheckboxGroup, Form): compose the `cn-*` classes of the closest shadcn component (Meter takes `cn-progress-*`, Autocomplete `cn-combobox-*`, NumberField `cn-input-group-*` and `cn-button-*`, DateField `cn-input`, SortableList `cn-item-*`), so it follows every style.
 
-- Imports: `@/registry/new-york/ui/<name>` and `@/registry/new-york/lib/<name>`, no extension. shadcn rewrites them to the user's aliases on install. Import kit components from `"@effect/ui-kit"`.
+- Imports: `@/registry/new-york/ui/<name>` and `@/registry/new-york/lib/<name>`, no extension. shadcn rewrites them to the user's aliases on install. Import kit components from `"effect/ui/kit"`.
 - Every exported part takes `h: Html.H<Msg>` first, then the kit's parts object when it needs one, then `options: { class?: string } = {}`, merged with `cn(base, options.class)`. Set `data-slot` as shadcn does.
 - Return the builder, so callers chain `.children(...)`, `.attr(...)` and `.on(...)`. Chained `.class()` appends without merging: overrides go through `options.class`.
 - **Compound components** (Dialog, Select, Tabs, Menu, ...): re-export the kit root under shadcn's name (`export { Dialog }`) and export styled parts named after shadcn's subcomponents (`DialogContent(h, dialog)`, `SelectTrigger(h, select)`, ...). Type the parts object as `Component.Headless.Parts<typeof Dialog>`. When shadcn's subcomponent draws several kit parts (DialogContent: portal, backdrop, popup, close button), return the innermost builder and draw the rest with `.forward(...)`, as `dialog.ts` does. A portal the kit returns as `undefined` while closed renders `h.el("template")`.
@@ -56,7 +57,7 @@ export const SwitchDemo = Html.component({ name: "SwitchDemo", model, message })
 - Port shadcn's examples (`https://ui.shadcn.com/r/styles/new-york-v4/<example>.json`, such as `switch-demo`, `button-secondary`), keeping their copy and layout.
 - Name messages as Effect UI does: past-tense facts (`ClickedSave`, `ToggledAirplaneMode`, `RequestedOpenSettings`), each child event mapped to a message naming the child. Every `onEmit` record lists every event of the component (map the ones you ignore to `() => undefined`).
 - Two children of one component in one view each need a `key`.
-- Import only from `@/registry/new-york/...`, `@effect/ui`, `@effect/ui/html`, `@effect/ui-kit`, `effect` and `lucide`.
+- Import only from `@/registry/new-york/...`, `effect/ui`, `effect/ui/html`, `effect/ui/kit`, `effect` and `lucide`.
 
 ## Registering
 
@@ -75,7 +76,7 @@ export const SwitchDemo = Html.component({ name: "SwitchDemo", model, message })
 }
 ```
 
-`scripts/build-registry.ts` adds every `@/registry/new-york/{ui,lib}/<name>` import of a file to its `registryDependencies` and every npm import to its `dependencies`, and fails on an import of an item that doesn't exist. List only what imports don't show. Every component also gets `effect`, `@effect/ui` and `@effect/ui-kit` from the snapshot in `registry/meta.ts`. `kit` is the ui-kit file the component builds on, omitted for pure markup; the page links to its source.
+`scripts/build-registry.ts` adds every `@/registry/new-york/{ui,lib}/<name>` import of a file to its `registryDependencies` and every npm import to its `dependencies`, and fails on an import of an item that doesn't exist. List only what imports don't show. Every component also gets `effect@^4.2.0`, which contains `effect/ui`, `effect/ui/html` and `effect/ui/kit` (`effectDependencies` in `registry/meta.ts`). `kit` is the ui-kit file the component builds on, omitted for pure markup; the page links to its source.
 
 ## Docs page
 

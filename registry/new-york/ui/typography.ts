@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { cn } from "@/registry/new-york/lib/utils"
 
 interface ClassOption {
@@ -33,7 +33,7 @@ export const TypographyBlockquote = <Msg>(h: Html.H<Msg>, options: ClassOption =
 export const TypographyList = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.ul.class(cn("my-6 ml-6 list-disc [&>li]:mt-2", options.class))
 
-/** Code in running text: `TypographyInlineCode(h).children("@effect/ui-kit")`. */
+/** Code in running text: `TypographyInlineCode(h).children("effect/ui/kit")`. */
 export const TypographyInlineCode = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.code.class(
     cn("bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold", options.class)

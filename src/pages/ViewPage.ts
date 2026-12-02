@@ -1,5 +1,5 @@
-import { Head } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Head } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { itemByName, renderable } from "#site/registry"
 

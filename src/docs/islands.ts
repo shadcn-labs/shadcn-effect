@@ -10,8 +10,14 @@ export const DocIslands = {
   ComponentPreview: Schema.Struct({ name: Schema.String }),
   /** A registry file, highlighted: `::ComponentSource{name="button"}`. */
   ComponentSource: Schema.Struct({ name: Schema.String }),
+  /** An item's install steps: the `shadcn add` command, or its packages and files by hand. */
+  Installation: Schema.Struct({ name: Schema.String }),
   /** The `shadcn add` command for an item, per package manager. */
   InstallCommand: Schema.Struct({ name: Schema.String }),
+  /** A command per package manager: `::Command{args="shadcn@latest add @shadcn-effect/button"}` runs `pnpm dlx …`, `npx …`. */
+  Command: Schema.Struct({ args: Schema.String }),
+  /** An install per package manager: `::Install{packages="effect@^4.2.0"}` runs `pnpm add …`, `npm install …`. */
+  Install: Schema.Struct({ packages: Schema.String }),
   /** A callout box around Markdown. */
   Callout: Schema.Struct({ title: Schema.optionalKey(Schema.String) })
 }
@@ -19,6 +25,6 @@ export const DocIslands = {
 export const DocFrontmatter = Schema.Struct({
   title: Schema.String,
   description: Schema.String,
-  /** The `@effect/ui-kit` primitive a component builds on. */
+  /** The `effect/ui/kit` primitive a component builds on. */
   kit: Schema.optionalKey(Schema.String)
 })

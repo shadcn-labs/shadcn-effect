@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { ToggleGroup } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { ToggleGroup } from "effect/ui/kit"
 import { toggleVariants, type ToggleVariants } from "@/registry/new-york/ui/toggle"
 import { cn } from "@/registry/new-york/lib/utils"
 

@@ -7,11 +7,7 @@ description: A composable, themeable and customizable sidebar component.
 
 ## Installation
 
-::InstallCommand{name="sidebar"}
-
-Or copy the source into `components/ui/sidebar.ts`:
-
-::ComponentSource{name="sidebar"}
+::Installation{name="sidebar"}
 
 ## Usage
 
@@ -75,4 +71,4 @@ Below the `md` breakpoint the sidebar opens as a sheet over the page, with a bac
 
 ## Blocks
 
-The [sidebar blocks](/blocks#sidebar) build sixteen layouts with it: collapsible groups, submenus, floating and inset variants, nested sidebars, a file tree, a calendar and a sidebar in a dialog.
+It builds layouts from collapsible groups and submenus to floating and inset variants, nested sidebars, a file tree and a sidebar in a dialog.

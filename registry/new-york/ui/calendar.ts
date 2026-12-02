@@ -1,11 +1,11 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import {
   Calendar as CalendarPrimitive,
   CalendarEvents,
   RangeCalendar as RangeCalendarPrimitive,
   RangeCalendarEvents
-} from "@effect/ui-kit"
+} from "effect/ui/kit"
 import { DateTime } from "effect"
 import { buttonVariants, type ButtonVariants } from "@/registry/new-york/ui/button"
 import { Icon } from "@/registry/new-york/lib/icon"

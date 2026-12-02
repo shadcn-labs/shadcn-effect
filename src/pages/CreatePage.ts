@@ -1,5 +1,5 @@
-import { Command, Head, Mount, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, Head, Mount, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import {
   BASE_COLORS,
@@ -191,7 +191,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(item.name)
                   .class(chip(preset?.name === item.name))
-                  .attrs({ type: "button", "aria-pressed": String(preset?.name === item.name) })
+                  .attrs({ type: "button", "aria-pressed": preset?.name === item.name ? "true" : "false" })
                   .on("click", CreatePageMessage.PickedPreset({ preset: item.name }))
                   .children(
                     h.span.class("flex flex-col").children(
@@ -208,7 +208,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(style.name)
                   .class(chip(config.style === style.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.style === style.name) })
+                  .attrs({ type: "button", "aria-pressed": config.style === style.name ? "true" : "false" })
                   .on("click", pick("style", style.name))
                   .children(
                     h.span.class("flex flex-col").children(
@@ -225,7 +225,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(color.name)
                   .class(chip(config.baseColor === color.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.baseColor === color.name) })
+                  .attrs({ type: "button", "aria-pressed": config.baseColor === color.name ? "true" : "false" })
                   .on("click", pick("baseColor", color.name))
                   .children(
                     h.span
@@ -242,7 +242,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(theme.name)
                   .class(chip(config.theme === theme.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.theme === theme.name) })
+                  .attrs({ type: "button", "aria-pressed": config.theme === theme.name ? "true" : "false" })
                   .on("click", pick("theme", theme.name))
                   .children(h.span.class("size-4 shrink-0 rounded-full").style({ background: themeSwatch(theme.name) }), theme.title)
               )
@@ -254,7 +254,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(theme.name)
                   .class(chip(config.chartColor === theme.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.chartColor === theme.name) })
+                  .attrs({ type: "button", "aria-pressed": config.chartColor === theme.name ? "true" : "false" })
                   .on("click", pick("chartColor", theme.name))
                   .children(
                     h.span.class("flex shrink-0 -space-x-1").children(
@@ -276,7 +276,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(library.name)
                   .class(chip(config.iconLibrary === library.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.iconLibrary === library.name) })
+                  .attrs({ type: "button", "aria-pressed": config.iconLibrary === library.name ? "true" : "false" })
                   .on("click", pick("iconLibrary", library.name))
                   .children(
                     h.span.class("flex-1").children(library.title),
@@ -295,7 +295,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(font.name)
                   .class(chip(config.font === font.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.font === font.name) })
+                  .attrs({ type: "button", "aria-pressed": config.font === font.name ? "true" : "false" })
                   .on("click", pick("font", font.name))
                   .children(h.span.style({ fontFamily: font.family }).children(font.title))
               )
@@ -304,14 +304,14 @@ export const CreatePage = Html.component({
               h.button
                 .key("inherit")
                 .class(chip(config.fontHeading === "inherit"))
-                .attrs({ type: "button", "aria-pressed": String(config.fontHeading === "inherit") })
+                .attrs({ type: "button", "aria-pressed": config.fontHeading === "inherit" ? "true" : "false" })
                 .on("click", pick("fontHeading", "inherit"))
                 .children("Same as body"),
               ...FONTS.map((font) =>
                 h.button
                   .key(font.name)
                   .class(chip(config.fontHeading === font.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.fontHeading === font.name) })
+                  .attrs({ type: "button", "aria-pressed": config.fontHeading === font.name ? "true" : "false" })
                   .on("click", pick("fontHeading", font.name))
                   .children(h.span.style({ fontFamily: font.family }).children(font.title))
               )
@@ -323,7 +323,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(radius.name)
                   .class(chip(config.radius === radius.name))
-                  .attrs({ type: "button", "aria-pressed": String(config.radius === radius.name) })
+                  .attrs({ type: "button", "aria-pressed": config.radius === radius.name ? "true" : "false" })
                   .on("click", pick("radius", radius.name))
                   .children(
                     h.span
@@ -340,7 +340,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(color.value)
                   .class(chip(config.menuColor === color.value))
-                  .attrs({ type: "button", "aria-pressed": String(config.menuColor === color.value) })
+                  .attrs({ type: "button", "aria-pressed": config.menuColor === color.value ? "true" : "false" })
                   .on("click", pick("menuColor", color.value))
                   .children(color.label)
               )
@@ -352,7 +352,7 @@ export const CreatePage = Html.component({
                 h.button
                   .key(accent.value)
                   .class(chip(config.menuAccent === accent.value))
-                  .attrs({ type: "button", "aria-pressed": String(config.menuAccent === accent.value) })
+                  .attrs({ type: "button", "aria-pressed": config.menuAccent === accent.value ? "true" : "false" })
                   .on("click", pick("menuAccent", accent.value))
                   .children(accent.label)
               )
@@ -361,13 +361,13 @@ export const CreatePage = Html.component({
               h.button
                 .key("ltr")
                 .class(chip(!config.rtl))
-                .attrs({ type: "button", "aria-pressed": String(!config.rtl) })
+                .attrs({ type: "button", "aria-pressed": !config.rtl ? "true" : "false" })
                 .on("click", pick("rtl", "false"))
                 .children("Left to right"),
               h.button
                 .key("rtl")
                 .class(chip(config.rtl))
-                .attrs({ type: "button", "aria-pressed": String(config.rtl) })
+                .attrs({ type: "button", "aria-pressed": config.rtl ? "true" : "false" })
                 .on("click", pick("rtl", "true"))
                 .children("Right to left")
             ])
@@ -381,7 +381,7 @@ export const CreatePage = Html.component({
                 `${STYLES.find((style) => style.name === config.style)?.title} · ${ICON_LIBRARIES.find((library) => library.name === config.iconLibrary)?.title} · ${FONTS.find((font) => font.name === config.font)?.title ?? config.font}`
               )
             ),
-            CommandLine(h, { key: "init", props: { args: `init "${initUrl}"`, class: "my-0 bg-background" } }),
+            CommandLine(h, { key: "init", props: { args: `shadcn@latest init "${initUrl}"`, class: "bg-background" } }),
             h.p.class("text-muted-foreground text-xs").children(
               "Then add components with ",
               h.code.class("bg-muted rounded px-1 font-mono").children("shadcn add @shadcn-effect/button"),

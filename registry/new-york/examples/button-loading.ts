@@ -1,5 +1,5 @@
-import { Command, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { Button } from "@/registry/new-york/ui/button"

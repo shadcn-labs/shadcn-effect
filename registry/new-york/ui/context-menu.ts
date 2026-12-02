@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import { ContextMenu, type ContextMenuParts } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import { ContextMenu, type ContextMenuParts } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 import { menuContent } from "@/registry/new-york/ui/dropdown-menu"
 
@@ -13,7 +13,7 @@ export { ContextMenu }
 export type { ContextMenuParts }
 
 /** A submenu: a `Menu` drawn inside the content, as with a dropdown menu. */
-export { Menu as ContextMenuSub } from "@effect/ui-kit"
+export { Menu as ContextMenuSub } from "effect/ui/kit"
 
 const look = menuContent({
   slot: "context-menu",

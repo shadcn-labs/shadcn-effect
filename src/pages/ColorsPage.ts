@@ -1,5 +1,5 @@
-import { Command, Head, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, Head, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { cn } from "@/registry/new-york/lib/utils"
 import tailwindTheme from "tailwindcss/theme.css?raw"
@@ -60,7 +60,7 @@ export const ColorsPage = Html.component({
           h.button
             .key(format)
             .class(cn("rounded-md px-3 py-1 text-sm", model.format === format ? "bg-accent font-medium" : "text-muted-foreground"))
-            .attrs({ type: "button", role: "radio", "aria-checked": String(model.format === format) })
+            .attrs({ type: "button", role: "radio", "aria-checked": model.format === format ? "true" : "false" })
             .on("click", ColorsPageMessage.PickedFormat({ format }))
             .children(format === "class" ? "Class" : format === "oklch" ? "OKLCH" : "CSS variable")
         )

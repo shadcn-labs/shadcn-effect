@@ -1,4 +1,4 @@
-import { Button as ButtonPrimitive, type ButtonElement, type ButtonProps } from "@effect/ui-kit"
+import { Button as ButtonPrimitive, type ButtonElement, type ButtonProps } from "effect/ui/kit"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/new-york/lib/utils"
 

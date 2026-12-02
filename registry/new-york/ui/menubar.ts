@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Menu, Menubar } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Menu, Menubar } from "effect/ui/kit"
 import { type DropdownMenuParts, DropdownMenuTrigger, menuContent } from "@/registry/new-york/ui/dropdown-menu"
 import { cn } from "@/registry/new-york/lib/utils"
 

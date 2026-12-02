@@ -1,4 +1,4 @@
-import { Toggle as TogglePrimitive, type ToggleElement, type ToggleProps } from "@effect/ui-kit"
+import { Toggle as TogglePrimitive, type ToggleElement, type ToggleProps } from "effect/ui/kit"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/new-york/lib/utils"
 

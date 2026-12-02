@@ -9,6 +9,6 @@
  * })
  * ```
  *
- * shadcn/ui's `direction` re-exports Base UI's provider; this one is `@effect/ui-kit`'s.
+ * shadcn/ui's `direction` re-exports Base UI's provider; this one is `effect/ui/kit`'s.
  */
-export { DirectionProvider } from "@effect/ui-kit"
+export { DirectionProvider } from "effect/ui/kit"

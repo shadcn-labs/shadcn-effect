@@ -1,5 +1,5 @@
-import { Component, type View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import { Component, type View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { type ItemMeta, pascalCase } from "@/registry/meta"
 
 const allItems: ReadonlyArray<ItemMeta> = Object.values(

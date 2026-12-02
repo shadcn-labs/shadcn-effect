@@ -8,14 +8,8 @@ export const SITE_URL = "https://shadcn-effect.dev"
 
 export const registryUrl = (name: string, site: string = SITE_URL) => `${site}/r/${name}.json`
 
-/** The Effect UI snapshot the components are written against. Effect UI isn't on npm yet. */
-export const EFFECT_UI_SHA = "0c871f7"
-
-export const effectDependencies = [
-  "effect",
-  `@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@${EFFECT_UI_SHA}`,
-  `@effect/ui-kit@https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@${EFFECT_UI_SHA}`
-]
+/** Effect UI, its HTML host and the headless kit ship in `effect` itself, from 4.2. */
+export const effectDependencies = ["effect@^4.2.0"]
 
 /** One file in `registry/items/*.json`: a component, its files and its examples. */
 export interface ItemMeta {
@@ -26,7 +20,7 @@ export interface ItemMeta {
   readonly category?: string
   readonly title: string
   readonly description: string
-  /** The `@effect/ui-kit` export it builds on, if any. */
+  /** The `effect/ui/kit` export it builds on, if any. */
   readonly kit?: string
   readonly dependencies?: ReadonlyArray<string>
   /** Other items of this registry, by name. */

@@ -1,5 +1,5 @@
-import type { ButtonElement, InputElement, InputProps } from "@effect/ui-kit"
-import type { Html } from "@effect/ui/html"
+import type { ButtonElement, InputElement, InputProps } from "effect/ui/kit"
+import type { Html } from "effect/ui/html"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Button, type ButtonOptions } from "@/registry/new-york/ui/button"
 import { Input } from "@/registry/new-york/ui/input"

@@ -1,6 +1,6 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { ScrollArea as ScrollAreaPrimitive, type ScrollAreaOrientation, type ScrollAreaProps } from "@effect/ui-kit"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { ScrollArea as ScrollAreaPrimitive, type ScrollAreaOrientation, type ScrollAreaProps } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 type ScrollAreaParts = Component.Headless.Parts<typeof ScrollAreaPrimitive>

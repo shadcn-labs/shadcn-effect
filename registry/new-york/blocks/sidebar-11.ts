@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { ChevronRightIcon, FileIcon, FolderIcon } from "@/registry/new-york/lib/icons"
@@ -55,6 +55,7 @@ const treeNode = <Msg>(
   const path = `${parent}/${name}`
   return SidebarMenuItem(h).key(name).children(
     Collapsible(h, {
+      key: path,
       props: { open: open.includes(path) },
       onEmit: { Toggled: ({ open }) => Sidebar11Message.ToggledFolder({ path, open }) as never, Settled: silent },
       view: (collapsible) =>

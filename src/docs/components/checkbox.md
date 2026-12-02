@@ -8,11 +8,7 @@ kit: Checkbox
 
 ## Installation
 
-::InstallCommand{name="checkbox"}
-
-Or copy the source into `components/ui/checkbox.ts`:
-
-::ComponentSource{name="checkbox"}
+::Installation{name="checkbox"}
 
 ## Usage
 
@@ -38,7 +34,7 @@ h.div.class("flex items-center gap-3").children(
 For markup of your own, such as a whole card that toggles the checkbox, draw `CheckboxRoot` and `CheckboxIndicator` inside the kit's `Checkbox`:
 
 ```ts
-import { Checkbox as CheckboxPrimitive } from "@effect/ui-kit"
+import { Checkbox as CheckboxPrimitive } from "effect/ui/kit"
 import { CheckboxIndicator, CheckboxRoot } from "@/components/ui/checkbox"
 
 CheckboxPrimitive(h, {

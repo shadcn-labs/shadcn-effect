@@ -1,3 +1,5 @@
+@import "goeist/sans.css";
+@import "goeist/mono.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/noto-sans";
@@ -104,6 +106,17 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* The docs chrome, as on the other Shadcn Labs sites. */
+  --site-accent: var(--accent);
+  --docs-foreground: oklch(0.269 0 0);
+  --header-height: 3.5rem;
+  --footer-height: 3.5rem;
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --footer-height: 6rem;
+  }
 }
 
 .dark {
@@ -139,13 +152,16 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --site-accent: oklch(0.371 0 0);
+  --docs-foreground: oklch(0.87 0 0);
 }
 
 @theme inline {
-  --font-sans: var(--design-font-sans, "Geist Variable", ui-sans-serif, system-ui, sans-serif);
-  --font-mono: var(--design-font-mono, "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace);
+  /* Goeist is the site's font; inside a preview, `designCss` sets the picked fonts. */
+  --font-sans: var(--design-font-sans, "Goeist", ui-sans-serif, system-ui, sans-serif);
+  --font-mono: "Goeist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: var(--design-font-serif, ui-serif, Georgia, serif);
-  --font-heading: var(--design-font-heading, var(--font-sans));
+  --font-heading: var(--design-font-heading, var(--design-font-sans, "Goeist", ui-sans-serif, system-ui, sans-serif));
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -178,6 +194,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
+  --color-site-accent: var(--site-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -191,6 +208,13 @@
     @apply scroll-pt-20;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* A preview computes its own font from the picked one, instead of inheriting the site's. */
+  [data-demo]:not([data-slot="component-preview"]),
+  [data-design-scope] {
+    /* The default design's font (Nova / Geist), until a saved design overrides it. */
+    --design-font-sans: "Geist Variable", sans-serif;
+    @apply font-sans;
   }
 }

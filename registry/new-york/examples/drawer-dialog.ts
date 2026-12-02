@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html, HtmlSubscription } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html, HtmlSubscription } from "effect/ui/html"
 import { Schema } from "effect"
 import { cn } from "@/registry/new-york/lib/utils"
 import { Button } from "@/registry/new-york/ui/button"

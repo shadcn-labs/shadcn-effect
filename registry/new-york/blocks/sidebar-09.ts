@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { ArchiveXIcon, CommandIcon, FileIcon, GalleryVerticalEndIcon, InboxIcon, SendIcon, Trash2Icon } from "@/registry/new-york/lib/icons"

@@ -7,11 +7,7 @@ description: A carousel with motion and swipe built using CSS scroll snapping.
 
 ## Installation
 
-::InstallCommand{name="carousel"}
-
-Or copy the source into `components/ui/carousel.ts`:
-
-::ComponentSource{name="carousel"}
+::Installation{name="carousel"}
 
 ## Usage
 

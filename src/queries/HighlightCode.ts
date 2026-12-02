@@ -1,4 +1,4 @@
-import { Query } from "@effect/ui"
+import { Query } from "effect/ui"
 import { parseStyle, resolveStyle } from "@/registry/design/resolve"
 import { Effect, Schema } from "effect"
 import type { HighlighterCore } from "shiki/core"
@@ -95,6 +95,33 @@ export class RegistrySource extends Query.Service<RegistrySource>()("site/Regist
         .replaceAll("@/registry/new-york/examples/", "@/components/examples/")
         .replaceAll("@/registry/new-york/blocks/", "@/components/blocks/")
       return highlight(code, "ts")
+    })
+  )
+}
+
+/**
+ * The npm packages a registry item's files import, as a manual install needs
+ * them: `effect@^4.2.0` for Effect UI and its kit, then the rest by name.
+ */
+export class ItemPackages extends Query.Service<ItemPackages>()("site/ItemPackages", {
+  args: { files: Schema.Array(Schema.String) },
+  success: Schema.Array(Schema.String),
+  error: Schema.Never,
+  staleTime: "1 hour"
+}) {
+  static readonly layer = this.toLayer(({ files }) =>
+    Effect.promise(async () => {
+      const packages = new Set<string>()
+      for (const file of files) {
+        const load = sources[`/registry/new-york/${file}`]
+        if (load === undefined) continue
+        for (const [, specifier] of (await load()).matchAll(/from "([^"]+)"/g)) {
+          if (specifier === undefined || specifier.startsWith(".") || specifier.startsWith("@/")) continue
+          const name = specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/")
+          packages.add(name === "effect" ? "effect@^4.2.0" : name)
+        }
+      }
+      return [...packages].toSorted((a, b) => (a.startsWith("effect") ? -1 : b.startsWith("effect") ? 1 : a.localeCompare(b)))
     })
   )
 }

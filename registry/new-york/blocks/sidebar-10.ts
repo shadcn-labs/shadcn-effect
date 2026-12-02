@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { BlocksIcon, CalendarIcon, HomeIcon, InboxIcon, MessageCircleQuestionIcon, MoreHorizontalIcon, SearchIcon, Settings2Icon, SparklesIcon, StarIcon, Trash2Icon } from "@/registry/new-york/lib/icons"

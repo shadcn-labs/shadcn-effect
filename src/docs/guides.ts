@@ -1,4 +1,4 @@
-import type { Markdown } from "@effect/ui/html"
+import type { Markdown } from "effect/ui/html"
 import type { DocFrontmatter } from "#site/docs/islands"
 
 interface MarkdownModule {
@@ -12,7 +12,7 @@ export interface Doc {
   readonly frontmatter: MarkdownModule["frontmatter"]
 }
 
-const order = ["introduction", "installation", "components-json", "theming", "dark-mode", "cli", "effect-ui"]
+const order = ["introduction", "installation", "theming", "registry", "mcp", "changelog"]
 
 const toDocs = (modules: Record<string, MarkdownModule>): ReadonlyArray<Doc> =>
   Object.entries(modules).map(([path, module]) => ({

@@ -1,5 +1,5 @@
-import { Command, Mount, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, Mount, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { DEFAULT_CONFIG, parseConfig } from "@/registry/design/config"
 import { ApplyDesign, DesignConfigSchema, readSavedConfig } from "#site/design/design"

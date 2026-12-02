@@ -7,11 +7,7 @@ description: Beautiful charts. Built with SVG. Copy and paste into your apps.
 
 ## Installation
 
-::InstallCommand{name="chart"}
-
-Or copy the source into `components/ui/chart.ts`:
-
-::ComponentSource{name="chart"}
+::Installation{name="chart"}
 
 ## Usage
 
@@ -60,4 +56,3 @@ Each key of `config` becomes `--color-<key>` on the chart's container. Use the t
 
 `ChartContainer`, `ChartTooltipContent` and `ChartLegendContent` are exported, for a chart the functions above don't draw.
 
-See every kind on the [charts page](/charts).

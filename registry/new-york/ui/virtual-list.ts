@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { VirtualList } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { VirtualList } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /**

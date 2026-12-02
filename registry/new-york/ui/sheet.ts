@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Dialog } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Dialog } from "effect/ui/kit"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { cn } from "@/registry/new-york/lib/utils"
 import { Button } from "@/registry/new-york/ui/button"
@@ -68,7 +68,7 @@ export const SheetContent = <Msg>(
     )
     .attrs({ "data-slot": "sheet-content", "data-side": side })
     .forward((popup) => {
-      const portal = sheet.portal(h.dialog)
+      const portal = sheet.portal(h.div)
       if (portal === undefined) return h.el("template")
       return portal.attr("data-slot", "sheet-portal").children(
         SheetOverlay(h, sheet),

@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Avatar } from "@/registry/new-york/ui/avatar"
 import { Button } from "@/registry/new-york/ui/button"

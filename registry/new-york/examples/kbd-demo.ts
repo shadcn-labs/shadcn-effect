@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Kbd, KbdGroup } from "@/registry/new-york/ui/kbd"
 

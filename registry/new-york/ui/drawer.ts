@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Drawer, DrawerProvider } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Drawer, DrawerProvider } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /**
@@ -71,7 +71,7 @@ export const DrawerContent = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options:
     )
     .attr("data-slot", "drawer-content")
     .forward((popup) => {
-      const portal = drawer.portal(h.dialog)
+      const portal = drawer.portal(h.div)
       if (portal === undefined) return h.el("template")
       return portal.attr("data-slot", "drawer-portal").children(
         DrawerOverlay(h, drawer),

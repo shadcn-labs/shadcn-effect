@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { GalleryVerticalEndIcon, MoreHorizontalIcon } from "@/registry/new-york/lib/icons"
@@ -55,6 +55,7 @@ export const Sidebar06 = Html.component({
                   docsNav.map((section) =>
                     SidebarMenuItem(h).key(section.title).children(
                       DropdownMenu(h, {
+                        key: section.title,
                         props: {
                           open: model.open === section.title,
                           items: (section.items ?? []).map((item) => ({ value: item.title, label: item.title })),

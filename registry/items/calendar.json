@@ -3,9 +3,6 @@
   "title": "Calendar",
   "description": "A date field component that allows users to enter and edit date.",
   "kit": "Calendar",
-  "dependencies": [
-    "lucide"
-  ],
   "registryDependencies": [
     "utils",
     "icon",

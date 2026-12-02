@@ -1,12 +1,12 @@
-import { Mount, UiSchema } from "@effect/ui"
-import type { Component } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Mount, UiSchema } from "effect/ui"
+import type { Component } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { PanelLeftIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
 import { buttonVariants } from "@/registry/new-york/ui/button"
-import type { InputElement } from "@effect/ui-kit"
+import type { InputElement } from "effect/ui/kit"
 import { Input } from "@/registry/new-york/ui/input"
 import { Separator } from "@/registry/new-york/ui/separator"
 import { Skeleton } from "@/registry/new-york/ui/skeleton"
@@ -132,7 +132,7 @@ export const SidebarProvider = Html.component({
           )
         )),
       toggle: p.part("button", (b) =>
-        b.attrs({ type: "button", "aria-expanded": String(model.mobile ? model.openMobile : open) }).on(
+        b.attrs({ type: "button", "aria-expanded": (model.mobile ? model.openMobile : open) ? "true" : "false" }).on(
           "click",
           () => SidebarMessage.ClickedToggle()
         )),

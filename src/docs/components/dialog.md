@@ -8,11 +8,7 @@ kit: Dialog
 
 ## Installation
 
-::InstallCommand{name="dialog"}
-
-Or copy the source into `components/ui/dialog.ts`:
-
-::ComponentSource{name="dialog"}
+::Installation{name="dialog"}
 
 ## Usage
 

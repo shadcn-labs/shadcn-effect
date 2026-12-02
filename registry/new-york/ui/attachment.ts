@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/new-york/lib/utils"
 import { Button, type ButtonOptions } from "@/registry/new-york/ui/button"

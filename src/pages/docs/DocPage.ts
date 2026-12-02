@@ -1,5 +1,5 @@
-import { Head } from "@effect/ui"
-import { Html, HtmlHead, Markdown } from "@effect/ui/html"
+import { Head } from "effect/ui"
+import { Html, HtmlHead, Markdown } from "effect/ui/html"
 import { Schema } from "effect"
 import { DocMarkdown, tableOfContents } from "#site/components/DocMarkdown"
 import { DocsLayout } from "#site/components/DocsLayout"
@@ -28,14 +28,10 @@ export const DocPage = Html.component({
     const document = Markdown.decodeDocument(guide.document)
     return DocsLayout(h, {
       route,
+      title: guide.frontmatter.title,
+      description: guide.frontmatter.description,
       toc: tableOfContents(document),
-      children: [
-        h.div.class("mb-8 flex flex-col gap-2").children(
-          h.h1.class("scroll-m-20 text-3xl font-semibold tracking-tight").children(guide.frontmatter.title),
-          h.p.class("text-muted-foreground text-base").children(guide.frontmatter.description)
-        ),
-        h.div.class("text-[15px]").children(DocMarkdown(h, document))
-      ]
+      children: [DocMarkdown(h, document)]
     })
   }
 })

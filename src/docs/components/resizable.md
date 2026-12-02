@@ -7,11 +7,7 @@ description: Resizable panel groups and layouts with keyboard support.
 
 ## Installation
 
-::InstallCommand{name="resizable"}
-
-Or copy the source into `components/ui/resizable.ts`:
-
-::ComponentSource{name="resizable"}
+::Installation{name="resizable"}
 
 ## Usage
 

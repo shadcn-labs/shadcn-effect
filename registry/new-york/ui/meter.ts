@@ -1,6 +1,6 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Meter as MeterPrimitive } from "@effect/ui-kit"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Meter as MeterPrimitive } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 type MeterParts = Component.Headless.Parts<typeof MeterPrimitive>

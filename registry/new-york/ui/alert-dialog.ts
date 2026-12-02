@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import { AlertDialog, type AlertDialogParts } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import { AlertDialog, type AlertDialogParts } from "effect/ui/kit"
 import { Button, type ButtonOptions } from "@/registry/new-york/ui/button"
 import { cn } from "@/registry/new-york/lib/utils"
 
@@ -56,7 +56,7 @@ export const AlertDialogContent = <Msg>(
     )
     .attrs({ "data-slot": "alert-dialog-content", "data-size": options.size ?? "default" })
     .forward((popup) => {
-      const portal = alertDialog.portal(h.dialog)
+      const portal = alertDialog.portal(h.div)
       if (portal === undefined) return h.el("template")
       return portal.attr("data-slot", "alert-dialog-portal").children(AlertDialogOverlay(h, alertDialog), popup)
     })

@@ -1,5 +1,5 @@
-import { type Component, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { type Component, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import type { VariantProps } from "class-variance-authority"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"

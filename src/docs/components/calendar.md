@@ -8,11 +8,7 @@ kit: Calendar
 
 ## Installation
 
-::InstallCommand{name="calendar"}
-
-Or copy the source into `components/ui/calendar.ts`:
-
-::ComponentSource{name="calendar"}
+::Installation{name="calendar"}
 
 ## Usage
 
@@ -41,21 +37,19 @@ Every date the calendar emits is midnight UTC on the picked day. The days are fo
 
 The arrow keys move by a day or a week, Home and End to the start and end of the week, Page Up and Page Down by a month, with Shift by a year. Enter and Space pick the focused day. In a `RangeCalendar`, Escape drops a range in progress.
 
-## Examples
-
-### Range Calendar
+## Range Calendar
 
 The first press sets one end of the range, the second the other. Between them, the range previews up to the day under the pointer or the focus.
 
 ::ComponentPreview{name="calendar-range"}
 
-### Multiple Months
+## Multiple Months
 
 `months` shows several months side by side.
 
 ::ComponentPreview{name="calendar-multiple-months"}
 
-### Unavailable Days
+## Unavailable Days
 
 `min` and `max` disable the days outside them, and keyboard focus stays inside. `isUnavailable` marks days that can be focused but not picked, here the weekends.
 

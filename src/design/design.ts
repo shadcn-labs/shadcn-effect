@@ -1,4 +1,4 @@
-import { Command } from "@effect/ui"
+import { Command } from "effect/ui"
 import { Effect, Schema } from "effect"
 import {
   BASE_COLOR_NAMES,
@@ -30,6 +30,9 @@ export const DesignConfigSchema = Schema.Struct({
 const block = (selector: string, vars: Readonly<Record<string, string>>) =>
   `${selector}{${Object.entries(vars).map(([name, value]) => `--${name}:${value};`).join("")}}`
 
+/** Where the picked fonts apply: every preview, but not a component preview's tabs and code. */
+export const DESIGN_SCOPE = "[data-demo]:not([data-slot=component-preview]),[data-design-scope]"
+
 /** The theme's variables and fonts for a configuration, as CSS. */
 export const designCss = (config: DesignConfig) => {
   const { light, dark } = themeVars(config)
@@ -43,7 +46,9 @@ export const designCss = (config: DesignConfig) => {
   if (heading !== undefined) fonts["design-font-heading"] = heading.family
   const inverted = config.menuColor === "inverted" || config.menuColor === "inverted-translucent"
   return [
-    block(":root", { ...light, ...fonts }),
+    block(":root", light),
+    // The picked fonts dress the previews only: the site's own text stays in Goeist.
+    Object.keys(fonts).length === 0 ? "" : block(DESIGN_SCOPE, fonts),
     block(".dark", dark),
     inverted ? `${block(".cn-menu-target", dark)}.cn-menu-target{color-scheme:dark}` : ""
   ].join("")

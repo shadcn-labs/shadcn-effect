@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { CheckIcon, Settings2Icon, BellIcon, MenuIcon, HouseIcon, PaintbrushIcon, MessageCircleIcon, GlobeIcon, KeyboardIcon, LinkIcon, LockIcon, VideoIcon } from "@/registry/new-york/lib/icons"

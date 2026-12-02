@@ -11,7 +11,7 @@
  *   `shadcn init` without a server. The server's `/init` builds one for any
  *   configuration.
  *
- * Every component also depends on `effect`, `@effect/ui` and `@effect/ui-kit`.
+ * Every component also depends on `effect`, `effect/ui` and `effect/ui/kit`.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import * as path from "node:path"
@@ -61,7 +61,7 @@ for (const meta of metas) {
 
 const known = new Set([...libItems.map((item) => item.name), ...metas.map((meta) => meta.name)])
 // Packages every component gets through `effectDependencies`.
-const provided: Record<string, true> = { effect: true, "@effect/ui": true, "@effect/ui-kit": true }
+const provided: Record<string, true> = { effect: true }
 
 /**
  * What a set of files imports: this registry's items, from

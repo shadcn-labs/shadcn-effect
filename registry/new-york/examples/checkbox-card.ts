@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
-import { Checkbox as CheckboxPrimitive } from "@effect/ui-kit"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
+import { Checkbox as CheckboxPrimitive } from "effect/ui/kit"
 import { Schema } from "effect"
 import { CheckboxIndicator, CheckboxRoot } from "@/registry/new-york/ui/checkbox"
 

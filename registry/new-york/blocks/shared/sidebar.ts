@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon, type IconSet } from "@/registry/new-york/lib/icon"
 import {
@@ -477,6 +477,7 @@ export const NavMain = Html.component({
         platformNav.map((item) =>
           SidebarMenuItem(h).key(item.title).children(
             Collapsible(h, {
+              key: item.title,
               props: { open: model.open.includes(item.title) },
               onEmit: { Toggled: ({ open }) => NavMainMessage.ToggledItem({ title: item.title, open }), Settled: silent },
               view: (collapsible) =>
@@ -535,6 +536,7 @@ export const NavProjects = Html.component({
           SidebarMenuItem(h).key(project.name).children(
             SidebarMenuButton(h, { element: link(h, project.url) }).children(Icon(h, project.icon), h.span(project.name)),
             DropdownMenu(h, {
+              key: project.name,
               props: { open: model.open === project.name, items: projectActions, side: "right", align: "start" },
               onEmit: {
                 RequestedOpen: () => NavProjectsMessage.RequestedOpen({ name: project.name }),
@@ -584,8 +586,8 @@ const userActions = [
   { value: "logout", label: "Log out" }
 ]
 
-const userCard = <Msg>(h: Html.H<Msg>) => [
-  Avatar(h, { key: "avatar", props: { src: user.avatar }, alt: user.name, fallback: "CN", class: "size-8 rounded-lg" }),
+const userCard = <Msg>(h: Html.H<Msg>, place: "trigger" | "label") => [
+  Avatar(h, { key: `avatar-${place}`, props: { src: user.avatar }, alt: user.name, fallback: "CN", class: "size-8 rounded-lg" }),
   h.div.key("name").class("grid flex-1 text-left text-sm leading-tight").children(
     h.span.class("truncate font-medium").children(user.name),
     h.span.class("truncate text-xs").children(user.email)
@@ -622,10 +624,10 @@ export const NavUser = Html.component({
                 element: DropdownMenuTrigger(h, menu),
                 size: "lg",
                 class: "data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
-              }).children(userCard(h), Icon(h, ChevronsUpDownIcon, { class: "ml-auto size-4" })),
+              }).children(userCard(h, "trigger"), Icon(h, ChevronsUpDownIcon, { class: "ml-auto size-4" })),
               DropdownMenuContent(h, menu, { class: "w-fit min-w-56" }).children(
                 DropdownMenuLabel(h, menu, { class: "p-0 font-normal" }).children(
-                  h.div.class("flex items-center gap-2 px-1 py-1.5 text-left text-sm").children(userCard(h))
+                  h.div.class("flex items-center gap-2 px-1 py-1.5 text-left text-sm").children(userCard(h, "label"))
                 ),
                 DropdownMenuSeparator(h, menu),
                 DropdownMenuGroup(h, menu, { group: "pro" }).children(

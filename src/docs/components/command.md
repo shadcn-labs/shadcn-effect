@@ -8,11 +8,7 @@ kit: Autocomplete
 
 ## Installation
 
-::InstallCommand{name="command"}
-
-Or copy the source into `components/ui/command.ts`:
-
-::ComponentSource{name="command"}
+::Installation{name="command"}
 
 ## Usage
 

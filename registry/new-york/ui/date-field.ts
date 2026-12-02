@@ -1,6 +1,6 @@
-import type { Component, View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { DateField as DateFieldPrimitive } from "@effect/ui-kit"
+import type { Component, View } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { DateField as DateFieldPrimitive } from "effect/ui/kit"
 import { inputClass } from "@/registry/new-york/ui/input"
 import { cn } from "@/registry/new-york/lib/utils"
 

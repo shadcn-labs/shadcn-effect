@@ -1,12 +1,12 @@
-import { HtmlServer } from "@effect/ui/html"
+import { HtmlServer } from "effect/ui/html"
 import { Effect, Layer, Option } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
-import { document } from "virtual:@effect/ui/document"
+import { document } from "virtual:effect/ui/document"
 import { parseConfig, registryBase } from "@/registry/design/config"
 import { effectDependencies, SITE_URL } from "@/registry/meta"
 import { App } from "#site/App"
 import { guides } from "#site/docs/guides"
-import { blockItems, items } from "#site/registry"
+import { items } from "#site/registry"
 import { AppRoute } from "#site/routes"
 
 const json = (body: unknown) =>
@@ -14,7 +14,7 @@ const json = (body: unknown) =>
 
 /**
  * `GET /init?style=…&iconLibrary=…&baseColor=…`: the `registry:base` item for
- * any configuration of the Create page, for `shadcn init "<url>"`. Unknown or
+ * any design configuration, for `shadcn init "<url>"`. Unknown or
  * missing options keep their defaults. The presets also exist as static files,
  * `r/init/<preset>.json`, for hosts without a server.
  */
@@ -43,14 +43,9 @@ export default Layer.mergeAll(init, pages)
 
 export const prerender = [
   AppRoute.print(AppRoute.Home()),
-  AppRoute.print(AppRoute.Create()),
   AppRoute.print(AppRoute.Components()),
-  AppRoute.print(AppRoute.Themes()),
-  AppRoute.print(AppRoute.Colors()),
-  AppRoute.print(AppRoute.Blocks()),
-  AppRoute.print(AppRoute.Charts()),
+  AppRoute.print(AppRoute.Sponsors()),
   ...guides.map((guide) => AppRoute.print(AppRoute.Doc({ params: { slug: guide.slug } }))),
   ...items.map((item) => AppRoute.print(AppRoute.Component({ params: { name: item.name } }))),
-  ...blockItems.map((item) => AppRoute.print(AppRoute.View({ params: { name: item.name } }))),
   "/404"
 ]

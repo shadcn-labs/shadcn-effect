@@ -1,4 +1,4 @@
-import { Input as InputPrimitive, type InputElement, type InputProps } from "@effect/ui-kit"
+import { Input as InputPrimitive, type InputElement, type InputProps } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 export const inputClass =

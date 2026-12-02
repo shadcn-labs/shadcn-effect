@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Icon, type IconData, type IconSet } from "@/registry/new-york/lib/icon"
 import { cn } from "@/registry/new-york/lib/utils"
 import { ChevronRightIcon, MoreHorizontalIcon } from "@/registry/new-york/lib/icons"

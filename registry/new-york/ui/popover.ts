@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Popover } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Popover } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /**
@@ -62,7 +62,7 @@ export const PopoverContent = <Msg>(h: Html.H<Msg>, popover: PopoverParts, optio
     )
     .attr("data-slot", "popover-content")
     .forward((popup) => {
-      const portal = popover.portal(h.dialog)
+      const portal = popover.portal(h.div)
       if (portal === undefined) return h.el("template")
       return portal
         .attr("data-slot", "popover-portal")

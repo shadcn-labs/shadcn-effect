@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /** A pulsing placeholder while content loads: `Skeleton(h, { class: "h-4 w-[250px]" })`. */

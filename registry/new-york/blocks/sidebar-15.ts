@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { DateTime, Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { BlocksIcon, CalendarIcon, CheckIcon, ChevronRightIcon, HomeIcon, InboxIcon, MessageCircleQuestionIcon, PlusIcon, SearchIcon, Settings2Icon, SparklesIcon, Trash2Icon } from "@/registry/new-york/lib/icons"
@@ -146,6 +146,7 @@ export const Sidebar15 = Html.component({
                 h.div.key(group.name).children(
                   SidebarGroup(h, { class: "py-0" }).children(
                     Collapsible(h, {
+                      key: group.name,
                       props: { open: !model.closed.includes(group.name) },
                       onEmit: { Toggled: ({ open }) => Sidebar15Message.ToggledCalendars({ name: group.name, open }), Settled: silent },
                       view: (collapsible) =>

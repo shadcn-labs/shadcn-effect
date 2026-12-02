@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import { Switch as SwitchPrimitive, type SwitchButton, type SwitchParts, type SwitchProps } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import { Switch as SwitchPrimitive, type SwitchButton, type SwitchParts, type SwitchProps } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 export type SwitchSize = "sm" | "default"

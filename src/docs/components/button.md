@@ -8,11 +8,7 @@ kit: Button
 
 ## Installation
 
-::InstallCommand{name="button"}
-
-Or copy the source into `components/ui/button.ts`:
-
-::ComponentSource{name="button"}
+::Installation{name="button"}
 
 ## Usage
 
@@ -40,43 +36,41 @@ To draw a part of another component as a button, such as a dialog's trigger, pas
 Button(h, { variant: "outline", element: dialog.trigger(h.button) }).children("Open")
 ```
 
-## Examples
-
-### Size
+## Size
 
 ::ComponentPreview{name="button-size"}
 
-### Secondary
+## Secondary
 
 ::ComponentPreview{name="button-secondary"}
 
-### Destructive
+## Destructive
 
 ::ComponentPreview{name="button-destructive"}
 
-### Outline
+## Outline
 
 ::ComponentPreview{name="button-outline"}
 
-### Ghost
+## Ghost
 
 ::ComponentPreview{name="button-ghost"}
 
-### Link
+## Link
 
 ::ComponentPreview{name="button-link"}
 
-### Icon
+## Icon
 
 ::ComponentPreview{name="button-icon"}
 
-### With Icon
+## With Icon
 
 The spacing between the icon and the text adjusts to the button's size.
 
 ::ComponentPreview{name="button-with-icon"}
 
-### Loading
+## Loading
 
 `focusableWhenDisabled` keeps focus on the button while it works.
 

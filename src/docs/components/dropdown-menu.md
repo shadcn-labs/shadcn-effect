@@ -8,11 +8,7 @@ kit: Menu
 
 ## Installation
 
-::InstallCommand{name="dropdown-menu"}
-
-Or copy the source into `components/ui/dropdown-menu.ts`:
-
-::ComponentSource{name="dropdown-menu"}
+::Installation{name="dropdown-menu"}
 
 ## Usage
 
@@ -89,13 +85,11 @@ DropdownMenuSub(h, {
 })
 ```
 
-## Examples
-
-### Checkboxes
+## Checkboxes
 
 ::ComponentPreview{name="dropdown-menu-checkboxes"}
 
-### Radio Group
+## Radio Group
 
 ::ComponentPreview{name="dropdown-menu-radio-group"}
 

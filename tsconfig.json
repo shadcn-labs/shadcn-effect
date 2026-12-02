@@ -18,7 +18,7 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["vite/client", "node", "@effect/ui/html/HtmlServerViteDocument", "@effect/ui/html/MarkdownContent"],
+    "types": ["vite/client", "node", "effect/ui/html/HtmlServerViteDocument", "effect/ui/html/MarkdownContent"],
     "paths": {
       "@/*": ["./*"]
     }

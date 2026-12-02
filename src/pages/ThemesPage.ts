@@ -1,5 +1,5 @@
-import { Head, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Head, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { BASE_COLORS, type DesignConfig, parseConfig, RADII, themesFor, themeVars } from "@/registry/design/config"
 import { Icon } from "@/registry/new-york/lib/icon"
@@ -93,7 +93,7 @@ export const ThemesPage = Html.component({
             h.button
               .key(color.name)
               .class(chip(config.baseColor === color.name))
-              .attrs({ type: "button", "aria-pressed": String(config.baseColor === color.name) })
+              .attrs({ type: "button", "aria-pressed": config.baseColor === color.name ? "true" : "false" })
               .on("click", pick("baseColor", color.name))
               .children(swatch(color.cssVars.light?.["muted-foreground"], config.baseColor === color.name), color.title)
           )
@@ -104,7 +104,7 @@ export const ThemesPage = Html.component({
             h.button
               .key(theme.name)
               .class(chip(config.theme === theme.name))
-              .attrs({ type: "button", "aria-pressed": String(config.theme === theme.name) })
+              .attrs({ type: "button", "aria-pressed": config.theme === theme.name ? "true" : "false" })
               .on("click", pick("theme", theme.name))
               .children(swatch(theme.cssVars.light?.["primary"], config.theme === theme.name), theme.title)
           )
@@ -115,7 +115,7 @@ export const ThemesPage = Html.component({
             h.button
               .key(theme.name)
               .class(chip(config.chartColor === theme.name))
-              .attrs({ type: "button", "aria-pressed": String(config.chartColor === theme.name) })
+              .attrs({ type: "button", "aria-pressed": config.chartColor === theme.name ? "true" : "false" })
               .on("click", pick("chartColor", theme.name))
               .children(swatch(theme.cssVars.light?.["chart-2"], config.chartColor === theme.name), theme.title)
           )
@@ -126,7 +126,7 @@ export const ThemesPage = Html.component({
             h.button
               .key(radius.name)
               .class(chip(config.radius === radius.name))
-              .attrs({ type: "button", "aria-pressed": String(config.radius === radius.name) })
+              .attrs({ type: "button", "aria-pressed": config.radius === radius.name ? "true" : "false" })
               .on("click", pick("radius", radius.name))
               .children(radius.label)
           )

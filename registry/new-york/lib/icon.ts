@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /** One icon's drawing: its box, whether it is stroked or filled, and its shapes. */

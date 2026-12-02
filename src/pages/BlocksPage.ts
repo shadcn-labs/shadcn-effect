@@ -1,11 +1,13 @@
-import { Head, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Head, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { cn } from "@/registry/new-york/lib/utils"
 import { InstallCommand } from "#site/components/InstallCommand"
 import { SourceCode } from "#site/components/SourceCode"
 import { blockItems } from "#site/registry"
-import { AppRoute } from "#site/routes"
+
+/** A block alone on a page, for the iframe. The site has no blocks route for now; `ViewPage` renders it once one is added back. */
+const viewHref = (name: string) => `/view/${encodeURIComponent(name)}`
 
 const categories = ["featured", "dashboard", "sidebar", "login", "signup"] as const
 
@@ -38,7 +40,7 @@ const BlockViewer = Html.component({
             h.button
               .key(tab)
               .class(toggle(model.tab === tab))
-              .attrs({ type: "button", "aria-pressed": String(model.tab === tab) })
+              .attrs({ type: "button", "aria-pressed": model.tab === tab ? "true" : "false" })
               .on("click", BlockMessage.PickedTab({ tab }))
               .children(tab === "preview" ? "Preview" : "Code")
           )
@@ -50,14 +52,14 @@ const BlockViewer = Html.component({
             h.button
               .key(width)
               .class(toggle(model.width === width))
-              .attrs({ type: "button", "aria-pressed": String(model.width === width) })
+              .attrs({ type: "button", "aria-pressed": model.width === width ? "true" : "false" })
               .on("click", BlockMessage.PickedWidth({ width }))
               .children(width)
           )
         ),
         h.a
           .class("hover:bg-accent rounded-md border px-2.5 py-1 text-xs font-medium")
-          .attrs({ href: AppRoute.print(AppRoute.View({ params: { name: h.props.name } })), target: "_blank" })
+          .attrs({ href: viewHref(h.props.name), target: "_blank" })
           .children("Open")
       ),
       model.tab === "preview"
@@ -65,7 +67,7 @@ const BlockViewer = Html.component({
           h.iframe
             .class("bg-background mx-auto block h-[720px] border-x transition-[width] duration-300")
             .attrs({
-              src: AppRoute.print(AppRoute.View({ params: { name: h.props.name } })),
+              src: viewHref(h.props.name),
               title: h.props.title,
               loading: "lazy"
             })

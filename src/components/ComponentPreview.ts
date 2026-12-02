@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { cn } from "@/registry/new-york/lib/utils"
 import { blocks, renderable } from "#site/registry"
@@ -35,16 +35,16 @@ export const ComponentPreview = Html.component({
   },
   view: (h, model) => {
     const demo = renderable(h.props.name)
-    return h.div.class("group relative my-4 flex flex-col gap-2").attr("data-demo", h.props.name).children(
+    return h.div.class("group relative my-4 flex flex-col gap-2").attrs({ "data-demo": h.props.name, "data-slot": "component-preview" }).children(
       h.div.class("flex items-center gap-4 border-b").attr("role", "tablist").children(
         h.button
           .class(tab(model.tab === "preview"))
-          .attrs({ type: "button", role: "tab", "aria-selected": String(model.tab === "preview") })
+          .attrs({ type: "button", role: "tab", "aria-selected": model.tab === "preview" ? "true" : "false" })
           .on("click", ComponentPreviewMessage.ClickedPreviewTab())
           .children("Preview"),
         h.button
           .class(tab(model.tab === "code"))
-          .attrs({ type: "button", role: "tab", "aria-selected": String(model.tab === "code") })
+          .attrs({ type: "button", role: "tab", "aria-selected": model.tab === "code" ? "true" : "false" })
           .on("click", ComponentPreviewMessage.ClickedCodeTab())
           .children("Code")
       ),
@@ -58,7 +58,7 @@ export const ComponentPreview = Html.component({
             h.props.class
           )
         )
-        .attr("role", "tabpanel")
+        .attrs({ role: "tabpanel", "data-design-scope": "" })
         .children(
           demo === undefined
             ? h.p.class("text-muted-foreground text-sm").children(`No example named ${h.props.name}.`)

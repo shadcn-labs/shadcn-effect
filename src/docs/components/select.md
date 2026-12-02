@@ -8,8 +8,4 @@ kit: Select
 
 ## Installation
 
-::InstallCommand{name="select"}
-
-Or copy the source into `components/ui/select.ts`:
-
-::ComponentSource{name="select"}
+::Installation{name="select"}

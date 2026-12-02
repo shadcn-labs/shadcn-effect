@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import {
   CodeBlock,
@@ -10,7 +10,7 @@ import {
   CodeBlockTitle
 } from "@/registry/new-york/ui/code-block"
 
-const code = `import { Html } from "@effect/ui/html"
+const code = `import { Html } from "effect/ui/html"
 
 export const Hello = Html.component({
   name: "Hello",

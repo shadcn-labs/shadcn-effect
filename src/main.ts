@@ -1,4 +1,4 @@
-import { HtmlHydrate } from "@effect/ui/html"
+import { HtmlHydrate } from "effect/ui/html"
 import { Effect, Layer, Option } from "effect"
 import { App } from "#site/App"
 import { renderable } from "#site/registry"

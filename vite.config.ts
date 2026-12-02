@@ -1,5 +1,5 @@
-import { plugin as htmlServer } from "@effect/ui/html/HtmlServerVite"
-import { markdown } from "@effect/ui/html/MarkdownVite"
+import { plugin as htmlServer } from "effect/ui/html/HtmlServerVite"
+import { markdown } from "effect/ui/html/MarkdownVite"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
 import { DocFrontmatter, DocIslands } from "./src/docs/islands.ts"

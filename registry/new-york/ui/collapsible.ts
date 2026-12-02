@@ -1,6 +1,6 @@
-import type { Component } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
-import { Collapsible } from "@effect/ui-kit"
+import type { Component } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Collapsible } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /** The root: owns the panel's id, ARIA and size. Whether it is open lives in your Model. */

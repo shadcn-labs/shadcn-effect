@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
 import { GalleryVerticalEndIcon, MinusIcon, PlusIcon } from "@/registry/new-york/lib/icons"
@@ -51,6 +51,7 @@ export const Sidebar05 = Html.component({
                   docsNav.map((section) =>
                     SidebarMenuItem(h).key(section.title).children(
                       Collapsible(h, {
+                        key: section.title,
                         props: { open: model.open.includes(section.title) },
                         onEmit: { Toggled: ({ open }) => Sidebar05Message.ToggledSection({ title: section.title, open }), Settled: silent },
                         view: (collapsible) =>

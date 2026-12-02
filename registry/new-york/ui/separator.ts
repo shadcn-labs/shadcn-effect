@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import { Separator as SeparatorPrimitive, type SeparatorProps } from "@effect/ui-kit"
+import type { Html } from "effect/ui/html"
+import { Separator as SeparatorPrimitive, type SeparatorProps } from "effect/ui/kit"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /**

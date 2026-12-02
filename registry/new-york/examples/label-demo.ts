@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { Checkbox } from "@/registry/new-york/ui/checkbox"
 import { Label } from "@/registry/new-york/ui/label"
