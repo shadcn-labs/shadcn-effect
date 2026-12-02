@@ -82,11 +82,11 @@ export const HomePage = Html.component({
           h.div.class("mt-4 flex w-full justify-center").children(CommandBox(h, { props: { registry, names } })),
           h.div.class("mt-4 flex flex-wrap items-center justify-center gap-4").children(
             h.a
-              .class(cn(buttonVariants(), "max-sm:[&_svg]:hidden"))
+              .class(cn(buttonVariants({ size: "lg" }), "max-sm:[&_svg]:hidden"))
               .attr("href", AppRoute.print(AppRoute.Doc({ params: { slug: "installation" } })))
               .children("Get Started", Icon(h, ArrowRightIcon)),
             h.a
-              .class(cn(buttonVariants({ variant: "outline" }), "max-sm:[&_svg]:hidden"))
+              .class(cn(buttonVariants({ variant: "outline", size: "lg" }), "max-sm:[&_svg]:hidden"))
               .attr("href", AppRoute.print(AppRoute.Components()))
               .children(Icon(h, LayoutGridIcon), "Browse Components")
           ),
