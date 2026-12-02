@@ -44,6 +44,8 @@ The site runs server-rendered at http://localhost:5173.
 
 See [AGENTS.md](./AGENTS.md) for the conventions for writing components and examples.
 
+The style sheets in `registry/styles` and the theme and font data in `registry/design` come from shadcn/ui, under its MIT license.
+
 ## Effect UI
 
 Effect UI ships in `effect` from 4.2: `effect/ui` (components, commands, queries, routing), `effect/ui/html` (the HTML host, server rendering and hydration) and `effect/ui/kit` (the headless components). The [overview](https://ui.effect.website) and the [announcement](https://effect.website/blog/effect-ui) are the best introductions. Click the Effect UI button in the corner of the dev site to see every Message and Command.
