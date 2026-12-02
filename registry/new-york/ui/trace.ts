@@ -16,7 +16,7 @@ export const Trace = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
     .class(
       cn(
-        "cn-trace flex w-full min-w-0 flex-col *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none",
+        "gap-2 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50 flex w-full min-w-0 flex-col *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none",
         options.class
       )
     )
@@ -29,7 +29,7 @@ export const TraceLine = <Msg>(h: Html.H<Msg>, options: ClassOption & { readonly
   h.span
     .class(
       cn(
-        "cn-trace-line text-muted-foreground flex w-fit max-w-full min-w-0 items-center transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
+        "gap-2 text-sm text-muted-foreground flex w-fit max-w-full min-w-0 items-center transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
         options.class
       )
     )
@@ -37,22 +37,22 @@ export const TraceLine = <Msg>(h: Html.H<Msg>, options: ClassOption & { readonly
 
 export const TraceIcon = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.span
-    .class(cn("cn-trace-icon flex shrink-0 items-center justify-center [&_svg]:pointer-events-none", options.class))
+    .class(cn("size-4 [&_svg:not([class*='size-'])]:size-4 [[data-slot=trace-title]~&]:-ml-1 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none", options.class))
     .attrs({ "data-slot": "trace-icon", "aria-hidden": "true" })
 
 export const TraceTitle = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.class(cn("cn-trace-title min-w-0 truncate motion-reduce:shimmer-none", options.class)).attr("data-slot", "trace-title")
+  h.span.class(cn("min-w-0 truncate motion-reduce:shimmer-none", options.class)).attr("data-slot", "trace-title")
 
 export const TraceDescription = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.span
-    .class(cn("cn-trace-description text-muted-foreground/70 shrink-0 tabular-nums", options.class))
+    .class(cn("text-muted-foreground/70 shrink-0 tabular-nums", options.class))
     .attr("data-slot", "trace-description")
 
 /** A step whose details open below it: the kit's `Collapsible`, with its open state in your Model. */
 export { Collapsible as TraceCollapsible }
 
 export const TraceCollapsibleRoot = <Msg>(h: Html.H<Msg>, collapsible: CollapsibleParts, options: ClassOption = {}) =>
-  collapsible.root(h.div.class(cn("cn-trace-collapsible flex w-full min-w-0 flex-col", options.class))).attr("data-slot", "trace-collapsible")
+  collapsible.root(h.div.class(cn("flex w-full min-w-0 flex-col", options.class))).attr("data-slot", "trace-collapsible")
 
 /** The step's line, which opens its details. End its children with a `TraceCollapsibleChevron`. */
 export const TraceCollapsibleTrigger = <Msg>(h: Html.H<Msg>, collapsible: CollapsibleParts, options: ClassOption = {}) =>
@@ -60,7 +60,7 @@ export const TraceCollapsibleTrigger = <Msg>(h: Html.H<Msg>, collapsible: Collap
     .trigger(
       h.button.class(
         cn(
-          "cn-trace-collapsible-trigger group/trace-collapsible-trigger text-muted-foreground hover:text-foreground flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left transition-colors outline-none has-[[data-status=error]]:text-destructive",
+          "gap-1 rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 group/trace-collapsible-trigger text-muted-foreground hover:text-foreground flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left transition-colors outline-none has-[[data-status=error]]:text-destructive",
           options.class
         )
       )
@@ -76,14 +76,14 @@ export const TraceCollapsibleContent = <Msg>(h: Html.H<Msg>, collapsible: Collap
   const panel = collapsible
     .panel(
       h.div.class(
-        "cn-trace-collapsible-content h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] data-[ending-style]:h-0 data-[starting-style]:h-0"
+        "duration-200 h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] data-[ending-style]:h-0 data-[starting-style]:h-0"
       )
     )
     ?.attr("data-slot", "trace-collapsible-content")
   return panel === undefined
     ? undefined
     : h.div
-      .class(cn("cn-trace-collapsible-content-inner text-muted-foreground min-w-0 wrap-break-word", options.class))
+      .class(cn("mt-2 mb-1 ml-[calc(--spacing(2)-1px)] border-l pr-1 pl-4 leading-relaxed text-muted-foreground min-w-0 wrap-break-word", options.class))
       .attr("data-slot", "trace-collapsible-content-inner")
       .forward((inner) => panel.children(inner))
 }

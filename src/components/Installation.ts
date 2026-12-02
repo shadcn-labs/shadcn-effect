@@ -66,12 +66,12 @@ export const Installation = Html.component({
         )
       ),
       h.div.class("relative mt-6").attrs({ role: "tabpanel", hidden: model.tab === "cli" ? undefined : "" }).children(
-        InstallCommand(h, { props: { name: h.props.name } })
+        InstallCommand(h, { key: "add", props: { name: h.props.name } })
       ),
       h.div.class("relative mt-6").attrs({ role: "tabpanel", hidden: model.tab === "manual" ? undefined : "" }).children(
         h.div.class("[counter-reset:step] md:ms-4 md:border-s md:ps-8").attr("data-slot", "steps").children(
           Step(h, "Install the following dependencies:"),
-          h.div.class("mt-6").children(CommandLine(h, { props: { args: packages.join(" "), mode: "install" } })),
+          h.div.class("mt-6").children(CommandLine(h, { key: "packages", props: { args: packages.join(" "), mode: "install" } })),
           Step(h, "Copy and paste the following code into your project."),
           h.div.class(cn("mt-6 flex flex-col gap-4")).children(
             (item?.files ?? []).map((file) =>

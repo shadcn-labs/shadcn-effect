@@ -38,7 +38,7 @@ export const DrawerOverlay = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options:
   drawer.backdrop(
     h.div.class(
       cn(
-        "cn-drawer-overlay fixed inset-0 z-50 opacity-[calc(1_-_var(--drawer-swipe-progress,0))] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-[swiping]:duration-0",
+        "bg-black/10 supports-backdrop-filter:backdrop-blur-xs fixed inset-0 z-50 opacity-[calc(1_-_var(--drawer-swipe-progress,0))] transition-opacity duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-[swiping]:duration-0",
         options.class
       )
     )
@@ -55,7 +55,7 @@ export const DrawerContent = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options:
     .popup(
       h.div.class(
         cn(
-          "cn-drawer-popup group/drawer-content fixed z-50 flex h-auto flex-col outline-none",
+          "bg-popover text-popover-foreground text-sm data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:border-t data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:border-r data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:border-l data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:border-b group/drawer-content fixed z-50 flex h-auto flex-col outline-none",
           "transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:duration-[calc(var(--drawer-swipe-strength,1)*400ms)] data-[swiping]:duration-0",
           "data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:mb-24 data-[swipe-direction=up]:max-h-[80vh] data-[swipe-direction=up]:rounded-b-lg data-[swipe-direction=up]:border-b",
           "data-[swipe-direction=up]:translate-y-[calc(var(--drawer-swipe-movement-y,0px)_-_var(--drawer-snap-point-offset,0px))] data-[swipe-direction=up]:data-[starting-style]:-translate-y-full data-[swipe-direction=up]:data-[ending-style]:-translate-y-full",
@@ -89,19 +89,19 @@ export const DrawerHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
     .class(
       cn(
-        "cn-drawer-header-base flex shrink-0 flex-col group-data-[swipe-direction=down]/drawer-content:text-center group-data-[swipe-direction=up]/drawer-content:text-center md:gap-1.5 md:text-left",
+        "gap-0.5 p-4 pb-0 md:gap-0.5 md:text-left flex shrink-0 flex-col group-data-[swipe-direction=down]/drawer-content:text-center group-data-[swipe-direction=up]/drawer-content:text-center md:gap-1.5 md:text-left",
         options.class
       )
     )
     .attr("data-slot", "drawer-header")
 
 export const DrawerFooter = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-drawer-footer-base mt-auto flex shrink-0 flex-col", options.class)).attr("data-slot", "drawer-footer")
+  h.div.class(cn("gap-2 p-4 pt-0 mt-auto flex shrink-0 flex-col", options.class)).attr("data-slot", "drawer-footer")
 
 export const DrawerTitle = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
-  drawer.title(h.h2.class(cn("cn-drawer-title cn-font-heading", options.class))).attr("data-slot", "drawer-title")
+  drawer.title(h.h2.class(cn("text-foreground text-base font-medium", options.class))).attr("data-slot", "drawer-title")
 
 export const DrawerDescription = <Msg>(h: Html.H<Msg>, drawer: DrawerParts, options: ClassOption = {}) =>
   drawer
-    .description(h.p.class(cn("cn-drawer-description text-balance", options.class)))
+    .description(h.p.class(cn("text-muted-foreground text-sm text-balance", options.class)))
     .attr("data-slot", "drawer-description")

@@ -2,10 +2,9 @@ import { Command, Component, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { CheckIcon, CopyIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
-import { DEFAULT_CONFIG } from "@/registry/design/config"
 import { CodeLanguage, HighlightCode, type HighlightedCode, RegistrySource } from "#site/queries/HighlightCode"
 
 const CodeMessage = UiSchema.TaggedEnum({
@@ -78,8 +77,6 @@ export const CodeBlock = Html.component({
     code: Schema.optionalKey(Schema.String),
     lang: Schema.optionalKey(CodeLanguage),
     file: Schema.optionalKey(Schema.String),
-    /** The style a registry `file` is shown in. */
-    style: Schema.optionalKey(Schema.String),
     title: Schema.optionalKey(Schema.String),
     class: Schema.optionalKey(Schema.String)
   }),
@@ -92,7 +89,7 @@ export const CodeBlock = Html.component({
     },
     source: {
       query: RegistrySource,
-      args: ({ props }) => props.file === undefined ? undefined : { file: props.file, style: props.style ?? DEFAULT_CONFIG.style }
+      args: ({ props }) => props.file === undefined ? undefined : { file: props.file }
     }
   }
 }).make({

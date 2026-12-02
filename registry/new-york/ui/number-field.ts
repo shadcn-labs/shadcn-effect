@@ -16,7 +16,7 @@ export const NumberFieldRoot = <Msg>(h: Html.H<Msg>, numberField: NumberFieldPar
   numberField.root(h.div.class(cn("flex flex-col gap-2", options.class))).attr("data-slot", "number-field")
 
 export const numberFieldGroupClass =
-  "group/input-group cn-input-group relative flex w-full min-w-0 items-stretch overflow-hidden outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+  "group/input-group border-input dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-disabled:bg-input/50 dark:has-disabled:bg-input/80 h-8 rounded-lg border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 relative flex w-full min-w-0 items-stretch overflow-hidden outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
 
 /** The bordered box around the input and its buttons. */
 export const NumberFieldGroup = <Msg>(h: Html.H<Msg>, numberField: NumberFieldParts, options: ClassOption = {}) =>
@@ -35,7 +35,7 @@ export const NumberFieldInput = <Msg, R = never>(
     .input(
       (options.element ?? h.input).class(
         cn(
-          "cn-input cn-input-group-input w-full min-w-0 flex-1 text-center tabular-nums outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
+          "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base transition-colors file:h-6 file:text-sm file:font-medium focus-visible:ring-3 aria-invalid:ring-3 md:text-sm rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent w-full min-w-0 flex-1 text-center tabular-nums outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed",
           options.class
         )
       )
@@ -43,7 +43,7 @@ export const NumberFieldInput = <Msg, R = never>(
     .attr("data-slot", "number-field-input")
 
 const stepperClass =
-  "cn-input-group-button cn-input-group-button-size-icon-sm inline-flex shrink-0 items-center justify-center self-center outline-none select-none hover:bg-muted disabled:pointer-events-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none"
+  "gap-2 text-sm size-8 p-0 has-[>svg]:p-0 inline-flex shrink-0 items-center justify-center self-center outline-none select-none hover:bg-muted disabled:pointer-events-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none"
 
 /** The button that takes a step away. Its children default to a minus icon. */
 export const NumberFieldDecrement = <Msg>(

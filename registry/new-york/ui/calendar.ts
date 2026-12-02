@@ -42,11 +42,11 @@ export interface CalendarLook {
 }
 
 export const calendarClass =
-  "cn-calendar group/calendar bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent w-fit outline-none"
+  "p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] group/calendar bg-background in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent w-fit outline-none"
 
 const dayButtonClass = cn(
   buttonVariants({ variant: null, size: "icon" }),
-  "cn-calendar-day-button rounded-(--cell-radius) hover:bg-accent hover:text-accent-foreground flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal focus-visible:relative focus-visible:z-10 data-[disabled]:text-muted-foreground data-[unavailable]:text-muted-foreground data-[unavailable]:line-through [&>span]:text-xs [&>span]:opacity-70"
+  "rounded-(--cell-radius) hover:bg-accent hover:text-accent-foreground flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal focus-visible:relative focus-visible:z-10 data-[disabled]:text-muted-foreground data-[unavailable]:text-muted-foreground data-[unavailable]:line-through [&>span]:text-xs [&>span]:opacity-70"
 )
 
 const singleDayClass =
@@ -78,7 +78,7 @@ export const CalendarPrevious = <Msg>(
       )
     )
     .attrs({ "data-slot": "calendar-previous", "aria-label": "Go to the Previous Month" })
-    .children(Icon(h, ChevronLeftIcon, { class: "cn-rtl-flip size-4" }))
+    .children(Icon(h, ChevronLeftIcon, { class: "rtl:rotate-180 size-4" }))
 
 /** The button that shows the next month. `CalendarMonths` draws it. */
 export const CalendarNext = <Msg>(
@@ -93,12 +93,12 @@ export const CalendarNext = <Msg>(
       )
     )
     .attrs({ "data-slot": "calendar-next", "aria-label": "Go to the Next Month" })
-    .children(Icon(h, ChevronRightIcon, { class: "cn-rtl-flip size-4" }))
+    .children(Icon(h, ChevronRightIcon, { class: "rtl:rotate-180 size-4" }))
 
 /** A month's title, the live region that announces month changes. */
 export const CalendarCaption = <Msg>(h: Html.H<Msg>, month: CalendarMonthParts, options: ClassOption = {}) =>
   month
-    .heading(h.span.class(cn("cn-calendar-caption font-medium select-none", options.class)))
+    .heading(h.span.class(cn("font-medium select-none", options.class)))
     .attr("data-slot", "calendar-caption")
     .children(month.title)
 
@@ -177,10 +177,10 @@ const monthNames = (locale: string | ReadonlyArray<string> | undefined) => {
 const yearOf = (date: DateTime.DateTime | undefined) =>
   date === undefined ? undefined : DateTime.getPart(date, "year")
 
-const dropdownRootClass = "cn-calendar-dropdown-root relative rounded-(--cell-radius)"
+const dropdownRootClass = "has-focus:border-ring border-input has-focus:ring-ring/50 border has-focus:ring-3 relative rounded-(--cell-radius)"
 
 const dropdownLabelClass =
-  "cn-calendar-caption-label flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+  "h-6 pr-1 pl-1.5 flex items-center gap-1 rounded-(--cell-radius) text-sm [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
 
 /** A month and a year `<select>`, in place of the title when `captionLayout` is `"dropdown"`. */
 export const CalendarDropdowns = <Msg>(

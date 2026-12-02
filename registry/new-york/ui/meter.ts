@@ -16,29 +16,29 @@ interface ClassOption {
  */
 export const MeterRoot = <Msg>(h: Html.H<Msg>, meter: MeterParts, options: ClassOption = {}) =>
   meter
-    .root(h.div.class(cn("cn-progress-root flex flex-wrap gap-3", options.class)))
+    .root(h.div.class(cn("flex flex-wrap gap-3", options.class)))
     .attr("data-slot", "meter")
 
 /** What the meter measures. The meter points at it with `aria-labelledby`. */
 export const MeterLabel = <Msg>(h: Html.H<Msg>, meter: MeterParts, options: ClassOption = {}) =>
-  meter.label(h.span.class(cn("cn-progress-label", options.class))).attr("data-slot", "meter-label")
+  meter.label(h.span.class(cn("text-sm font-medium", options.class))).attr("data-slot", "meter-label")
 
 /** The value as text, a percentage unless `valueText` says otherwise. */
 export const MeterValue = <Msg>(h: Html.H<Msg>, meter: MeterParts, options: ClassOption = {}) =>
   meter
-    .value(h.span.class(cn("cn-progress-value", options.class)))
+    .value(h.span.class(cn("text-muted-foreground ml-auto text-sm tabular-nums", options.class)))
     .attr("data-slot", "meter-value")
 
 /** The meter's background. Draw `MeterIndicator` inside it. */
 export const MeterTrack = <Msg>(h: Html.H<Msg>, meter: MeterParts, options: ClassOption = {}) =>
   meter
-    .track(h.div.class(cn("cn-progress-track relative flex w-full items-center overflow-x-hidden", options.class)))
+    .track(h.div.class(cn("bg-muted h-1 rounded-full relative flex w-full items-center overflow-x-hidden", options.class)))
     .attr("data-slot", "meter-track")
 
 /** The filled part, as wide as the value's share of the range. */
 export const MeterIndicator = <Msg>(h: Html.H<Msg>, meter: MeterParts, options: ClassOption = {}) =>
   meter
-    .indicator(h.div.class(cn("cn-progress-indicator h-full transition-all", options.class)))
+    .indicator(h.div.class(cn("bg-primary h-full transition-all", options.class)))
     .attr("data-slot", "meter-indicator")
 
 /**

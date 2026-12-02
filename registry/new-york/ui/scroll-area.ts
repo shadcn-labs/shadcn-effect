@@ -11,7 +11,7 @@ interface ClassOption {
 
 /** The outer box, from the kit's parts. Use it inside `ScrollAreaPrimitive`'s `view` for custom layouts. */
 export const ScrollAreaRoot = <Msg>(h: Html.H<Msg>, scrollArea: ScrollAreaParts, options: ClassOption = {}) =>
-  scrollArea.root(h.div.class(cn("cn-scroll-area relative", options.class))).attr("data-slot", "scroll-area")
+  scrollArea.root(h.div.class(cn("relative", options.class))).attr("data-slot", "scroll-area")
 
 /**
  * The element that scrolls, with natively hidden scrollbars, and the content
@@ -26,7 +26,7 @@ export const ScrollAreaViewport = <Msg>(h: Html.H<Msg>, scrollArea: ScrollAreaPa
         .viewport(
           h.div.class(
             cn(
-              "cn-scroll-area-viewport size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
+              "size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1",
               options.class
             )
           )
@@ -53,14 +53,14 @@ export const ScrollBar = <Msg>(
     .scrollbar({
       element: h.div.class(
         cn(
-          "cn-scroll-area-scrollbar flex touch-none p-px transition-colors select-none",
+          "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent flex touch-none p-px transition-colors select-none",
           options.orientation === "horizontal"
             ? "flex-col"
             : "h-full",
           options.class
         )
       ),
-      thumb: h.div.class("cn-scroll-area-thumb relative flex-1 bg-border").attr("data-slot", "scroll-area-thumb"),
+      thumb: h.div.class("rounded-full relative flex-1 bg-border").attr("data-slot", "scroll-area-thumb"),
       orientation: options.orientation,
       keepMounted: options.keepMounted
     })

@@ -117,7 +117,7 @@ interface ClassOption {
 
 export const MessageScrollerRoot = <Msg>(h: Html.H<Msg>, _scroller: MessageScrollerParts, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-message-scroller group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden", options.class))
+    .class(cn("group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden", options.class))
     .attr("data-slot", "message-scroller")
 
 /** The scrolling area. Chain a `MessageScrollerContent` on it. */
@@ -126,7 +126,7 @@ export const MessageScrollerViewport = <Msg>(h: Html.H<Msg>, scroller: MessageSc
     .viewport(
       h.div.class(
         cn(
-          "cn-message-scroller-viewport scroll-fade-b scrollbar-thin scrollbar-gutter-stable size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain contain-content",
+          "scroll-fade-b scrollbar-thin scrollbar-gutter-stable size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain contain-content",
           options.class
         )
       )
@@ -139,7 +139,7 @@ export const MessageScrollerContent = <Msg>(h: Html.H<Msg>, scroller: MessageScr
     .class("contents")
     .forward((items) =>
       h.div
-        .class(cn("cn-message-scroller-content flex h-max min-h-full flex-col", options.class))
+        .class(cn("gap-6 flex h-max min-h-full flex-col", options.class))
         .attr("data-slot", "message-scroller-content")
         .children(scroller.start(h.div), items, scroller.end(h.div))
     )
@@ -147,7 +147,7 @@ export const MessageScrollerContent = <Msg>(h: Html.H<Msg>, scroller: MessageScr
 /** One message. Its offscreen rendering is skipped until it scrolls into view. */
 export const MessageScrollerItem = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-message-scroller-item min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]", options.class))
+    .class(cn("min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]", options.class))
     .attr("data-slot", "message-scroller-item")
 
 /** The button back to the end (or, with `direction: "start"`, the start). It shows while you're away from it. */
@@ -162,7 +162,7 @@ export const MessageScrollerButton = <Msg>(
       h.button.class(
         cn(
           buttonVariants({ variant: "secondary", size: "icon-sm" }),
-          "cn-message-scroller-button absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+          "absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
           options.class
         )
       ),

@@ -21,7 +21,7 @@ export const SliderControl = <Msg>(h: Html.H<Msg>, slider: SliderParts, options:
     .control(
       h.div.class(
         cn(
-          "cn-slider relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-44 data-vertical:w-auto data-vertical:flex-col",
+          "data-vertical:min-h-40 relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-44 data-vertical:w-auto data-vertical:flex-col",
           options.class
         )
       )
@@ -34,7 +34,7 @@ export const SliderTrack = <Msg>(h: Html.H<Msg>, slider: SliderParts, options: C
     .track(
       h.div.class(
         cn(
-          "cn-slider-track relative grow overflow-hidden select-none data-horizontal:w-full data-vertical:h-full",
+          "bg-muted rounded-full data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1 relative grow overflow-hidden select-none data-horizontal:w-full data-vertical:h-full",
           options.class
         )
       )
@@ -47,7 +47,7 @@ export const SliderRange = <Msg>(h: Html.H<Msg>, slider: SliderParts, options: C
     .indicator(
       h.div.class(
         cn(
-          "cn-slider-range absolute select-none data-[orientation=horizontal]:inset-y-0 data-[orientation=horizontal]:left-(--slider-indicator-start) data-[orientation=horizontal]:w-(--slider-indicator-size) data-[orientation=vertical]:inset-x-0 data-[orientation=vertical]:bottom-(--slider-indicator-start) data-[orientation=vertical]:h-(--slider-indicator-size)",
+          "bg-primary absolute select-none data-[orientation=horizontal]:inset-y-0 data-[orientation=horizontal]:left-(--slider-indicator-start) data-[orientation=horizontal]:w-(--slider-indicator-size) data-[orientation=vertical]:inset-x-0 data-[orientation=vertical]:bottom-(--slider-indicator-start) data-[orientation=vertical]:h-(--slider-indicator-size)",
           options.class
         )
       )
@@ -76,7 +76,7 @@ export const SliderThumb = <Msg>(
         cn(
           // Lined up with the edges, as Radix does: at 0% the thumb starts at
           // the left of the track, and at 100% it ends at the right.
-          "cn-slider-thumb absolute block shrink-0 select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[orientation=horizontal]:left-(--slider-thumb-position) data-[orientation=horizontal]:-translate-x-(--slider-thumb-position) data-[orientation=vertical]:bottom-(--slider-thumb-position) data-[orientation=vertical]:translate-y-(--slider-thumb-position)",
+          "border-ring ring-ring/50 relative size-3 rounded-full border bg-white transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 absolute block shrink-0 select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[orientation=horizontal]:left-(--slider-thumb-position) data-[orientation=horizontal]:-translate-x-(--slider-thumb-position) data-[orientation=vertical]:bottom-(--slider-thumb-position) data-[orientation=vertical]:translate-y-(--slider-thumb-position)",
           options.class
         )
       ),

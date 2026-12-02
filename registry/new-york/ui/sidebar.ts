@@ -181,7 +181,7 @@ export const Sidebar = <Msg>(
   const side = options.side ?? "left"
   const variant = options.variant ?? "sidebar"
   const collapsible = options.collapsible ?? "offcanvas"
-  const inner = h.div.class("cn-sidebar-inner flex size-full flex-col").attrs({ "data-sidebar": "sidebar", "data-slot": "sidebar-inner" })
+  const inner = h.div.class("bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col").attrs({ "data-sidebar": "sidebar", "data-slot": "sidebar-inner" })
   if (collapsible === "none") {
     return h.div
       .class(cn("bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col", options.class))
@@ -224,7 +224,7 @@ export const Sidebar = <Msg>(
         h.div
           .class(
             cn(
-              "cn-sidebar-gap relative w-(--sidebar-width) bg-transparent",
+              "transition-[width] duration-200 ease-linear relative w-(--sidebar-width) bg-transparent",
               "group-data-[collapsible=offcanvas]:w-0",
               "group-data-[side=right]:rotate-180",
               variant === "floating" || variant === "inset"
@@ -252,9 +252,9 @@ export const Sidebar = <Msg>(
 /** The button that opens and closes the sidebar. */
 export const SidebarTrigger = <Msg>(h: Html.H<Msg>, sidebar: SidebarParts, options: ClassOption = {}) =>
   sidebar
-    .toggle(h.button.class(cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "cn-sidebar-trigger", options.class)))
+    .toggle(h.button.class(cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "", options.class)))
     .attrs({ "data-sidebar": "trigger", "data-slot": "sidebar-trigger" })
-    .children(Icon(h, PanelLeftIcon, { class: "cn-rtl-flip" }), h.span.class("sr-only").children("Toggle Sidebar"))
+    .children(Icon(h, PanelLeftIcon, { class: "rtl:rotate-180" }), h.span.class("sr-only").children("Toggle Sidebar"))
 
 /** A thin strip along the sidebar's edge that toggles it when clicked. */
 export const SidebarRail = <Msg>(h: Html.H<Msg>, sidebar: SidebarParts, options: ClassOption = {}) =>
@@ -262,7 +262,7 @@ export const SidebarRail = <Msg>(h: Html.H<Msg>, sidebar: SidebarParts, options:
     .toggle(
       h.button.class(
         cn(
-          "cn-sidebar-rail absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
+          "hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
           "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
           "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
           "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full hover:group-data-[collapsible=offcanvas]:bg-sidebar",
@@ -276,26 +276,26 @@ export const SidebarRail = <Msg>(h: Html.H<Msg>, sidebar: SidebarParts, options:
 
 /** The page next to the sidebar. */
 export const SidebarInset = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.main.class(cn("cn-sidebar-inset relative flex w-full flex-1 flex-col", options.class)).attr("data-slot", "sidebar-inset")
+  h.main.class(cn("bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2 relative flex w-full flex-1 flex-col", options.class)).attr("data-slot", "sidebar-inset")
 
 /** A search input sized for the sidebar. */
 export const SidebarInput = <Msg, R = never>(
   h: { readonly input: InputElement<Msg> },
   options: Parameters<typeof Input<Msg, R>>[1]
 ) =>
-  Input<Msg, R>(h, { ...options, class: cn("cn-sidebar-input", options.class) }).attrs({
+  Input<Msg, R>(h, { ...options, class: cn("bg-background h-8 w-full shadow-none", options.class) }).attrs({
     "data-slot": "sidebar-input",
     "data-sidebar": "input"
   })
 
 export const SidebarHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-sidebar-header flex flex-col", options.class)).attrs({ "data-slot": "sidebar-header", "data-sidebar": "header" })
+  h.div.class(cn("gap-2 p-2 flex flex-col", options.class)).attrs({ "data-slot": "sidebar-header", "data-sidebar": "header" })
 
 export const SidebarFooter = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-sidebar-footer flex flex-col", options.class)).attrs({ "data-slot": "sidebar-footer", "data-sidebar": "footer" })
+  h.div.class(cn("gap-2 p-2 flex flex-col", options.class)).attrs({ "data-slot": "sidebar-footer", "data-sidebar": "footer" })
 
 export const SidebarSeparator = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  Separator(h, { class: cn("cn-sidebar-separator w-auto", options.class) }).attrs({
+  Separator(h, { class: cn("bg-sidebar-border mx-2 w-auto", options.class) }).attrs({
     "data-slot": "sidebar-separator",
     "data-sidebar": "separator"
   })
@@ -305,19 +305,19 @@ export const SidebarContent = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =
   h.div
     .class(
       cn(
-        "cn-sidebar-content flex min-h-0 flex-1 flex-col overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+        "no-scrollbar gap-0 flex min-h-0 flex-1 flex-col overflow-auto group-data-[collapsible=icon]:overflow-hidden",
         options.class
       )
     )
     .attrs({ "data-slot": "sidebar-content", "data-sidebar": "content" })
 
 export const SidebarGroup = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-sidebar-group relative flex w-full min-w-0 flex-col", options.class)).attrs({
+  h.div.class(cn("p-2 relative flex w-full min-w-0 flex-col", options.class)).attrs({
     "data-slot": "sidebar-group",
     "data-sidebar": "group"
   })
 
-const groupLabelClass = "cn-sidebar-group-label flex shrink-0 items-center outline-hidden [&>svg]:shrink-0"
+const groupLabelClass = "text-sidebar-foreground/70 ring-sidebar-ring h-8 rounded-md px-2 text-xs font-medium transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 flex shrink-0 items-center outline-hidden [&>svg]:shrink-0"
 
 /** A group's heading. Pass `element` to draw it as another tag, such as a collapsible's trigger. */
 export const SidebarGroupLabel = <Msg, E extends Html.Element<Msg, never, any, any, any> = Html.Element<Msg, never, any, HTMLDivElement, "div">>(
@@ -333,20 +333,20 @@ export const SidebarGroupAction = <Msg>(h: Html.H<Msg>, options: ClassOption = {
   h.button
     .class(
       cn(
-        "cn-sidebar-group-action flex aspect-square items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 w-5 rounded-md p-0 focus-visible:ring-2 [&>svg]:size-4 flex aspect-square items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
         options.class
       )
     )
     .attrs({ type: "button", "data-slot": "sidebar-group-action", "data-sidebar": "group-action" })
 
 export const SidebarGroupContent = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-sidebar-group-content w-full", options.class)).attrs({
+  h.div.class(cn("text-sm w-full", options.class)).attrs({
     "data-slot": "sidebar-group-content",
     "data-sidebar": "group-content"
   })
 
 export const SidebarMenu = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.ul.class(cn("cn-sidebar-menu flex w-full min-w-0 flex-col", options.class)).attrs({
+  h.ul.class(cn("gap-0 flex w-full min-w-0 flex-col", options.class)).attrs({
     "data-slot": "sidebar-menu",
     "data-sidebar": "menu"
   })
@@ -358,21 +358,21 @@ export type SidebarMenuButtonVariant = "default" | "outline"
 export type SidebarMenuButtonSize = "default" | "sm" | "lg"
 
 const menuButtonVariant: Readonly<Record<SidebarMenuButtonVariant, string>> = {
-  default: "cn-sidebar-menu-button-variant-default",
-  outline: "cn-sidebar-menu-button-variant-outline"
+  default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+  outline: "bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground shadow-[0_0_0_1px_var(--sidebar-border)] hover:shadow-[0_0_0_1px_var(--sidebar-accent)]"
 }
 
 const menuButtonSize: Readonly<Record<SidebarMenuButtonSize, string>> = {
-  default: "cn-sidebar-menu-button-size-default",
-  sm: "cn-sidebar-menu-button-size-sm",
-  lg: "cn-sidebar-menu-button-size-lg"
+  default: "h-8 text-sm",
+  sm: "h-7 text-xs",
+  lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!"
 }
 
 export const sidebarMenuButtonVariants = (
   options: { readonly variant?: SidebarMenuButtonVariant | undefined; readonly size?: SidebarMenuButtonSize | undefined } = {}
 ) =>
   cn(
-    "cn-sidebar-menu-button peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+    "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground gap-2 rounded-md p-2 text-left text-sm transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 data-active:font-medium peer/menu-button group/menu-button flex w-full items-center overflow-hidden outline-hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
     menuButtonVariant[options.variant ?? "default"],
     menuButtonSize[options.size ?? "default"]
   )
@@ -412,7 +412,7 @@ export const SidebarMenuButton = <Msg, E extends Html.Element<Msg, never, any, a
       drawn,
       h.span
         .class(
-          "cn-tooltip-content pointer-events-none invisible fixed z-50 w-fit bg-foreground text-background opacity-0 transition-opacity [position-area:right] ms-2 group-data-[collapsible=icon]:peer-hover/menu-button:visible group-data-[collapsible=icon]:peer-hover/menu-button:opacity-100 group-data-[collapsible=icon]:peer-focus-visible/menu-button:visible group-data-[collapsible=icon]:peer-focus-visible/menu-button:opacity-100"
+          "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm pointer-events-none invisible fixed z-50 w-fit bg-foreground text-background opacity-0 transition-opacity [position-area:right] ms-2 group-data-[collapsible=icon]:peer-hover/menu-button:visible group-data-[collapsible=icon]:peer-hover/menu-button:opacity-100 group-data-[collapsible=icon]:peer-focus-visible/menu-button:visible group-data-[collapsible=icon]:peer-focus-visible/menu-button:opacity-100"
         )
         .attrs({ role: "tooltip", "data-slot": "tooltip-content" })
         .style({ positionAnchor: anchor } as Html.Style)
@@ -426,7 +426,7 @@ export const SidebarMenuAction = <Msg>(h: Html.H<Msg>, options: ClassOption & { 
   h.button
     .class(
       cn(
-        "cn-sidebar-menu-action flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4 flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
         options.showOnHover === true &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
         options.class
@@ -439,7 +439,7 @@ export const SidebarMenuBadge = <Msg>(h: Html.H<Msg>, options: ClassOption = {})
   h.div
     .class(
       cn(
-        "cn-sidebar-menu-badge flex items-center justify-center tabular-nums select-none group-data-[collapsible=icon]:hidden",
+        "text-sidebar-foreground peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground pointer-events-none absolute right-1 flex h-5 min-w-5 rounded-md px-1 text-xs font-medium peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 flex items-center justify-center tabular-nums select-none group-data-[collapsible=icon]:hidden",
         options.class
       )
     )
@@ -454,19 +454,19 @@ export const SidebarMenuSkeleton = <Msg>(
   options: ClassOption & { readonly showIcon?: boolean | undefined; readonly index?: number | undefined } = {}
 ) =>
   h.div
-    .class(cn("cn-sidebar-menu-skeleton flex items-center", options.class))
+    .class(cn("h-8 gap-2 rounded-md px-2 flex items-center", options.class))
     .attrs({ "data-slot": "sidebar-menu-skeleton", "data-sidebar": "menu-skeleton" })
     .children(
       options.showIcon === true
-        ? Skeleton(h, { class: "cn-sidebar-menu-skeleton-icon" }).attr("data-sidebar", "menu-skeleton-icon")
+        ? Skeleton(h, { class: "size-4 rounded-md" }).attr("data-sidebar", "menu-skeleton-icon")
         : null,
-      Skeleton(h, { class: "cn-sidebar-menu-skeleton-text max-w-(--skeleton-width) flex-1" })
+      Skeleton(h, { class: "h-4 max-w-(--skeleton-width) flex-1" })
         .attr("data-sidebar", "menu-skeleton-text")
         .style({ "--skeleton-width": `${50 + (((options.index ?? 0) * 37) % 40)}%` })
     )
 
 export const SidebarMenuSub = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.ul.class(cn("cn-sidebar-menu-sub flex min-w-0 flex-col", options.class)).attrs({
+  h.ul.class(cn("border-sidebar-border mx-3.5 translate-x-px gap-1 border-l px-2.5 py-0.5 group-data-[collapsible=icon]:hidden flex min-w-0 flex-col", options.class)).attrs({
     "data-slot": "sidebar-menu-sub",
     "data-sidebar": "menu-sub"
   })
@@ -485,7 +485,7 @@ export const SidebarMenuSubButton = <Msg>(
   h.a
     .class(
       cn(
-        "cn-sidebar-menu-sub-button flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground h-7 gap-2 rounded-md px-2 focus-visible:ring-2 data-[size=md]:text-sm data-[size=sm]:text-xs [&>svg]:size-4 flex min-w-0 -translate-x-px items-center overflow-hidden outline-hidden group-data-[collapsible=icon]:hidden disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0",
         options.class
       )
     )

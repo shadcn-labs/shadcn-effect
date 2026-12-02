@@ -2,11 +2,11 @@ import type { Html } from "effect/ui/html"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/registry/new-york/lib/utils"
 
-export const alertVariants = cva("cn-alert group/alert relative w-full", {
+export const alertVariants = cva("grid gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4 group/alert relative w-full", {
   variants: {
     variant: {
-      default: "cn-alert-variant-default",
-      destructive: "cn-alert-variant-destructive"
+      default: "bg-card text-card-foreground",
+      destructive: "text-destructive bg-card *:data-[slot=alert-description]:text-destructive/90 *:[svg]:text-current"
     }
   },
   defaultVariants: {
@@ -34,7 +34,7 @@ export const Alert = <Msg>(h: Html.H<Msg>, options: AlertVariants & ClassOption 
 export const AlertTitle = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
     .class(
-      cn("cn-alert-title [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground", options.class)
+      cn("font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground", options.class)
     )
     .attr("data-slot", "alert-title")
 
@@ -43,7 +43,7 @@ export const AlertDescription = <Msg>(h: Html.H<Msg>, options: ClassOption = {})
   h.div
     .class(
       cn(
-        "cn-alert-description [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
+        "text-muted-foreground text-sm text-balance md:text-pretty [&_p:not(:last-child)]:mb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
         options.class
       )
     )
@@ -51,4 +51,4 @@ export const AlertDescription = <Msg>(h: Html.H<Msg>, options: ClassOption = {})
 
 /** A control in the alert's top right corner: `AlertAction(h).children(Button(h, { size: "xs" }).children("Undo"))`. */
 export const AlertAction = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-alert-action", options.class)).attr("data-slot", "alert-action")
+  h.div.class(cn("absolute top-2 right-2", options.class)).attr("data-slot", "alert-action")

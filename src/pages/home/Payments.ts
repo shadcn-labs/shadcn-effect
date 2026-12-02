@@ -1,7 +1,7 @@
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { CreditCardIcon, EllipsisIcon } from "@/registry/new-york/lib/icons"
 import { Badge } from "@/registry/new-york/ui/badge"
 import { Button, buttonVariants } from "@/registry/new-york/ui/button"

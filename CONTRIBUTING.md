@@ -17,7 +17,7 @@ To avoid PRs that are unlikely to be reviewed or merged:
 
 ## Adding a new component
 
-1. Port shadcn/ui's Base UI source to `registry/new-york/ui/<component-name>.ts`: same exported names, variants and `data-slot` attributes, with every `className` string copied verbatim, `cn-*` style classes included.
+1. Port shadcn/ui's Base UI source to `registry/new-york/ui/<component-name>.ts`: same exported names, variants and `data-slot` attributes, with every `className` string copied verbatim from shadcn/ui's Nova build (`https://ui.shadcn.com/r/styles/base-nova/<name>.json`).
 2. Build behavior on the headless kit in `effect/ui/kit` where a component exists; otherwise own the state in an `Html.component` (see "Writing a component" in [AGENTS.md](./AGENTS.md)).
 3. Import icons from `@/registry/new-york/lib/icons` and run `pnpm icons` after using a new one.
 4. Port the shadcn examples to `registry/new-york/examples/<example-name>.ts`, one per file.
@@ -29,7 +29,6 @@ To avoid PRs that are unlikely to be reviewed or merged:
 - Use TypeScript with `strict` and `exactOptionalPropertyTypes`, as Effect UI requires
 - Follow the existing patterns in the codebase (see [AGENTS.md](./AGENTS.md))
 - Name Messages as past-tense facts (`ClickedSave`, `CompletedFetch`) and list every child event in `onEmit`
-- Keep `cn-*` classes in plain string literals so the registry build can resolve them per style
 - Reference CSS custom properties (`--background`, `--primary`, etc.) for theming
 
 ## Submitting a pull request

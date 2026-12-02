@@ -13,7 +13,7 @@ interface ClassOption {
 
 /** The group, a grid of radios. Name it with `aria-label` or `aria-labelledby`. */
 export const RadioGroupRoot = <Msg>(h: Html.H<Msg>, radioGroup: RadioGroupParts, options: ClassOption = {}) =>
-  radioGroup.root(h.div.class(cn("cn-radio-group w-full", options.class))).attr("data-slot", "radio-group")
+  radioGroup.root(h.div.class(cn("grid gap-2 w-full", options.class))).attr("data-slot", "radio-group")
 
 /**
  * One radio, with its dot, for an entry of the `items` prop. Name it with a
@@ -30,7 +30,7 @@ export const RadioGroupItem = <Msg>(
     .radio({
       element: h.button.class(
         cn(
-          "cn-radio-group-item group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
+          "border-input dark:bg-input/30 data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary data-checked:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:border-destructive/50 flex size-4 rounded-full focus-visible:ring-3 aria-invalid:ring-3 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input group-has-[:focus-visible]/field-label:data-checked:border-primary group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
           options.class
         )
       ),
@@ -39,10 +39,10 @@ export const RadioGroupItem = <Msg>(
     .attr("data-slot", "radio-group-item")
     .children(
       radioGroup
-        .indicator({ element: h.span.class("cn-radio-group-indicator"), value: options.value })
+        .indicator({ element: h.span.class("flex size-4 items-center justify-center"), value: options.value })
         ?.attr("data-slot", "radio-group-indicator")
         .children(
-          Icon(h, CircleIcon, { class: "cn-radio-group-indicator-icon" })
+          Icon(h, CircleIcon, { class: "bg-primary-foreground absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" })
         )
     )
 

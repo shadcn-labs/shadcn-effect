@@ -1,13 +1,11 @@
 import { Command, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Queue, Schema, Stream } from "effect"
-import { treeUrl } from "@/registry/design/config"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { CheckIcon, CopyIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
-import { SITE_URL } from "@/registry/meta"
+import { registryUrl } from "@/registry/meta"
 import { packageManagerIcons } from "#site/components/PackageManagerIcons"
-import { DesignProvider } from "#site/design/DesignProvider"
 
 export const PackageManager = Schema.Literals(["pnpm", "npm", "yarn", "bun"])
 export type PackageManager = typeof PackageManager.Type
@@ -134,16 +132,6 @@ export const CommandLine = Html.component({
       )
 })
 
-/** The `shadcn add` command for one registry item, in the reader's style and icon library. */
-export const InstallCommand = Html.component({
-  name: "InstallCommand",
-  props: Schema.Struct({ name: Schema.String }),
-  model: Schema.Struct({}),
-  message: Schema.Never,
-  reads: { design: DesignProvider }
-}).make({
-  init: () => ({}),
-  update: ($) => $.model,
-  view: (h) =>
-    CommandLine(h, { props: { args: `shadcn@latest add ${treeUrl(SITE_URL, h.reads.design)}/${h.props.name}.json` } })
-})
+/** The `shadcn add` command for one registry item. */
+export const InstallCommand = <Msg>(h: Html.H<Msg>, options: { readonly key?: string; readonly props: { readonly name: string } }) =>
+  CommandLine(h, { ...(options.key === undefined ? {} : { key: options.key }), props: { args: `shadcn@latest add ${registryUrl(options.props.name)}` } })

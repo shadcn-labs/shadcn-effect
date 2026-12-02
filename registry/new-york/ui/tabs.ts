@@ -19,16 +19,16 @@ interface ClassOption {
 /** The element around the list and the panels: `TabsRoot(h, tabs).children(TabsList(...), ...)`. */
 export const TabsRoot = <Msg>(h: Html.H<Msg>, tabs: TabsParts, options: ClassOption = {}) =>
   tabs
-    .root(h.div.class(cn("cn-tabs group/tabs flex data-horizontal:flex-col", options.class)))
+    .root(h.div.class(cn("gap-2 group/tabs flex data-horizontal:flex-col", options.class)))
     .attr("data-slot", "tabs")
 
 export const tabsListVariants = cva(
-  "cn-tabs-list group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
+  "rounded-lg p-[3px] group-data-horizontal/tabs:h-8 data-[variant=line]:rounded-none group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
   {
     variants: {
       variant: {
-        default: "cn-tabs-list-variant-default bg-muted",
-        line: "cn-tabs-list-variant-line gap-1 bg-transparent"
+        default: "bg-muted",
+        line: "gap-1 bg-transparent"
       }
     },
     defaultVariants: {
@@ -57,7 +57,7 @@ export const TabsTrigger = <Msg>(
     .tab({
       element: h.button.class(
         cn(
-          "cn-tabs-trigger relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+          "gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
           options.class
         )
       ),
@@ -75,5 +75,5 @@ export const TabsContent = <Msg>(
   options: ClassOption & { readonly value: string }
 ) =>
   tabs
-    .panel({ element: h.div.class(cn("cn-tabs-content flex-1 outline-none", options.class)), value: options.value })
+    .panel({ element: h.div.class(cn("text-sm flex-1 outline-none", options.class)), value: options.value })
     ?.attr("data-slot", "tabs-content")

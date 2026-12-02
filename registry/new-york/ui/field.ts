@@ -37,7 +37,7 @@ export const FieldSet = <Msg>(
   const element = h.fieldset
     .class(
       cn(
-        "cn-field-set flex flex-col",
+        "gap-4 has-[>[data-slot=checkbox-group]]:gap-3 has-[>[data-slot=radio-group]]:gap-3 flex flex-col",
         options.class
       )
     )
@@ -62,7 +62,7 @@ export const FieldLegend = <Msg>(
   } = {}
 ) => {
   const element = h.legend
-    .class(cn("cn-field-legend", options.class))
+    .class(cn("mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base", options.class))
     .attrs({ "data-slot": "field-legend", "data-variant": options.variant ?? "legend" })
   return options.fieldset !== undefined
     ? options.fieldset.legend(element)
@@ -76,20 +76,20 @@ export const FieldGroup = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
     .class(
       cn(
-        "cn-field-group group/field-group @container/field-group flex w-full flex-col",
+        "gap-5 data-[slot=checkbox-group]:gap-3 *:data-[slot=field-group]:gap-4 group/field-group @container/field-group flex w-full flex-col",
         options.class
       )
     )
     .attr("data-slot", "field-group")
 
-export const fieldVariants = cva("cn-field group/field flex w-full", {
+export const fieldVariants = cva("data-[invalid=true]:text-destructive gap-2 group/field flex w-full", {
   variants: {
     orientation: {
-      vertical: "cn-field-orientation-vertical flex-col *:w-full [&>.sr-only]:w-auto",
+      vertical: "flex-col *:w-full [&>.sr-only]:w-auto",
       horizontal:
-        "cn-field-orientation-horizontal flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
+        "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px",
       responsive:
-        "cn-field-orientation-responsive flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px"
+        "flex-col *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px"
     }
   },
   defaultVariants: { orientation: "vertical" }
@@ -131,7 +131,7 @@ export const Field = <Msg>(
 /** Stacks a label and a description beside a control in a horizontal `Field`. */
 export const FieldContent = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-field-content group/field-content flex flex-1 flex-col leading-snug", options.class))
+    .class(cn("gap-0.5 group/field-content flex flex-1 flex-col leading-snug", options.class))
     .attr("data-slot", "field-content")
 
 /**
@@ -144,7 +144,7 @@ export const FieldLabel = <Msg>(
 ) => {
   const element = Label(h, {
     class: cn(
-      "cn-field-label group/field-label peer/field-label flex w-fit",
+      "has-data-checked:bg-primary/5 has-data-checked:border-primary/30 dark:has-data-checked:border-primary/20 dark:has-data-checked:bg-primary/10 gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 *:data-[slot=field]:p-2.5 group/field-label peer/field-label flex w-fit",
       options.class
     )
   }).attr("data-slot", "field-label")
@@ -156,7 +156,7 @@ export const FieldTitle = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
     .class(
       cn(
-        "cn-field-title flex w-fit items-center",
+        "gap-2 leading-snug text-sm font-medium group-data-[disabled=true]/field:opacity-50 flex w-fit items-center",
         options.class
       )
     )
@@ -173,7 +173,7 @@ export const FieldDescription = <Msg>(
   const element = h.p
     .class(
       cn(
-        "cn-field-description leading-normal font-normal group-has-data-horizontal/field:text-balance",
+        "text-muted-foreground text-left text-sm [[data-variant=legend]+&]:-mt-1.5 leading-normal font-normal group-has-data-horizontal/field:text-balance",
         options.class
       )
     )
@@ -190,14 +190,14 @@ export const FieldSeparator = <Msg>(
   options: ClassOption & { readonly content?: string | undefined } = {}
 ) =>
   h.div
-    .class(cn("cn-field-separator relative", options.class))
+    .class(cn("-my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2 relative", options.class))
     .attrs({ "data-slot": "field-separator", "data-content": options.content !== undefined ? "true" : "false" })
     .children(
       h.div
         .class("bg-border absolute inset-0 top-1/2 h-px w-full shrink-0")
         .attrs({ role: "none", "data-slot": "separator", "data-orientation": "horizontal" }),
       options.content === undefined ? null : h.span
-        .class("cn-field-separator-content relative mx-auto block w-fit bg-background")
+        .class("text-muted-foreground px-2 relative mx-auto block w-fit bg-background")
         .attr("data-slot", "field-separator-content")
         .children(options.content)
     )
@@ -205,7 +205,7 @@ export const FieldSeparator = <Msg>(
 /** The `<div>` builder `FieldError` returns. */
 export type FieldErrorElement<Msg> = Html.Element<Msg, never, Html.EventsOf<"div">, HTMLDivElement, "div">
 
-const fieldErrorClass = "cn-field-error font-normal"
+const fieldErrorClass = "text-destructive text-sm font-normal"
 
 const errorList = <Msg>(h: Html.H<Msg>, errors: ReadonlyArray<string>) => {
   const unique = [...new Set(errors)]

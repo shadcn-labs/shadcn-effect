@@ -11,11 +11,11 @@ interface ClassOption {
   readonly class?: string | undefined
 }
 
-export const codeBlockVariants = cva("cn-code-block group/code-block relative flex w-full min-w-0 flex-col overflow-hidden", {
+export const codeBlockVariants = cva("rounded-lg text-sm data-[size=sm]:text-xs has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 group/code-block relative flex w-full min-w-0 flex-col overflow-hidden", {
   variants: {
     variant: {
-      default: "cn-code-block-variant-default",
-      destructive: "cn-code-block-variant-destructive"
+      default: "border border-input text-foreground dark:bg-input/30 has-[>[data-slot=code-block-content]:focus-visible]:border-ring",
+      destructive: "border border-destructive/30 text-destructive dark:border-destructive/40"
     }
   },
   defaultVariants: { variant: "default" }
@@ -38,12 +38,12 @@ export const CodeBlock = <Msg>(
 
 export const CodeBlockHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-code-block-header flex min-w-0 shrink-0 items-center *:has-[>[data-slot=code-block-title]]:min-w-0", options.class))
+    .class(cn("gap-2 px-3 pt-3 text-muted-foreground group-data-[variant=destructive]/code-block:text-destructive group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5 flex min-w-0 shrink-0 items-center *:has-[>[data-slot=code-block-title]]:min-w-0", options.class))
     .attr("data-slot", "code-block-header")
 
 export const CodeBlockTitle = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-code-block-title min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle", options.class))
+    .class(cn("font-sans text-sm font-medium text-foreground group-data-[variant=destructive]/code-block:text-destructive *:[svg]:me-1.5 [&_svg:not([class*='size-'])]:size-3.5 group-data-[size=sm]/code-block:text-xs min-w-0 truncate [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle", options.class))
     .attr("data-slot", "code-block-title")
 
 /** Buttons for the block. Outside a header they float in its corner and show on hover. */
@@ -51,7 +51,7 @@ export const CodeBlockActions = <Msg>(h: Html.H<Msg>, options: ClassOption = {})
   h.div
     .class(
       cn(
-        "cn-code-block-actions ms-auto flex shrink-0 items-center [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100",
+        "-my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10 ms-auto flex shrink-0 items-center [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 [[data-slot=code-block]>&]:pointer-coarse:opacity-100",
         options.class
       )
     )
@@ -87,7 +87,7 @@ export const CodeBlockCopyButton = Html.component({
   },
   view: (h, model) =>
     h.span.class("contents").children(
-      Button(h, { variant: "ghost", size: "icon-xs", class: cn("cn-code-block-copy-button", h.props.class) })
+      Button(h, { variant: "ghost", size: "icon-xs", class: cn("", h.props.class) })
         .attrs({ "data-slot": "code-block-copy-button", "data-copied": model.copied ? "" : undefined, "aria-label": model.copied ? "Copied" : "Copy" })
         .on("click", () => CodeBlockCopyButtonMessage.ClickedCopy())
         .children(Icon(h, model.copied ? CheckIcon : CopyIcon)),
@@ -110,12 +110,12 @@ export const CodeBlockContent = <Msg>(
   } = {}
 ) => {
   const code = h.el("code")
-    .attr("class", "cn-code-block-code grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0")
+    .attr("class", "grid min-h-lh min-w-max content-start in-data-numbered:grid-cols-[auto_1fr] in-data-wrap:min-w-0")
     .attr("data-slot", "code-block-code")
   const pre = h.pre
     .class(
       cn(
-        "cn-code-block-content scroll-fade-x scrollbar-thin min-h-0 min-w-0 overflow-auto text-start font-mono outline-none data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+        "px-3 py-3 leading-relaxed group-has-data-[slot=code-block-header]/code-block:pt-2 group-has-data-[slot=code-block-footer]/code-block:pb-2 group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:py-2.5 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 scroll-fade-x scrollbar-thin min-h-0 min-w-0 overflow-auto text-start font-mono outline-none data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
         options.class
       )
     )
@@ -143,14 +143,14 @@ export const CodeBlockContent = <Msg>(
 }
 
 export const codeBlockLineVariants = cva(
-  "cn-code-block-line relative block min-h-lh after:absolute after:top-0 after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
+  "-mx-3 px-3 in-data-numbered:gap-x-3 before:min-w-6 before:text-end before:text-muted-foreground after:start-1 after:text-muted-foreground group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 relative block min-h-lh after:absolute after:top-0 after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
   {
     variants: {
       variant: {
-        default: "cn-code-block-line-variant-default",
-        added: "cn-code-block-line-variant-added",
-        removed: "cn-code-block-line-variant-removed",
-        highlighted: "cn-code-block-line-variant-highlighted"
+        default: "",
+        added: "bg-muted after:content-['+']",
+        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+        highlighted: "bg-muted"
       }
     },
     defaultVariants: { variant: "default" }
@@ -166,4 +166,4 @@ export const CodeBlockLine = <Msg>(h: Html.H<Msg>, options: ClassOption & Varian
 }
 
 export const CodeBlockFooter = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-code-block-footer flex min-w-0 shrink-0 items-center", options.class)).attr("data-slot", "code-block-footer")
+  h.div.class(cn("gap-2 px-3 pb-3 text-muted-foreground group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5 flex min-w-0 shrink-0 items-center", options.class)).attr("data-slot", "code-block-footer")

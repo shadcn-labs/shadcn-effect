@@ -1,7 +1,7 @@
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { ArrowRightIcon, CheckIcon, CopyIcon, LayoutGridIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
 import { SITE_URL } from "@/registry/meta"
@@ -98,7 +98,7 @@ export const HomePage = Html.component({
         .class(
           "bg-muted dark:bg-background relative flex w-full flex-col overflow-hidden p-12 pb-0 [--gap:2rem] lg:p-6 lg:pb-0 lg:[--gap:1.5rem] min-[118.75rem]:p-12 min-[118.75rem]:pb-0 min-[118.75rem]:[--gap:2.5rem]"
         )
-        .attrs({ "aria-label": "Component showcase", "data-design-scope": "" })
+        .attr("aria-label", "Component showcase")
         .children(
           h.div
             .class("from-background via-muted pointer-events-none absolute inset-x-0 top-0 z-1 h-[30rem] bg-linear-to-b to-transparent dark:hidden")

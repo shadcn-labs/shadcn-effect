@@ -96,7 +96,7 @@ export const Sidebar06 = Html.component({
                   CardContent(h, { class: "px-4" }).children(
                     h.form.children(
                       h.div.class("grid gap-2.5").children(
-                        h.input.class(cn(inputClass, "cn-sidebar-input")).attrs({ type: "email", placeholder: "Email", "aria-label": "Email" }),
+                        h.input.class(cn(inputClass, "bg-background h-8 w-full shadow-none")).attrs({ type: "email", placeholder: "Email", "aria-label": "Email" }),
                         Button(h, { class: "bg-sidebar-primary text-sidebar-primary-foreground w-full shadow-none" }).children("Subscribe")
                       )
                     )

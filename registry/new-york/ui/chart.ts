@@ -1,6 +1,6 @@
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
-import { Icon, type IconData, type IconSet } from "@/registry/new-york/lib/icon"
+import { Icon, type IconData } from "@/registry/new-york/lib/icon"
 import { cn } from "@/registry/new-york/lib/utils"
 
 /**
@@ -30,7 +30,7 @@ export type ChartConfig = Readonly<
     string,
     {
       readonly label?: string | undefined
-      readonly icon?: IconData | IconSet | undefined
+      readonly icon?: IconData | IconData | undefined
       readonly color?: string | undefined
       /** Colours for the light and the dark theme, instead of `color`. */
       readonly theme?: { readonly light: string; readonly dark: string } | undefined
@@ -109,7 +109,7 @@ export const ChartContainer = <Msg>(
   )
   const css = themeCss(chartId, options.config)
   return h.div
-    .class(cn("cn-chart relative flex aspect-video justify-center text-xs", options.class))
+    .class(cn("relative flex aspect-video justify-center text-xs", options.class))
     .attrs({ "data-slot": "chart", "data-chart": chartId })
     .style(colors)
     .forward((container) => (css === null ? container : container.children(h.el("style").children(css))))
@@ -142,7 +142,7 @@ export const ChartTooltipContent = <Msg>(
     : h.div.class("font-medium").children(options.labelFormat?.(options.label) ?? options.label)
   const nestLabel = options.items.length === 1 && indicator !== "dot"
   return h.div
-    .class(cn("cn-chart-tooltip grid min-w-32 items-start", options.class))
+    .class(cn("border-border/50 bg-background gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs shadow-xl grid min-w-32 items-start", options.class))
     .attr("data-slot", "chart-tooltip")
     .children(
       nestLabel ? null : label,

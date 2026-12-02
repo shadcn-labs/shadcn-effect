@@ -1,7 +1,7 @@
 import { Command, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Queue, Schema, Stream } from "effect"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { CheckIcon, CopyIcon } from "@/registry/new-york/lib/icons"
 import { PackageManager } from "#site/components/InstallCommand"
 import { packageManagerIcons } from "#site/components/PackageManagerIcons"

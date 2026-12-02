@@ -16,32 +16,32 @@ interface ClassOption {
  */
 export const ProgressRoot = <Msg>(h: Html.H<Msg>, progress: ProgressParts, options: ClassOption = {}) =>
   progress
-    .root(h.div.class(cn("cn-progress-root flex flex-wrap gap-3", options.class)))
+    .root(h.div.class(cn("flex flex-wrap gap-3", options.class)))
     .attr("data-slot", "progress")
 
 /** What the bar measures. The bar points at it with `aria-labelledby`. */
 export const ProgressLabel = <Msg>(h: Html.H<Msg>, progress: ProgressParts, options: ClassOption = {}) =>
   progress
-    .label(h.span.class(cn("cn-progress-label", options.class)))
+    .label(h.span.class(cn("text-sm font-medium", options.class)))
     .attr("data-slot", "progress-label")
 
 /** The value as text, a percentage unless `valueText` says otherwise. */
 export const ProgressValue = <Msg>(h: Html.H<Msg>, progress: ProgressParts, options: ClassOption = {}) =>
   progress
-    .value(h.span.class(cn("cn-progress-value", options.class)))
+    .value(h.span.class(cn("text-muted-foreground ml-auto text-sm tabular-nums", options.class)))
     .attr("data-slot", "progress-value")
 
 /** The bar's background. Draw `ProgressIndicator` inside it. */
 export const ProgressTrack = <Msg>(h: Html.H<Msg>, progress: ProgressParts, options: ClassOption = {}) =>
   progress
-    .track(h.div.class(cn("cn-progress-track relative flex w-full items-center overflow-x-hidden", options.class)))
+    .track(h.div.class(cn("bg-muted h-1 rounded-full relative flex w-full items-center overflow-x-hidden", options.class)))
     .attr("data-slot", "progress-track")
 
 /** The filled part, as wide as the value; a pulsing full bar while the value is `null`. */
 export const ProgressIndicator = <Msg>(h: Html.H<Msg>, progress: ProgressParts, options: ClassOption = {}) =>
   progress
     .indicator(
-      h.div.class(cn("cn-progress-indicator h-full transition-all data-[indeterminate]:w-full data-[indeterminate]:animate-pulse", options.class))
+      h.div.class(cn("bg-primary h-full transition-all data-[indeterminate]:w-full data-[indeterminate]:animate-pulse", options.class))
     )
     .attr("data-slot", "progress-indicator")
 

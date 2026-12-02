@@ -58,7 +58,7 @@ export const ComponentPreview = Html.component({
             h.props.class
           )
         )
-        .attrs({ role: "tabpanel", "data-design-scope": "" })
+        .attr("role", "tabpanel")
         .children(
           demo === undefined
             ? h.p.class("text-muted-foreground text-sm").children(`No example named ${h.props.name}.`)

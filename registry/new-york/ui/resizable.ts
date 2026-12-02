@@ -151,7 +151,7 @@ export const ResizablePanelGroup = <Msg>(
 ) => {
   const orientation = options.orientation ?? "horizontal"
   return h.div
-    .class(cn("cn-resizable-panel-group flex h-full w-full aria-[orientation=vertical]:flex-col", options.class))
+    .class(cn("flex h-full w-full aria-[orientation=vertical]:flex-col", options.class))
     .attrs({ "data-slot": "resizable-panel-group", "data-orientation": orientation, "aria-orientation": orientation })
     .onMount(TrackResize().pipe(Mount.map((sizes) => options.onResize(sizes))))
 }
@@ -191,7 +191,7 @@ export const ResizableHandle = <Msg>(
   h.div
     .class(
       cn(
-        "cn-resizable-handle relative flex w-px touch-none items-center justify-center bg-border ring-offset-background select-none after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
+        "relative flex w-px touch-none items-center justify-center bg-border ring-offset-background select-none after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
         options.orientation === "vertical" ? "cursor-row-resize" : "cursor-col-resize",
         options.class
       )
@@ -207,4 +207,4 @@ export const ResizableHandle = <Msg>(
       "aria-valuenow": options.size === undefined ? undefined : String(Math.round(options.size)),
       "aria-label": options.label ?? "Resize"
     })
-    .children(options.withHandle === true ? h.div.class("cn-resizable-handle-icon z-10 flex shrink-0") : null)
+    .children(options.withHandle === true ? h.div.class("bg-border h-6 w-1 rounded-lg z-10 flex shrink-0") : null)

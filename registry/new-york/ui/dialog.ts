@@ -28,7 +28,7 @@ export const DialogClose = <Msg>(h: Html.H<Msg>, dialog: DialogParts, options: C
 
 /** The layer that dims the page. `DialogContent` draws it for you. */
 export const DialogOverlay = <Msg>(h: Html.H<Msg>, dialog: DialogParts, options: ClassOption = {}) =>
-  dialog.backdrop(h.div.class(cn("cn-dialog-overlay fixed inset-0 isolate z-50", options.class)))?.attr(
+  dialog.backdrop(h.div.class(cn("data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs fixed inset-0 isolate z-50", options.class)))?.attr(
     "data-slot",
     "dialog-overlay"
   )
@@ -48,7 +48,7 @@ export const DialogContent = <Msg>(
     .popup(
       h.div.class(
         cn(
-          "cn-dialog-content fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+          "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/10 grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-4 text-sm ring-1 duration-100 sm:max-w-sm fixed top-1/2 left-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
           options.class
         )
       )
@@ -65,7 +65,7 @@ export const DialogContent = <Msg>(
             Button(h, {
               variant: "ghost",
               size: "icon-sm",
-              class: "cn-dialog-close",
+              class: "absolute top-2 right-2",
               element: dialog.close(h.button)
             })
               .attr("data-slot", "dialog-close")
@@ -75,7 +75,7 @@ export const DialogContent = <Msg>(
     })
 
 export const DialogHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-dialog-header flex flex-col", options.class)).attr("data-slot", "dialog-header")
+  h.div.class(cn("gap-2 flex flex-col", options.class)).attr("data-slot", "dialog-header")
 
 /**
  * The row of actions under the content. Pass the dialog's parts and
@@ -90,7 +90,7 @@ export const DialogFooter = <Msg>(
   const dialog = "trigger" in dialogOrOptions ? dialogOrOptions : undefined
   const { class: className } = dialog === undefined ? (dialogOrOptions as ClassOption) : options
   return h.div
-    .class(cn("cn-dialog-footer flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className))
+    .class(cn("bg-muted/50 -mx-4 -mb-4 rounded-b-xl border-t p-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className))
     .attr("data-slot", "dialog-footer")
     .forward((footer) =>
       dialog !== undefined && options.showCloseButton === true
@@ -100,9 +100,9 @@ export const DialogFooter = <Msg>(
 }
 
 export const DialogTitle = <Msg>(h: Html.H<Msg>, dialog: DialogParts, options: ClassOption = {}) =>
-  dialog.title(h.h2.class(cn("cn-dialog-title cn-font-heading", options.class))).attr("data-slot", "dialog-title")
+  dialog.title(h.h2.class(cn("text-base leading-none font-medium", options.class))).attr("data-slot", "dialog-title")
 
 export const DialogDescription = <Msg>(h: Html.H<Msg>, dialog: DialogParts, options: ClassOption = {}) =>
   dialog
-    .description(h.p.class(cn("cn-dialog-description", options.class)))
+    .description(h.p.class(cn("text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3", options.class)))
     .attr("data-slot", "dialog-description")

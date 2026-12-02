@@ -20,8 +20,8 @@ The site runs server-rendered at http://localhost:5173.
 | --- | --- |
 | `pnpm dev` | The site with server rendering and hot reload. |
 | `pnpm check` | Type-checks the components, every example (mounted in `.check/examples.ts`) and the site. |
-| `pnpm icons` | Regenerates `registry/new-york/lib/icons.ts` from every `@/registry/new-york/lib/icons` import, in all five icon libraries. |
-| `pnpm registry:build` | Writes `public/r`: 40 trees (8 styles × 5 icon libraries), fonts, and the init presets. |
+| `pnpm icons` | Regenerates `registry/new-york/lib/icons.ts` from every `@/registry/new-york/lib/icons` import, drawn from Lucide. |
+| `pnpm registry:build` | Writes `public/r`: `<name>.json` for every item, `init.json` and `registry.json`. |
 | `pnpm llms:build` | Writes `public/llms.txt`, `public/llms-full.txt` and a `.md` of every docs page, from `src/docs` and the registry. |
 | `pnpm seo:build` | Writes an Open Graph image per page (`public/og`), the favicons, `robots.txt`, `sitemap.xml` and `manifest.webmanifest`. |
 | `pnpm build` | The registry, the docs for LLMs, the SEO files, then the site, prerendered to `dist/`. |
@@ -40,14 +40,13 @@ The site's base URL (`getBaseUrl` in `registry/meta.ts`, as on shadcn-cssinjs) i
 | `registry/new-york/blocks` | Login, signup, sidebar and dashboard blocks. |
 | `registry/new-york/lib` | `cn`, the `Icon` helper and the generated icons. |
 | `registry/items` | Each item's registry entry. |
-| `registry/styles` | shadcn/ui's 8 styles. |
-| `registry/design` | Themes, fonts, presets and the style resolver. |
+| `registry/init.ts` | The `shadcn init` item. |
 | `scripts` | The registry and icon builds, and the example check. |
 | `src` | The site: an Effect UI app. |
 
 See [AGENTS.md](./AGENTS.md) for the conventions for writing components and examples.
 
-The style sheets in `registry/styles` and the theme and font data in `registry/design` come from shadcn/ui, under its MIT license.
+The components' classes and the theme come from shadcn/ui (Nova, neutral), under its MIT license.
 
 ## Effect UI
 

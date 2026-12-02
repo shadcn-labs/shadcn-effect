@@ -89,7 +89,7 @@ export const Sidebar09 = Html.component({
                     h.input.class("accent-primary size-4").attrs({ type: "checkbox", "aria-label": "Unreads" })
                   )
                 ),
-                h.input.class(cn(inputClass, "cn-sidebar-input")).attrs({ type: "search", placeholder: "Type to search...", "aria-label": "Search mail" })
+                h.input.class(cn(inputClass, "bg-background h-8 w-full shadow-none")).attrs({ type: "search", placeholder: "Type to search...", "aria-label": "Search mail" })
               ),
               SidebarContent(h).children(
                 SidebarGroup(h, { class: "px-0" }).children(

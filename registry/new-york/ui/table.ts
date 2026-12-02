@@ -12,24 +12,24 @@ interface ClassOption {
  */
 export const Table = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.table
-    .class(cn("cn-table", options.class))
+    .class(cn("w-full caption-bottom text-sm", options.class))
     .attr("data-slot", "table")
     .forward((table) =>
-      h.div.class("cn-table-container").attr("data-slot", "table-container").children(table)
+      h.div.class("relative w-full overflow-x-auto").attr("data-slot", "table-container").children(table)
     )
 
 /** The `<thead>`: `TableHeader(h).children(TableRow(h).children(TableHead(h).children("Invoice")))`. */
 export const TableHeader = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.thead.class(cn("cn-table-header", options.class)).attr("data-slot", "table-header")
+  h.thead.class(cn("[&_tr]:border-b", options.class)).attr("data-slot", "table-header")
 
 /** The `<tbody>`. */
 export const TableBody = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.tbody.class(cn("cn-table-body", options.class)).attr("data-slot", "table-body")
+  h.tbody.class(cn("[&_tr:last-child]:border-0", options.class)).attr("data-slot", "table-body")
 
 /** The `<tfoot>`, for totals. */
 export const TableFooter = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.tfoot
-    .class(cn("cn-table-footer", options.class))
+    .class(cn("bg-muted/50 border-t font-medium [&>tr]:last:border-b-0", options.class))
     .attr("data-slot", "table-footer")
 
 /** A row. Mark a selected one with `.attr("data-state", "selected")`. */
@@ -37,7 +37,7 @@ export const TableRow = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.tr
     .class(
       cn(
-        "cn-table-row has-aria-expanded:bg-muted/50",
+        "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors has-aria-expanded:bg-muted/50",
         options.class
       )
     )
@@ -48,7 +48,7 @@ export const TableHead = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.th
     .class(
       cn(
-        "cn-table-head",
+        "text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         options.class
       )
     )
@@ -59,7 +59,7 @@ export const TableCell = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.td
     .class(
       cn(
-        "cn-table-cell",
+        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         options.class
       )
     )
@@ -67,4 +67,4 @@ export const TableCell = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
 
 /** A caption, drawn below the table: `TableCaption(h).children("A list of your recent invoices.")`. */
 export const TableCaption = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.caption.class(cn("cn-table-caption", options.class)).attr("data-slot", "table-caption")
+  h.caption.class(cn("text-muted-foreground mt-4 text-sm", options.class)).attr("data-slot", "table-caption")

@@ -187,23 +187,23 @@ interface ClassOption {
 type ButtonLook = ClassOption & Pick<VariantProps<typeof buttonVariants>, "size" | "variant">
 
 export const QuestionnaireRoot = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
-  questionnaire.root(h.div.class(cn("cn-questionnaire flex w-full min-w-0 flex-col", options.class))).attr("data-slot", "questionnaire")
+  questionnaire.root(h.div.class(cn("gap-4 flex w-full min-w-0 flex-col", options.class))).attr("data-slot", "questionnaire")
 
 /** "Question 2 of 5". */
 export const QuestionnaireProgress = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-questionnaire-progress text-muted-foreground min-h-[1lh] w-fit min-w-[14ch] font-medium tabular-nums", options.class))
+    .class(cn("text-xs text-muted-foreground min-h-[1lh] w-fit min-w-[14ch] font-medium tabular-nums", options.class))
     .attrs({ "data-slot": "questionnaire-progress", "aria-live": "polite" })
     .children(`Question ${Math.min(questionnaire.step + 1, questionnaire.total)} of ${questionnaire.total}`)
 
 /** The box around the current question. */
 export const QuestionnaireItem = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
-  questionnaire.item(h.div.class(cn("cn-questionnaire-item min-w-0 border-0 p-0 outline-none", options.class))).attr("data-slot", "questionnaire-item")
+  questionnaire.item(h.div.class(cn("flex flex-col gap-4 min-w-0 border-0 p-0 outline-none", options.class))).attr("data-slot", "questionnaire-item")
 
 /** The current question's title. Its text defaults to the question's. */
 export const QuestionnaireTitle = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
   questionnaire
-    .title(h.div.class(cn("cn-questionnaire-title cn-font-heading text-pretty", options.class)))
+    .title(h.div.class(cn("text-base leading-snug font-medium [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4 text-pretty", options.class)))
     .attr("data-slot", "questionnaire-title")
     .children(questionnaire.question?.title ?? "")
 
@@ -211,14 +211,14 @@ export const QuestionnaireDescription = <Msg>(h: Html.H<Msg>, questionnaire: Que
   questionnaire.question?.description === undefined
     ? null
     : questionnaire
-      .description(h.p.class(cn("cn-questionnaire-description text-muted-foreground text-pretty", options.class)))
+      .description(h.p.class(cn("text-muted-foreground text-sm text-muted-foreground text-pretty", options.class)))
       .attr("data-slot", "questionnaire-description")
       .children(questionnaire.question.description)
 
 /** The current question's choices, each drawn with `QuestionnaireChoice`. */
 export const QuestionnaireChoices = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
   questionnaire
-    .choices(h.div.class(cn("cn-questionnaire-choices group/questionnaire-choices grid min-w-0", options.class)))
+    .choices(h.div.class(cn("gap-2 group/questionnaire-choices grid min-w-0", options.class)))
     .attr("data-slot", "questionnaire-choices")
     .children(
       (questionnaire.question?.choices ?? []).map((choice, index) =>
@@ -236,14 +236,14 @@ export const QuestionnaireChoice = <Msg>(
   options: ClassOption & { readonly value: string; readonly index: number }
 ) => {
   const label = h.span
-    .class("cn-questionnaire-choice-label cn-questionnaire-choice-content flex min-w-0 flex-1 flex-col leading-snug")
+    .class("gap-0.5 flex min-w-0 flex-1 flex-col leading-snug")
     .attr("data-slot", "questionnaire-choice-label")
   return label.forward((content) =>
     questionnaire
       .choice(
         h.label.class(
           cn(
-            "cn-questionnaire-choice group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start text-start transition-colors outline-none select-none",
+            "border-input dark:bg-input/20 hover:bg-muted/50 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted data-invalid:border-destructive has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-ring/50 gap-2.5 rounded-lg border bg-transparent px-3 py-2.5 text-sm has-[>input:focus-visible]:ring-3 group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start text-start transition-colors outline-none select-none",
             "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
             options.class
           )
@@ -254,21 +254,21 @@ export const QuestionnaireChoice = <Msg>(
       .attr("data-slot", "questionnaire-choice")
       .children(
         questionnaire
-          .choiceInput(h.input.class("cn-questionnaire-choice-input absolute inset-0 z-10 size-full cursor-pointer opacity-0"), options.value)
+          .choiceInput(h.input.class("absolute inset-0 z-10 size-full cursor-pointer opacity-0"), options.value)
           .attr("data-slot", "questionnaire-choice-input"),
         h.span
-          .class("cn-questionnaire-choice-indicator pointer-events-none relative flex shrink-0 items-center justify-center border group-data-[type=radio]/questionnaire-choice:rounded-full")
+          .class("border-input dark:bg-input/30 group-data-checked/questionnaire-choice:bg-primary dark:group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground group-data-checked/questionnaire-choice:border-primary size-4 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 rounded-[4px] pointer-events-none relative flex shrink-0 items-center justify-center border group-data-[type=radio]/questionnaire-choice:rounded-full")
           .attrs({ "aria-hidden": "true", "data-slot": "questionnaire-choice-indicator" })
           .children(
-            h.span.class("cn-questionnaire-choice-indicator-dot hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"),
+            h.span.class("bg-primary-foreground size-2 hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"),
             Icon(h, CheckIcon, {
-              class: "cn-questionnaire-choice-indicator-check hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+              class: "size-3.5 hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
             })
           ),
         content,
         options.index < 9
           ? h.kbd
-            .class("cn-questionnaire-choice-shortcut cn-questionnaire-shortcut pointer-events-none ms-auto hidden shrink-0 group-data-[shortcut]/questionnaire-choice:inline-flex")
+            .class("border-input bg-background text-muted-foreground size-5 translate-y-[--spacing(0.45)] group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 items-center justify-center rounded-md border font-mono text-[0.625rem] font-medium leading-none pointer-events-none ms-auto hidden shrink-0 group-data-[shortcut]/questionnaire-choice:inline-flex")
             .attr("aria-hidden", "true")
             .children(String(options.index + 1))
           : null
@@ -277,16 +277,16 @@ export const QuestionnaireChoice = <Msg>(
 }
 
 export const QuestionnaireChoiceDescription = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.class(cn("cn-questionnaire-choice-description", options.class)).attr("data-slot", "questionnaire-choice-description")
+  h.span.class(cn("text-muted-foreground", options.class)).attr("data-slot", "questionnaire-choice-description")
 
 /** The text answer of a `text` question. */
 export const QuestionnaireInput = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ClassOption = {}) =>
-  h.div.class("cn-questionnaire-input-wrapper group/questionnaire-input relative min-w-0").attr("data-slot", "questionnaire-input-wrapper").children(
+  h.div.class("w-full group/questionnaire-input relative min-w-0").attr("data-slot", "questionnaire-input-wrapper").children(
     questionnaire
       .input(
         h.input.class(
           cn(
-            "cn-questionnaire-input min-h-11 w-full min-w-0 transition-[color,box-shadow,background-color] outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0",
+            "dark:bg-input/30 border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 h-8 rounded-lg border bg-transparent px-2.5 py-1 text-base focus-visible:ring-3 aria-invalid:ring-3 md:text-sm min-h-11 w-full min-w-0 transition-[color,box-shadow,background-color] outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0",
             "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
             options.class
           )
@@ -309,13 +309,13 @@ export const QuestionnaireError = <Msg>(h: Html.H<Msg>, questionnaire: Questionn
   questionnaire.error === null
     ? null
     : questionnaire
-      .errorText(h.p.class(cn("cn-questionnaire-error text-destructive", options.class)))
+      .errorText(h.p.class(cn("mt-2 text-sm text-destructive", options.class)))
       .attr("data-slot", "questionnaire-error")
       .children(questionnaire.error)
 
 export const QuestionnaireActions = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-questionnaire-actions grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center", options.class))
+    .class(cn("gap-2 sm:min-h-8 grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center", options.class))
     .attr("data-slot", "questionnaire-actions")
 
 export const QuestionnairePrevious = <Msg>(h: Html.H<Msg>, questionnaire: QuestionnaireParts, options: ButtonLook = {}) =>
@@ -324,7 +324,7 @@ export const QuestionnairePrevious = <Msg>(h: Html.H<Msg>, questionnaire: Questi
       h.button.class(
         cn(
           buttonVariants({ size: options.size ?? "default", variant: options.variant ?? "outline" }),
-          "cn-questionnaire-previous col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0",
+          "col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0",
           options.class
         )
       )
@@ -338,7 +338,7 @@ export const QuestionnaireSkip = <Msg>(h: Html.H<Msg>, questionnaire: Questionna
       h.button.class(
         cn(
           buttonVariants({ size: options.size ?? "default", variant: options.variant ?? "outline" }),
-          "cn-questionnaire-skip col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+          "col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0",
           options.class
         )
       )
@@ -353,7 +353,7 @@ export const QuestionnaireNext = <Msg>(h: Html.H<Msg>, questionnaire: Questionna
       h.button.class(
         cn(
           buttonVariants({ size: options.size ?? "default", variant: options.variant ?? "default" }),
-          questionnaire.last ? "cn-questionnaire-submit" : "cn-questionnaire-next",
+          questionnaire.last ? "" : "",
           "col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
           options.class
         )

@@ -227,14 +227,14 @@ export const CarouselPrevious = <Msg>(h: Html.H<Msg>, carousel: CarouselParts, o
       h.button.class(
         cn(
           navClass,
-          "cn-carousel-previous",
+          "rounded-full",
           carousel.orientation === "horizontal" ? "inset-y-0 -left-12 my-auto" : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
           options.class
         )
       )
     )
     .attr("data-slot", "carousel-previous")
-    .children(Icon(h, ChevronLeftIcon, { class: "cn-rtl-flip" }), h.span.class("sr-only").children("Previous slide"))
+    .children(Icon(h, ChevronLeftIcon, { class: "rtl:rotate-180" }), h.span.class("sr-only").children("Previous slide"))
 
 /** The button that scrolls on one slide. */
 export const CarouselNext = <Msg>(h: Html.H<Msg>, carousel: CarouselParts, options: ClassOption = {}) =>
@@ -243,11 +243,11 @@ export const CarouselNext = <Msg>(h: Html.H<Msg>, carousel: CarouselParts, optio
       h.button.class(
         cn(
           navClass,
-          "cn-carousel-next",
+          "rounded-full",
           carousel.orientation === "horizontal" ? "inset-y-0 -right-12 my-auto" : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
           options.class
         )
       )
     )
     .attr("data-slot", "carousel-next")
-    .children(Icon(h, ChevronRightIcon, { class: "cn-rtl-flip" }), h.span.class("sr-only").children("Next slide"))
+    .children(Icon(h, ChevronRightIcon, { class: "rtl:rotate-180" }), h.span.class("sr-only").children("Next slide"))

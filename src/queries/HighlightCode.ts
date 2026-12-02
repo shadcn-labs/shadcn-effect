@@ -1,5 +1,4 @@
 import { Query } from "effect/ui"
-import { parseStyle, resolveStyle } from "@/registry/design/resolve"
 import { Effect, Schema } from "effect"
 import type { HighlighterCore } from "shiki/core"
 
@@ -61,35 +60,22 @@ export class HighlightCode extends Query.Service<HighlightCode>()("site/Highligh
 }
 
 const sources = import.meta.glob<string>("/registry/new-york/**/*.ts", { query: "?raw", import: "default" })
-const styleFiles = import.meta.glob<string>("/registry/styles/*.css", { query: "?raw", import: "default" })
-const styleClasses = new Map<string, Promise<ReadonlyMap<string, string>>>()
-
-const classesOf = (style: string) => {
-  let classes = styleClasses.get(style)
-  if (classes === undefined) {
-    const load = styleFiles[`/registry/styles/style-${style}.css`]
-    classes = load === undefined ? Promise.resolve(new Map()) : load().then(parseStyle)
-    styleClasses.set(style, classes)
-  }
-  return classes
-}
 
 /**
  * A registry file, by its path under `registry/new-york/`, highlighted as it
- * lands in a project: in `style`, with its `cn-*` classes inlined, and with
- * the imports rewritten to the default aliases.
+ * lands in a project: with the imports rewritten to the default aliases.
  */
 export class RegistrySource extends Query.Service<RegistrySource>()("site/RegistrySource", {
-  args: { file: Schema.String, style: Schema.String },
+  args: { file: Schema.String },
   success: HighlightedCode,
   error: Schema.Never,
   staleTime: "1 hour"
 }) {
-  static readonly layer = this.toLayer(({ file, style }) =>
+  static readonly layer = this.toLayer(({ file }) =>
     Effect.promise(async () => {
       const load = sources[`/registry/new-york/${file}`]
       if (load === undefined) return highlight(`// ${file} not found`, "ts")
-      const code = resolveStyle(await load(), await classesOf(style))
+      const code = (await load())
         .replaceAll("@/registry/new-york/ui/", "@/components/ui/")
         .replaceAll("@/registry/new-york/lib/", "@/lib/")
         .replaceAll("@/registry/new-york/examples/", "@/components/examples/")

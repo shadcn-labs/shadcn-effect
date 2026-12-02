@@ -35,7 +35,7 @@ interface ClassOption {
 
 /** The box around the input and the list. */
 export const CommandRoot = <Msg>(h: Html.H<Msg>, _command: CommandParts, options: ClassOption = {}) =>
-  h.div.class(cn("cn-command flex size-full flex-col overflow-hidden", options.class)).attr("data-slot", "command")
+  h.div.class(cn("bg-popover text-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden", options.class)).attr("data-slot", "command")
 
 /** The search input, with its icon. Name it with `aria-label` or `placeholder`. */
 export const CommandInput = <Msg>(h: Html.H<Msg>, command: CommandParts, options: ClassOption = {}) =>
@@ -43,23 +43,23 @@ export const CommandInput = <Msg>(h: Html.H<Msg>, command: CommandParts, options
     .input(
       h.input.class(
         cn(
-          "cn-command-input cn-input-group-input w-full min-w-0 flex-1 bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+          "w-full text-sm rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 disabled:bg-transparent aria-invalid:ring-0 dark:bg-transparent dark:disabled:bg-transparent w-full min-w-0 flex-1 bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
           options.class
         )
       )
     )
     .attr("data-slot", "command-input")
     .forward((input) =>
-      h.div.class("cn-command-input-wrapper").attr("data-slot", "command-input-wrapper").children(
+      h.div.class("p-1 pb-0").attr("data-slot", "command-input-wrapper").children(
         command
-          .inputGroup(h.div.class("group/input-group cn-input-group cn-command-input-group relative flex w-full min-w-0 items-center outline-none"))
+          .inputGroup(h.div.class("group/input-group border-input dark:bg-input/30 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-ring/50 has-[[data-slot][aria-invalid=true]]:ring-destructive/20 has-[[data-slot][aria-invalid=true]]:border-destructive dark:has-[[data-slot][aria-invalid=true]]:ring-destructive/40 has-disabled:bg-input/50 dark:has-disabled:bg-input/80 h-8 rounded-lg border transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-3 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5 bg-input/30 border-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:pl-2! relative flex w-full min-w-0 items-center outline-none"))
           .attr("data-slot", "input-group")
           .children(
             input,
             h.div
-              .class("cn-input-group-addon cn-input-group-addon-align-inline-start order-first flex cursor-text items-center justify-center select-none")
+              .class("text-muted-foreground h-auto gap-2 py-1.5 text-sm font-medium group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4 pl-2 has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem] order-first flex cursor-text items-center justify-center select-none")
               .attrs({ "data-slot": "input-group-addon", "data-align": "inline-start" })
-              .children(Icon(h, SearchIcon, { class: "cn-command-input-icon" }))
+              .children(Icon(h, SearchIcon, { class: "size-4 shrink-0 opacity-50" }))
           )
       )
     )
@@ -67,12 +67,12 @@ export const CommandInput = <Msg>(h: Html.H<Msg>, command: CommandParts, options
 /** The list of commands. Chain the items, groups and a `CommandEmpty` on it. */
 export const CommandList = <Msg>(h: Html.H<Msg>, command: CommandParts, options: ClassOption = {}) =>
   command
-    .list(h.div.class(cn("cn-command-list overflow-x-hidden overflow-y-auto", options.class)))
+    .list(h.div.class(cn("no-scrollbar max-h-72 scroll-py-1 outline-none overflow-x-hidden overflow-y-auto", options.class)))
     .attr("data-slot", "command-list")
 
 /** What the list shows while nothing matches: `CommandEmpty(h, command).children("No results found.")`. */
 export const CommandEmpty = <Msg>(h: Html.H<Msg>, command: CommandParts, options: ClassOption = {}) =>
-  command.empty(h.div.class(cn("cn-command-empty empty:hidden", options.class))).attr("data-slot", "command-empty")
+  command.empty(h.div.class(cn("py-6 text-center text-sm empty:hidden", options.class))).attr("data-slot", "command-empty")
 
 /**
  * The items whose `group` is `group`, under a `heading`:
@@ -84,7 +84,7 @@ export const CommandGroup = <Msg>(
   options: ClassOption & { readonly group: string; readonly heading?: string | undefined }
 ) =>
   command
-    .group({ element: h.div.class(cn("cn-command-group", options.class)), group: options.group })
+    .group({ element: h.div.class(cn("text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium", options.class)), group: options.group })
     .attr("data-slot", "command-group")
     .forward((group) =>
       options.heading === undefined
@@ -97,7 +97,7 @@ export const CommandGroup = <Msg>(
 
 /** A line between groups. */
 export const CommandSeparator = <Msg>(h: Html.H<Msg>, command: CommandParts, options: ClassOption = {}) =>
-  command.separator(h.div.class(cn("cn-command-separator", options.class))).attr("data-slot", "command-separator")
+  command.separator(h.div.class(cn("bg-border -mx-1 h-px", options.class))).attr("data-slot", "command-separator")
 
 /**
  * A command. Its value must be in the root's `items`; picking it emits
@@ -112,7 +112,7 @@ export const CommandItem = <Msg>(
     .item({
       element: h.div.class(
         cn(
-          "cn-command-item group/command-item data-highlighted:bg-muted data-highlighted:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+          "data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4 group/command-item data-highlighted:bg-muted data-highlighted:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
           options.class
         )
       ),
@@ -125,14 +125,14 @@ export const CommandItem = <Msg>(
         : item.children(
           Icon(h, CheckIcon, {
             class:
-              "cn-command-item-indicator ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
+              "ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
           })
         )
     )
 
 /** A keyboard shortcut at the end of an item. Only text: the menu doesn't listen for it. */
 export const CommandShortcut = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.span.class(cn("cn-command-shortcut", options.class)).attr("data-slot", "command-shortcut")
+  h.span.class(cn("text-muted-foreground group-data-selected/command-item:text-foreground ml-auto text-xs tracking-widest", options.class)).attr("data-slot", "command-shortcut")
 
 /**
  * The command menu in a `Dialog`, as shadcn/ui's `CommandDialog`: draw it in
@@ -145,7 +145,7 @@ export const CommandDialog = <Msg>(
   options: ClassOption & { readonly title?: string | undefined; readonly description?: string | undefined } = {}
 ) =>
   DialogContent(h, dialog, {
-    class: cn("cn-command-dialog top-1/3 translate-y-0 overflow-hidden p-0", options.class),
+    class: cn("rounded-xl! top-1/3 translate-y-0 overflow-hidden p-0", options.class),
     showCloseButton: false
   }).children(
     DialogHeader(h, { class: "sr-only" }).children(

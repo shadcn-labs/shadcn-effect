@@ -26,11 +26,11 @@ interface ClassOption {
 
 /** The element around the items: `AccordionRoot(h, accordion).children(...items)`. */
 export const AccordionRoot = <Msg>(h: Html.H<Msg>, accordion: AccordionParts, options: ClassOption = {}) =>
-  accordion.root(h.div.class(cn("cn-accordion flex w-full flex-col", options.class))).attr("data-slot", "accordion")
+  accordion.root(h.div.class(cn("flex w-full flex-col", options.class))).attr("data-slot", "accordion")
 
 /** The element around an item's trigger and content, with a rule below all but the last. */
 export const AccordionItemRoot = <Msg>(h: Html.H<Msg>, item: AccordionItemParts, options: ClassOption = {}) =>
-  item.root(h.div.class(cn("cn-accordion-item", options.class))).attr("data-slot", "accordion-item")
+  item.root(h.div.class(cn("not-last:border-b", options.class))).attr("data-slot", "accordion-item")
 
 /**
  * The heading and its button, with a chevron that turns while the item is
@@ -41,7 +41,7 @@ export const AccordionTrigger = <Msg>(h: Html.H<Msg>, item: AccordionItemParts, 
     .trigger(
       h.button.class(
         cn(
-          "cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
+          "focus-visible:ring-ring/50 focus-visible:border-ring focus-visible:after:border-ring **:data-[slot=accordion-trigger-icon]:text-muted-foreground rounded-lg py-2.5 text-left text-sm font-medium hover:underline focus-visible:ring-3 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50 disabled:pointer-events-none disabled:opacity-50",
           options.class
         )
       )
@@ -51,10 +51,10 @@ export const AccordionTrigger = <Msg>(h: Html.H<Msg>, item: AccordionItemParts, 
       item.header(h.h3.class("flex")).children(
         trigger.children(
           Icon(h, ChevronDownIcon, {
-            class: "cn-accordion-trigger-icon pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
+            class: "pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
           }).attr("data-slot", "accordion-trigger-icon"),
           Icon(h, ChevronUpIcon, {
-            class: "cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
+            class: "pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
           }).attr("data-slot", "accordion-trigger-icon")
         )
       )
@@ -68,11 +68,11 @@ export const AccordionTrigger = <Msg>(h: Html.H<Msg>, item: AccordionItemParts, 
 export const AccordionContent = <Msg>(h: Html.H<Msg>, item: AccordionItemParts, options: ClassOption = {}) => {
   const panel = item.panel(
     h.div.class(
-      "cn-accordion-content h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
+      "data-open:animate-accordion-down data-closed:animate-accordion-up text-sm h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-starting-style:h-0 data-ending-style:h-0"
     )
   )
   if (panel === undefined) return undefined
   return h.div
-    .class(cn("cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4", options.class))
+    .class(cn("pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4", options.class))
     .forward((content) => panel.attr("data-slot", "accordion-content").children(content))
 }

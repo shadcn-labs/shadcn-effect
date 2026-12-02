@@ -1,7 +1,7 @@
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
-import { Icon, type IconSet } from "@/registry/new-york/lib/icon"
+import { Icon, type IconData } from "@/registry/new-york/lib/icon"
 import {
   AudioWaveformIcon,
   BadgeCheckIcon,
@@ -71,7 +71,7 @@ import {
 
 export const user = { name: "shadcn", email: "m@example.com", avatar: "/avatars/shadcn.jpg" }
 
-export const teams: ReadonlyArray<{ readonly name: string; readonly logo: IconSet; readonly plan: string }> = [
+export const teams: ReadonlyArray<{ readonly name: string; readonly logo: IconData; readonly plan: string }> = [
   { name: "Acme Inc", logo: GalleryVerticalEndIcon, plan: "Enterprise" },
   { name: "Acme Corp.", logo: AudioWaveformIcon, plan: "Startup" },
   { name: "Evil Corp.", logo: CommandIcon, plan: "Free" }
@@ -80,7 +80,7 @@ export const teams: ReadonlyArray<{ readonly name: string; readonly logo: IconSe
 export interface NavItem {
   readonly title: string
   readonly url: string
-  readonly icon?: IconSet | undefined
+  readonly icon?: IconData | undefined
   readonly isActive?: boolean | undefined
   readonly items?: ReadonlyArray<{ readonly title: string; readonly url: string; readonly isActive?: boolean | undefined }> | undefined
 }
@@ -131,7 +131,7 @@ export const platformNav: ReadonlyArray<NavItem> = [
   }
 ]
 
-export const projects: ReadonlyArray<{ readonly name: string; readonly url: string; readonly icon: IconSet }> = [
+export const projects: ReadonlyArray<{ readonly name: string; readonly url: string; readonly icon: IconData }> = [
   { name: "Design Engineering", url: "#", icon: FrameIcon },
   { name: "Sales & Marketing", url: "#", icon: PieChartIcon },
   { name: "Travel", url: "#", icon: MapIcon }
@@ -246,7 +246,7 @@ export const SearchForm = <Msg>(h: Html.H<Msg>, options: { readonly class?: stri
       SidebarGroupContent(h, { class: "relative" }).children(
         h.label.class("sr-only").attr("for", "search").children("Search"),
         h.input
-          .class(cn(inputClass, "cn-sidebar-input pl-8"))
+          .class(cn(inputClass, "bg-background h-8 w-full shadow-none pl-8"))
           .attrs({ id: "search", type: "search", placeholder: "Search the docs...", "data-slot": "sidebar-input", "data-sidebar": "input" }),
         Icon(h, SearchIcon, { class: "pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2 opacity-50 select-none" })
       )
@@ -550,7 +550,7 @@ export const NavProjects = Html.component({
                 h.div.children(
                   DropdownMenuTrigger(h, menu, {
                     class: cn(
-                      "cn-sidebar-menu-action flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
+                      "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 aspect-square w-5 rounded-md p-0 peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 focus-visible:ring-2 [&>svg]:size-4 flex items-center justify-center outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden [&>svg]:shrink-0",
                       "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-popup-open:opacity-100 data-popup-open:bg-muted md:opacity-0"
                     )
                   })

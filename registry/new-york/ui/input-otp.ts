@@ -14,12 +14,12 @@ interface ClassOption {
 /** The row around the groups and separators. Use it inside `OTPFieldPrimitive`'s `view` for custom layouts. */
 export const InputOTPRoot = <Msg>(h: Html.H<Msg>, inputOTP: InputOTPParts, options: ClassOption = {}) =>
   inputOTP
-    .root(h.div.class(cn("cn-input-otp flex items-center has-disabled:opacity-50", options.class)))
+    .root(h.div.class(cn("gap-2 flex items-center has-disabled:opacity-50", options.class)))
     .attr("data-slot", "input-otp")
 
 /** Joins its slots into one bordered box. Put every slot in a group: the root adds hidden elements after its children. */
 export const InputOTPGroup = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
-  h.div.class(cn("cn-input-otp-group flex items-center", options.class)).attr("data-slot", "input-otp-group")
+  h.div.class(cn("has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive rounded-lg has-aria-invalid:ring-3 flex items-center", options.class)).attr("data-slot", "input-otp-group")
 
 /** One character's box: the kit's slot `<input>` at `index`, from 0. */
 export const InputOTPSlot = <Msg>(
@@ -31,7 +31,7 @@ export const InputOTPSlot = <Msg>(
     .input({
       element: h.input.class(
         cn(
-          "cn-input-otp-slot relative flex min-w-0 items-center justify-center p-0 text-center outline-none disabled:cursor-not-allowed",
+          "dark:bg-input/30 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-8 border-y border-r text-sm transition-all outline-none first:rounded-l-lg first:border-l last:rounded-r-lg data-[active=true]:ring-3 relative flex min-w-0 items-center justify-center p-0 text-center outline-none disabled:cursor-not-allowed",
           "caret-foreground selection:bg-transparent focus:z-10 focus:border-ring focus:ring-[3px] focus:ring-ring/50",
           "aria-invalid:border-destructive focus:aria-invalid:border-destructive focus:aria-invalid:ring-destructive/20 dark:focus:aria-invalid:ring-destructive/40",
           options.class
@@ -44,7 +44,7 @@ export const InputOTPSlot = <Msg>(
 /** A dash between two groups. */
 export const InputOTPSeparator = <Msg>(h: Html.H<Msg>, options: ClassOption = {}) =>
   h.div
-    .class(cn("cn-input-otp-separator flex items-center", options.class))
+    .class(cn("[&_svg:not([class*='size-'])]:size-4 flex items-center", options.class))
     .attrs({ "data-slot": "input-otp-separator", role: "separator" })
     .children(Icon(h, MinusIcon))
 

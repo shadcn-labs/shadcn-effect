@@ -64,20 +64,9 @@ Define it for both modes, then map it:
 
 Then `bg-warning text-warning-foreground` works anywhere.
 
-## Base colors, themes and chart colors
-
-As in shadcn/ui, a theme is built in layers:
-
-- **Base color**: the grays of backgrounds, borders and text. `neutral`, `stone`, `zinc`, `mauve`, `olive`, `mist` or `taupe`.
-- **Theme**: the accent for `primary`, `ring` and the sidebar's primary, such as `blue`, `rose` or `emerald`. Picking the base color leaves the grays as they are.
-- **Chart color**: the palette of `chart-1` to `chart-5`.
-- **Radius**: `--radius`, which every corner scales from.
-
-Pass one as `theme` in the init URL ([Registry](/docs/registry#initializing-a-project)) to install it.
-
 ## Dark mode
 
-The `.dark` variables apply when `<html>` has the `dark` class, through the custom variant the `style` item adds:
+The `.dark` variables apply when `<html>` has the `dark` class, through the custom variant `shadcn/tailwind.css` adds:
 
 ```css
 @custom-variant dark (&:is(.dark *));
@@ -133,15 +122,3 @@ export const ModeToggle = Html.component({
       .children(Icon(h, SunIcon, { class: "hidden dark:block" }), Icon(h, MoonIcon, { class: "dark:hidden" }))
 })
 ```
-
-## Styles
-
-A style is the shape of every component: padding, corners, borders, type size. shadcn/ui has eight, and so does this registry. The components carry `cn-*` tokens, such as `cn-button-size-sm`, and each style's CSS says what they mean. The registry resolves the tokens for your style when you add a component, so your files hold plain Tailwind classes.
-
-## Menus
-
-`menuColor` makes popovers, menus and selects `inverted` (dark on a light page), `translucent` (blurred over the page), or both. `menuAccent: bold` highlights menu items with `primary` instead of `accent`.
-
-## Fonts
-
-`font` sets `--font-sans`, and `fontHeading` the headings' font through `cn-font-heading`. `init` adds the `@fontsource` package and its import.

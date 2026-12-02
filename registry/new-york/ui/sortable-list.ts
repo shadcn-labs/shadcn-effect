@@ -36,7 +36,7 @@ export const SortableListItem = <Msg>(
     .item({
       element: h.li.class(
         cn(
-          "cn-item cn-item-variant-outline cn-item-size-sm group/item relative flex w-full items-center bg-background transition-[opacity,box-shadow]",
+          "[a]:hover:bg-muted rounded-lg border text-sm border-border gap-2.5 px-3 py-2.5 group/item relative flex w-full items-center bg-background transition-[opacity,box-shadow]",
           "data-[moving]:opacity-50 has-[[aria-pressed=true]]:border-ring has-[[aria-pressed=true]]:ring-ring/50 has-[[aria-pressed=true]]:opacity-100 has-[[aria-pressed=true]]:ring-[3px]",
           "before:bg-primary before:pointer-events-none before:absolute before:inset-x-0 before:hidden before:h-0.5 before:rounded-full data-[drop-position=before]:before:block data-[drop-position=before]:before:top-[-5px] data-[drop-position=after]:before:block data-[drop-position=after]:before:bottom-[-5px]",
           options.class

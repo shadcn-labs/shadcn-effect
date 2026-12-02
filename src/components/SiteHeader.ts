@@ -1,7 +1,7 @@
 import { Command, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { MoonIcon, SunIcon } from "@/registry/new-york/lib/icons"
 import { docsComponents, docsSections, type NavLink } from "#site/components/DocsLayout"
 import { GithubIcon, LogoMark } from "#site/components/BrandIcons"

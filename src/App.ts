@@ -1,7 +1,6 @@
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { SiteFooter, SiteHeader } from "#site/components/SiteHeader"
-import { DesignProvider } from "#site/design/DesignProvider"
 import { ComponentPage } from "#site/pages/docs/components/ComponentPage"
 import { ComponentsPage } from "#site/pages/docs/components/ComponentsPage"
 import { DocPage } from "#site/pages/docs/DocPage"
@@ -12,8 +11,7 @@ import { siteHead } from "#site/seo/head"
 
 /**
  * The site. Every page is prerendered and every link loads a page, so the
- * route comes in through props and never changes. The `DesignProvider`
- * around every page holds the design system the reader picked.
+ * route comes in through props and never changes.
  */
 export const App = Html.component({
   name: "App",
@@ -38,8 +36,6 @@ export const App = Html.component({
           h.p.class("text-muted-foreground").children("This page could not be found.")
         )
     })
-    return DesignProvider(h, {
-      view: () => h.div.class("bg-background relative flex min-h-svh flex-col").children(SiteHeader(h, route), page, SiteFooter(h))
-    })
+    return h.div.class("bg-background relative flex min-h-svh flex-col").children(SiteHeader(h, route), page, SiteFooter(h))
   }
 })

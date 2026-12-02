@@ -1,5 +1,5 @@
 import type { Html } from "effect/ui/html"
-import { Icon } from "#site/components/icon"
+import { Icon } from "@/registry/new-york/lib/icon"
 import { AlertCircleIcon, ArrowRightIcon, LockKeyholeIcon, PlusIcon } from "@/registry/new-york/lib/icons"
 import { cn } from "@/registry/new-york/lib/utils"
 import { Badge } from "@/registry/new-york/ui/badge"
