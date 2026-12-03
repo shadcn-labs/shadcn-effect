@@ -35,16 +35,14 @@ const previews: ReadonlyArray<Preview> = [
 
 // --- Open Graph images ------------------------------------------------------------------------
 
-const font = async (weight: "Medium" | "SemiBold") =>
+const font = async (weight: "Regular") =>
   Buffer.from(await decompress(readFileSync(join(root, `node_modules/goeist/assets/goeist-sans/Goeist-${weight}.woff2`))))
 
-const fonts = [
-  { name: "Goeist", data: await font("Medium"), weight: 500 as const, style: "normal" as const },
-  { name: "Goeist", data: await font("SemiBold"), weight: 600 as const, style: "normal" as const }
-]
+// Regular only, as shadcn-cssinjs's live image renders: satori draws its title and description at 400.
+const fonts = [{ name: "Goeist", data: await font("Regular"), weight: 400 as const, style: "normal" as const }]
 
-/** The bare mark, as the header draws it: `favicon.svg` without its tile. */
-const mark = read("public/favicon.svg").replace(/<path fill="[^"]*" d="M0 0h512v512H0z"\/>/, "")
+/** The mark as the header draws it (`LogoMark`): the 24px path at stroke 2, in the brand's violet gradient. */
+const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="mark" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M21 12.43 12.43 21m6.86-18L3 19.29" stroke="url(#mark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 const logo = `data:image/svg+xml;base64,${Buffer.from(mark).toString("base64")}`
 
 type Node = { readonly type: string; readonly props: Record<string, unknown> }
@@ -53,16 +51,16 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, pr
   props: { ...props, style, ...(children === undefined ? {} : { children }) }
 })
 
-const line = (style: Record<string, unknown>) =>
-  el("div", { display: "flex", position: "absolute", borderColor: "#44403c", borderStyle: "solid", ...style })
+/** A solid 1px guide line, filled rather than bordered so satori draws exactly one pixel. */
+const line = (style: Record<string, unknown>) => el("div", { display: "flex", position: "absolute", backgroundColor: "#44403c", ...style })
 
-/** shadcn-cssinjs's `/og` image: dashed guides 64px in, the title, the description in stone-400, the mark bottom right. */
+/** shadcn-cssinjs's `/og` image: solid guides 64px in, the title, the description in stone-400, the mark bottom right. */
 const card = (preview: Preview) =>
   el("div", { display: "flex", width: "100%", height: "100%", background: "black", color: "white", fontFamily: "Goeist" }, [
-    line({ top: 0, bottom: 0, left: 64, width: 1, borderLeftWidth: 1, borderStyle: "dashed" }),
-    line({ top: 0, bottom: 0, right: 64, width: 1, borderLeftWidth: 1, borderStyle: "dashed" }),
-    line({ left: 0, right: 0, top: 64, height: 1, borderTopWidth: 1 }),
-    line({ left: 0, right: 0, bottom: 64, height: 1, borderTopWidth: 1 }),
+    line({ top: 0, bottom: 0, left: 64, width: 1 }),
+    line({ top: 0, bottom: 0, right: 64, width: 1 }),
+    line({ left: 0, right: 0, top: 64, height: 1 }),
+    line({ left: 0, right: 0, bottom: 64, height: 1 }),
     el("img", { position: "absolute", right: 96, bottom: 96, width: 48, height: 48 }, undefined, { src: logo, width: 48, height: 48 }),
     el("div", { display: "flex", flexDirection: "column", position: "absolute", top: 128, bottom: 128, left: 128, width: 896, justifyContent: "center" }, [
       el(
@@ -73,13 +71,13 @@ const card = (preview: Preview) =>
           flexDirection: "column",
           justifyContent: "center",
           fontSize: preview.title.length > 20 ? 64 : 80,
-          fontWeight: 600,
+          fontWeight: 400,
           letterSpacing: "-0.04em",
           lineHeight: 1.1
         },
         preview.title
       ),
-      el("div", { display: "flex", flexGrow: 1, fontSize: 40, fontWeight: 500, lineHeight: 1.5, color: "#a8a29e" }, preview.description)
+      el("div", { display: "flex", flexGrow: 1, fontSize: 40, fontWeight: 400, lineHeight: 1.5, color: "#a8a29e" }, preview.description)
     ])
   ])
 
