@@ -155,10 +155,13 @@ export const SubscribePrompt = Html.component({
       .children(
         model.open
           ? h.el("dialog")
-              .class(
-                "bg-popover text-popover-foreground fixed right-4 bottom-4 left-auto z-50 m-0 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col gap-3 overflow-y-auto rounded-2xl border p-4 shadow-xl animate-in fade-in-0 slide-in-from-bottom-6 duration-300 motion-reduce:slide-in-from-bottom-0 sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:w-[22rem] print:hidden"
-              )
-              .attrs({ open: "", "aria-labelledby": "subscribe-prompt-title", "aria-describedby": "subscribe-prompt-description" })
+              .attrs({
+                class:
+                  "bg-popover text-popover-foreground fixed right-4 bottom-4 left-auto z-50 m-0 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col gap-3 overflow-y-auto rounded-2xl border p-4 shadow-xl animate-in fade-in-0 slide-in-from-bottom-6 duration-300 motion-reduce:slide-in-from-bottom-0 sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:w-[22rem] print:hidden",
+                open: "",
+                "aria-labelledby": "subscribe-prompt-title",
+                "aria-describedby": "subscribe-prompt-description"
+              })
               .children(
                 h.div.class("flex items-center justify-between gap-3").children(
                   h.div.class("flex items-center gap-2").children(
@@ -188,7 +191,7 @@ export const SubscribePrompt = Html.component({
                   .attrs({ href: withUtm(LINK.SHADCN_WEEKLY_LATEST_ISSUE), target: "_blank", rel: "noreferrer" })
                   .children("Read the latest issue", Icon(h, ArrowUpRightIcon, { class: "size-3" })),
                 model.status === "success"
-                  ? h.el("output").class("bg-muted/60 flex flex-col gap-1 rounded-lg p-3").children(
+                  ? h.el("output").attrs({ class: "bg-muted/60 flex flex-col gap-1 rounded-lg p-3" }).children(
                       h.p.class("flex items-center gap-1.5 text-sm font-medium").children(
                         Icon(h, CheckIcon, { class: "text-primary size-4" }),
                         "Check your inbox"
