@@ -2,16 +2,18 @@ import { Command, Mount, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Effect, Queue, Schema, Stream } from "effect"
 import { Icon } from "@/registry/new-york/lib/icon"
-import { ArrowUpRightIcon, CheckIcon, Loader2Icon, XIcon } from "@/registry/new-york/lib/icons"
+import { ArrowLeftIcon, CheckIcon, ChevronRightIcon, Loader2Icon, XIcon } from "@/registry/new-york/lib/icons"
 import { buttonVariants } from "@/registry/new-york/ui/button"
 import { Input } from "@/registry/new-york/ui/input"
-import { GithubIcon, ShadcnWeeklyIcon, XIcon as XBrandIcon } from "#site/components/BrandIcons"
-import { LINK, withUtm } from "#site/site"
+import { GithubIcon, LogoMark, ShadcnWeeklyIcon, XIcon as XBrandIcon } from "#site/components/BrandIcons"
+import { LINK, SITE, withUtm } from "#site/site"
 
 const PROMPT_DELAY_MS = 15_000
 const DISMISS_MS = 7 * 24 * 60 * 60 * 1000
 const DISMISSED_KEY = "shadcn-effect:subscribe-prompt-dismissed"
 const SOURCE = "shadcn-effect"
+const EMAIL_FIELD_ID = "subscribe-prompt-email"
+const WEEKLY_CARD_ID = "subscribe-prompt-weekly-card"
 
 const wasRecentlyDismissed = () => {
   try {
@@ -27,6 +29,8 @@ const SubscribePromptMessage = UiSchema.TaggedEnum({
   DismissedElsewhere: {},
   PressedEscape: {},
   ClickedDismiss: {},
+  ClickedWeekly: {},
+  ClickedBack: {},
   UpdatedEmail: { value: Schema.String },
   UpdatedWebsite: { value: Schema.String },
   SubmittedEmail: {},
@@ -77,6 +81,12 @@ const RememberDismissal = Command.make("RememberSubscribeDismissal", {}, () =>
     }
   }))
 
+/** Focuses an element once the view that holds it is visible: the email field, or the card on the way back. */
+const FocusElement = Command.make("FocusSubscribePromptElement", { args: { id: Schema.String } }, ({ id }) =>
+  Effect.sync(() => {
+    requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }))
+  }))
+
 /** Posts to `/api/subscribe`, which forwards to the central Shadcn Weekly API. */
 const Subscribe = Command.make(
   "SubscribeToShadcnWeekly",
@@ -100,17 +110,43 @@ const Subscribe = Command.make(
     })
 )
 
-const outlineSm = buttonVariants({ variant: "outline", size: "sm" })
+/** Shadcn Weekly's brand blue, from its app icon. */
+const weeklyCta =
+  "border-0 bg-linear-to-b from-[#41a4ff] to-[#0082fb] text-white shadow-sm hover:brightness-110 focus-visible:ring-[#0082fb]/40"
+
+const cornerButton =
+  "text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring absolute top-3 z-10 grid size-8 place-items-center rounded-full transition-colors outline-none focus-visible:ring-2"
+
+/*
+ * Both views share one grid cell, so the card is always as tall as the taller
+ * view and never resizes; the hidden one is invisible and inert. A view that
+ * becomes active slides in from the direction of travel with a strong ease-out
+ * (reduced motion only fades); Escape swaps instantly.
+ */
+const viewEnter = {
+  forward:
+    "animate-in fade-in-0 slide-in-from-right-10 duration-[280ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:slide-in-from-right-0",
+  back: "animate-in fade-in-0 slide-in-from-left-10 duration-[280ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:slide-in-from-left-0",
+  instant: ""
+} as const
+
+const viewClass = (active: boolean, mode: keyof typeof viewEnter) =>
+  `flex flex-col gap-3 p-4 [grid-area:1/1] ${active ? viewEnter[mode] : "invisible"}`
 
 /**
- * The site-wide, non-modal Shadcn Weekly prompt, as on every Shadcn Labs site.
- * It slides in after a short delay; only the close button or Escape dismisses
- * it, which hides it for a week.
+ * Site-wide, non-modal "Liking shadcn-effect so far?" prompt, as on every
+ * Shadcn Labs site. It slides in after a short delay. The main view puts the
+ * project first (star the repo, follow Shadcn Labs on X) with a Shadcn Weekly
+ * card below; the card moves the whole prompt to a signup view, and back
+ * returns. Only the close button or Escape on the main view dismisses it,
+ * which hides it for a week.
  */
 export const SubscribePrompt = Html.component({
   name: "SubscribePrompt",
   model: Schema.Struct({
     open: Schema.Boolean,
+    view: Schema.Literals(["main", "weekly"]),
+    viewMode: Schema.Literals(["forward", "back", "instant"]),
     email: Schema.String,
     website: Schema.String,
     status: Schema.Literals(["idle", "loading", "success", "error"]),
@@ -118,13 +154,40 @@ export const SubscribePrompt = Html.component({
   }),
   message: SubscribePromptMessage
 }).make({
-  init: () => ({ open: false, email: "", website: "", status: "idle" as const, message: "" }),
+  init: () => ({
+    open: false,
+    view: "main" as const,
+    viewMode: "instant" as const,
+    email: "",
+    website: "",
+    status: "idle" as const,
+    message: ""
+  }),
   update: {
     ReachedPromptDelay: ($) => $.evolve({ open: true }),
     DismissedElsewhere: ($) => $.evolve({ open: false }),
-    PressedEscape: ($) =>
-      $.model.open ? $.evolve({ open: false }).run(RememberDismissal.make().pipe(Command.asNoop)) : $.model,
+    PressedEscape: ($) => {
+      if (!$.model.open) return $.model
+      if ($.model.view === "weekly") {
+        return $.evolve({
+          view: "main",
+          viewMode: "instant",
+          ...($.model.status === "error" ? { status: "idle" as const, message: "" } : {})
+        }).run(FocusElement.make({ id: WEEKLY_CARD_ID }).pipe(Command.asNoop))
+      }
+      return $.evolve({ open: false }).run(RememberDismissal.make().pipe(Command.asNoop))
+    },
     ClickedDismiss: ($) => $.evolve({ open: false }).run(RememberDismissal.make().pipe(Command.asNoop)),
+    ClickedWeekly: ($) =>
+      $.evolve({ view: "weekly", viewMode: "forward" }).run(
+        FocusElement.make({ id: EMAIL_FIELD_ID }).pipe(Command.asNoop)
+      ),
+    ClickedBack: ($) =>
+      $.evolve({
+        view: "main",
+        viewMode: "back",
+        ...($.model.status === "error" ? { status: "idle" as const, message: "" } : {})
+      }).run(FocusElement.make({ id: WEEKLY_CARD_ID }).pipe(Command.asNoop)),
     UpdatedEmail: ($, { value }) =>
       $.model.status === "error" ? $.evolve({ email: value, status: "idle", message: "" }) : $.evolve({ email: value }),
     UpdatedWebsite: ($, { value }) => $.evolve({ website: value }),
@@ -138,18 +201,166 @@ export const SubscribePrompt = Html.component({
         ? $.evolve({ status: "success", message, email: "" }).run(RememberDismissal.make().pipe(Command.asNoop))
         : $.evolve({ status: "error", message })
   },
-  view: (h, model) =>
-    h.div
+  view: (h, model) => {
+    const onMain = model.view === "main"
+
+    const main = h.div
+      .class(viewClass(onMain, model.viewMode))
+      .attrs({ inert: onMain ? undefined : "" })
+      .children(
+        LogoMark(h, { id: "subscribe-prompt", class: "size-6" }),
+        h.div.class("flex flex-col gap-1").children(
+          h.h2
+            .class("text-[17px] font-semibold tracking-tight text-balance")
+            .attr("id", "subscribe-prompt-main-title")
+            .children(`Liking ${SITE.NAME} so far?`),
+          h.p
+            .class("text-muted-foreground text-sm text-pretty")
+            .attr("id", "subscribe-prompt-main-description")
+            .children("Star the repo and follow Shadcn Labs on X for new components and releases.")
+        ),
+        h.div.class("grid grid-cols-2 gap-2").children(
+          h.a
+            .class(buttonVariants(), "justify-center")
+            .attrs({
+              href: withUtm(LINK.GITHUB),
+              target: "_blank",
+              rel: "noreferrer",
+              "aria-label": `Star ${SITE.NAME} on GitHub`
+            })
+            .children(GithubIcon(h, { class: "size-4" }), "Star"),
+          h.a
+            .class(buttonVariants({ variant: "outline" }), "justify-center")
+            .attrs({
+              href: withUtm(LINK.X_SHADCN_LABS),
+              target: "_blank",
+              rel: "noreferrer",
+              "aria-label": "Follow Shadcn Labs on X"
+            })
+            .children(XBrandIcon(h, { class: "size-3.5" }), "Follow")
+        ),
+        h.button
+          .class(
+            weeklyCta,
+            "flex w-full items-center gap-3 rounded-xl p-1.5 pr-2.5 text-left transition-[filter,scale] duration-150 ease-out outline-none focus-visible:ring-[3px] active:scale-[0.97]"
+          )
+          .attrs({ type: "button", id: WEEKLY_CARD_ID })
+          .on("click", SubscribePromptMessage.ClickedWeekly())
+          .children(
+            h.span
+              .class("grid size-10 shrink-0 place-items-center rounded-lg bg-white/15")
+              .children(ShadcnWeeklyIcon(h, { id: "subscribe-prompt-card", class: "size-6 rounded-md ring-1 ring-white/30" })),
+            h.span.class("flex min-w-0 flex-1 flex-col").children(
+              h.span.class("text-[15px] leading-tight font-semibold").children("Get Shadcn Weekly"),
+              h.span.class("text-[13px] leading-snug text-white/80").children("The best of shadcn, every Monday")
+            ),
+            Icon(h, ChevronRightIcon, { class: "size-4 shrink-0" })
+          )
+      )
+
+    const signup = [
+      h.div.class("flex flex-col gap-1").children(
+        h.h2
+          .class("text-[17px] font-semibold tracking-tight text-balance")
+          .attr("id", "subscribe-prompt-weekly-title")
+          .children("The best of shadcn, every Monday"),
+        h.p
+          .class("text-muted-foreground text-sm text-pretty")
+          .attr("id", "subscribe-prompt-weekly-description")
+          .children(
+            "News, tutorials and tools from the ecosystem. See the ",
+            h.a
+              .class("font-medium underline underline-offset-4")
+              .attrs({ href: withUtm(LINK.SHADCN_WEEKLY_LATEST_ISSUE), target: "_blank", rel: "noreferrer" })
+              .children("latest issue"),
+            "."
+          )
+      ),
+      h.form
+        .class("flex flex-col gap-2")
+        .on("submit", () => SubscribePromptMessage.SubmittedEmail(), { preventDefault: true })
+        .children(
+          h.input
+            .class("hidden")
+            .attrs({ type: "text", name: "website", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" })
+            .value(model.website)
+            .on("input", ({ value }) => SubscribePromptMessage.UpdatedWebsite({ value })),
+          Input(h, {
+            class: "h-9",
+            props: { value: model.email, disabled: model.status === "loading" },
+            onUpdate: ({ value }) => SubscribePromptMessage.UpdatedEmail({ value })
+          }).attrs({
+            id: EMAIL_FIELD_ID,
+            type: "email",
+            name: "email",
+            required: "",
+            maxlength: "254",
+            autocomplete: "email",
+            inputmode: "email",
+            placeholder: "you@example.com",
+            "aria-label": "Email address for Shadcn Weekly",
+            "aria-invalid": model.status === "error" ? "true" : undefined
+          }),
+          h.button
+            .class(buttonVariants(), weeklyCta, "w-full")
+            .attrs({ type: "submit", disabled: model.status === "loading" ? "" : undefined })
+            .children(
+              ...(model.status === "loading"
+                ? [Icon(h, Loader2Icon, { class: "animate-spin" }), "Subscribing"]
+                : ["Subscribe"])
+            ),
+          // The central API's message (already subscribed, rate limited) takes the helper's place.
+          model.status === "error" && model.message !== ""
+            ? h.p.class("text-destructive -mt-1 text-center text-xs").attr("role", "alert").children(model.message)
+            : h.p.class("text-muted-foreground -mt-1 text-center text-xs").children("Free, no spam, unsubscribe anytime.")
+        )
+    ]
+
+    // The confirmation takes over the view, centred in the space the form used.
+    const success = h.div.class("flex flex-1 flex-col items-center justify-center gap-4 text-center").children(
+      h.span
+        .class("grid size-10 place-items-center rounded-full bg-[#0082fb]/10 text-[#0082fb]")
+        .children(Icon(h, CheckIcon, { class: "size-5 [stroke-width:2.5]" })),
+      h.el("output").attrs({ class: "flex flex-col gap-1" }).children(
+        h.h2
+          .class("text-[17px] font-semibold tracking-tight text-balance")
+          .attr("id", "subscribe-prompt-weekly-title")
+          .children("Thanks for subscribing!"),
+        h.span
+          .class("text-muted-foreground text-sm text-balance")
+          .attr("id", "subscribe-prompt-weekly-description")
+          .children(
+            "We've sent you an email to ",
+            h.strong.class("text-foreground font-medium").children("confirm your address"),
+            ". If you don't see it, check your spam."
+          )
+      ),
+      h.a
+        .class(buttonVariants({ variant: "outline" }), "w-full")
+        .attrs({ href: withUtm(LINK.SHADCN_WEEKLY_LATEST_ISSUE), target: "_blank", rel: "noreferrer" })
+        .children("Read the latest issue")
+    )
+
+    const weekly = h.div
+      .class(viewClass(!onMain, model.viewMode))
+      .attrs({ inert: onMain ? "" : undefined })
+      .children(
+        h.div.class("flex h-6 items-center justify-center gap-2").children(
+          ShadcnWeeklyIcon(h, { id: "subscribe-prompt-header", class: "size-5 shrink-0" }),
+          h.span.class("text-sm font-semibold tracking-tight").children("Shadcn Weekly")
+        ),
+        ...(model.status === "success" ? [success] : signup)
+      )
+
+    return h.div
       .class("contents")
       .onMount(
         WatchPrompt().pipe(
-          Mount.map((event) =>
-            event === "Delay"
-              ? SubscribePromptMessage.ReachedPromptDelay()
-              : event === "Escape"
-                ? SubscribePromptMessage.PressedEscape()
-                : SubscribePromptMessage.DismissedElsewhere()
-          )
+          Mount.map((event) => {
+            if (event === "Delay") return SubscribePromptMessage.ReachedPromptDelay()
+            if (event === "Escape") return SubscribePromptMessage.PressedEscape()
+            return SubscribePromptMessage.DismissedElsewhere()
+          })
         )
       )
       .children(
@@ -157,110 +368,27 @@ export const SubscribePrompt = Html.component({
           ? h.el("dialog")
               .attrs({
                 class:
-                  "bg-popover text-popover-foreground fixed right-4 bottom-4 left-auto z-50 m-0 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col gap-3 overflow-y-auto rounded-2xl border p-4 shadow-xl animate-in fade-in-0 slide-in-from-bottom-6 duration-300 motion-reduce:slide-in-from-bottom-0 sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:w-[22rem] print:hidden",
+                  "bg-popover text-popover-foreground fixed right-4 bottom-4 left-auto z-50 m-0 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto rounded-2xl border p-0 shadow-xl animate-in fade-in-0 slide-in-from-bottom-6 duration-[350ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:slide-in-from-bottom-0 sm:right-6 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:w-[22rem] print:hidden",
                 open: "",
-                "aria-labelledby": "subscribe-prompt-title",
-                "aria-describedby": "subscribe-prompt-description"
+                "aria-labelledby": `subscribe-prompt-${model.view}-title`,
+                "aria-describedby": `subscribe-prompt-${model.view}-description`
               })
               .children(
-                h.div.class("flex items-center justify-between gap-3").children(
-                  h.div.class("flex items-center gap-2").children(
-                    ShadcnWeeklyIcon(h, { id: "subscribe-prompt", class: "size-9 shrink-0" }),
-                    h.span.class("text-lg font-semibold tracking-tight").children("Shadcn Weekly")
-                  ),
-                  h.button
-                    .class(
-                      "text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:ring-ring -mt-1 -mr-1 grid size-8 shrink-0 place-items-center rounded-full transition-colors outline-none focus-visible:ring-2"
-                    )
-                    .attrs({ type: "button", "aria-label": "Dismiss" })
-                    .on("click", SubscribePromptMessage.ClickedDismiss())
-                    .children(Icon(h, XIcon, { class: "size-4" }))
-                ),
-                h.div.class("flex flex-col gap-1").children(
-                  h.h2
-                    .class("text-[15px] font-semibold tracking-tight text-balance")
-                    .attr("id", "subscribe-prompt-title")
-                    .children("The best of shadcn, every Monday"),
-                  h.p
-                    .class("text-muted-foreground text-sm text-pretty")
-                    .attr("id", "subscribe-prompt-description")
-                    .children("News, tutorials, projects, and tools from the ecosystem. Free, every Monday, no spam.")
-                ),
-                h.a
-                  .class("text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1 text-xs font-medium transition-colors")
-                  .attrs({ href: withUtm(LINK.SHADCN_WEEKLY_LATEST_ISSUE), target: "_blank", rel: "noreferrer" })
-                  .children("Read the latest issue", Icon(h, ArrowUpRightIcon, { class: "size-3" })),
-                model.status === "success"
-                  ? h.el("output").attrs({ class: "bg-muted/60 flex flex-col gap-1 rounded-lg p-3" }).children(
-                      h.p.class("flex items-center gap-1.5 text-sm font-medium").children(
-                        Icon(h, CheckIcon, { class: "text-primary size-4" }),
-                        "Check your inbox"
-                      ),
-                      h.p.class("text-muted-foreground text-sm").children(model.message)
-                    )
-                  : h.form
-                      .class("flex flex-col gap-2")
-                      .on("submit", () => SubscribePromptMessage.SubmittedEmail(), { preventDefault: true })
-                      .children(
-                        h.input
-                          .class("hidden")
-                          .attrs({ type: "text", name: "website", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" })
-                          .value(model.website)
-                          .on("input", ({ value }) => SubscribePromptMessage.UpdatedWebsite({ value })),
-                        h.div
-                          .class(
-                            "border-input bg-background focus-within:border-ring focus-within:ring-ring/50 flex items-center gap-1 rounded-lg border p-1 transition-[color,box-shadow] focus-within:ring-[3px]"
-                          )
-                          .children(
-                            Input(h, {
-                              class: "h-8 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent",
-                              props: { value: model.email, disabled: model.status === "loading" },
-                              onUpdate: ({ value }) => SubscribePromptMessage.UpdatedEmail({ value })
-                            }).attrs({
-                              type: "email",
-                              name: "email",
-                              required: "",
-                              maxlength: "254",
-                              autocomplete: "email",
-                              inputmode: "email",
-                              placeholder: "you@example.com",
-                              "aria-label": "Email address",
-                              "aria-invalid": model.status === "error" ? "true" : undefined
-                            }),
-                            h.button
-                              .class(buttonVariants({ size: "sm" }), "shrink-0")
-                              .attrs({ type: "submit", disabled: model.status === "loading" ? "" : undefined })
-                              .children(
-                                ...(model.status === "loading"
-                                  ? [Icon(h, Loader2Icon, { class: "animate-spin" }), "Joining"]
-                                  : ["Subscribe"])
-                              )
-                          ),
-                        model.status === "error" && model.message !== ""
-                          ? h.p.class("text-destructive text-xs").attr("role", "alert").children(model.message)
-                          : null
-                      ),
-                h.div.class("flex gap-2").children(
-                  h.a
-                    .class(outlineSm, "flex-1 justify-center")
-                    .attrs({
-                      href: withUtm(LINK.X_SHADCN_LABS),
-                      target: "_blank",
-                      rel: "noreferrer",
-                      "aria-label": "Follow Shadcn Labs on X"
-                    })
-                    .children(XBrandIcon(h, { class: "size-3.5" }), "Follow"),
-                  h.a
-                    .class(outlineSm, "flex-1 justify-center")
-                    .attrs({
-                      href: withUtm(LINK.GITHUB),
-                      target: "_blank",
-                      rel: "noreferrer",
-                      "aria-label": "Star shadcn-effect on GitHub"
-                    })
-                    .children(GithubIcon(h, { class: "size-3.5" }), "Star")
-                )
+                onMain
+                  ? null
+                  : h.button
+                      .class(cornerButton, "left-3")
+                      .attrs({ type: "button", "aria-label": "Back" })
+                      .on("click", SubscribePromptMessage.ClickedBack())
+                      .children(Icon(h, ArrowLeftIcon, { class: "size-4" })),
+                h.button
+                  .class(cornerButton, "right-3")
+                  .attrs({ type: "button", "aria-label": "Dismiss" })
+                  .on("click", SubscribePromptMessage.ClickedDismiss())
+                  .children(Icon(h, XIcon, { class: "size-4" })),
+                h.div.class("relative grid overflow-hidden").children(main, weekly)
               )
           : null
       )
+  }
 })
