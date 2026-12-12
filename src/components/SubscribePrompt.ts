@@ -24,7 +24,7 @@ const SUCCESS_TITLE_ID = "subscribe-prompt-weekly-title"
 const wasRecentlyDismissed = () => {
   try {
     const at = Number(localStorage.getItem(DISMISSED_KEY))
-    return at > 0 && Date.now() - at < DISMISS_MS
+    return at > 0 && at <= Date.now() && Date.now() - at < DISMISS_MS
   } catch {
     return false
   }
