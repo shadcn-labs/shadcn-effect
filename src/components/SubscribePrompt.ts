@@ -14,6 +14,12 @@ const DISMISSED_KEY = "shadcn-effect:subscribe-prompt-dismissed"
 const SOURCE = "shadcn-effect"
 const EMAIL_FIELD_ID = "subscribe-prompt-email"
 const WEEKLY_CARD_ID = "subscribe-prompt-weekly-card"
+/*
+ * The confirmation replaces the form (and its focused Subscribe button), so it
+ * takes focus itself: screen readers announce it and the next Tab reaches
+ * "Read the latest issue".
+ */
+const SUCCESS_TITLE_ID = "subscribe-prompt-weekly-title"
 
 const wasRecentlyDismissed = () => {
   try {
@@ -180,7 +186,9 @@ export const SubscribePrompt = Html.component({
     ClickedDismiss: ($) => $.evolve({ open: false }).run(RememberDismissal.make().pipe(Command.asNoop)),
     ClickedWeekly: ($) =>
       $.evolve({ view: "weekly", viewMode: "forward" }).run(
-        FocusElement.make({ id: EMAIL_FIELD_ID }).pipe(Command.asNoop)
+        FocusElement.make({ id: $.model.status === "success" ? SUCCESS_TITLE_ID : EMAIL_FIELD_ID }).pipe(
+          Command.asNoop
+        )
       ),
     ClickedBack: ($) =>
       $.evolve({
@@ -198,7 +206,10 @@ export const SubscribePrompt = Html.component({
     },
     CompletedSubscribe: ($, { ok, message }) =>
       ok
-        ? $.evolve({ status: "success", message, email: "" }).run(RememberDismissal.make().pipe(Command.asNoop))
+        ? $.evolve({ status: "success", message, email: "" }).run(
+            RememberDismissal.make().pipe(Command.asNoop),
+            FocusElement.make({ id: SUCCESS_TITLE_ID }).pipe(Command.asNoop)
+          )
         : $.evolve({ status: "error", message })
   },
   view: (h, model) => {
@@ -323,8 +334,8 @@ export const SubscribePrompt = Html.component({
         .children(Icon(h, CheckIcon, { class: "size-5 [stroke-width:2.5]" })),
       h.el("output").attrs({ class: "flex flex-col gap-1" }).children(
         h.h2
-          .class("text-[17px] font-semibold tracking-tight text-balance")
-          .attr("id", "subscribe-prompt-weekly-title")
+          .class("text-[17px] font-semibold tracking-tight text-balance outline-none")
+          .attrs({ id: SUCCESS_TITLE_ID, tabindex: "-1" })
           .children("Thanks for subscribing!"),
         h.span
           .class("text-muted-foreground text-sm text-balance")
