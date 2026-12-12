@@ -49,7 +49,7 @@ type Watched = "Delay" | "Escape" | "Elsewhere"
  * After the delay, opens the prompt unless it was dismissed in the last week.
  * Also reports Escape, and a dismissal in another tab.
  */
-const WatchPrompt = Mount.makeStream("WatchSubscribePrompt", {}, (_node: HTMLElement) =>
+const WatchPrompt = Mount.makeStream("WatchSubscribePrompt", {}, (node: HTMLElement) =>
   Stream.callback<Watched>((queue) =>
     Effect.acquireRelease(
       Effect.sync(() => {
@@ -60,7 +60,11 @@ const WatchPrompt = Mount.makeStream("WatchSubscribePrompt", {}, (_node: HTMLEle
               if (!wasRecentlyDismissed()) Queue.offerUnsafe(queue, "Delay")
             }, PROMPT_DELAY_MS)
         const onKeyDown = (event: KeyboardEvent) => {
-          if (event.key === "Escape") Queue.offerUnsafe(queue, "Escape")
+          if (event.key !== "Escape" || event.defaultPrevented) return
+          // an Escape meant for a search box or a menu elsewhere leaves the prompt alone
+          const active = document.activeElement
+          if (active && active !== document.body && !node.contains(active)) return
+          Queue.offerUnsafe(queue, "Escape")
         }
         const onStorage = (event: StorageEvent) => {
           if (event.key === DISMISSED_KEY && wasRecentlyDismissed()) Queue.offerUnsafe(queue, "Elsewhere")
@@ -175,6 +179,8 @@ export const SubscribePrompt = Html.component({
     PressedEscape: ($) => {
       if (!$.model.open) return $.model
       if ($.model.view === "weekly") {
+        // stay on the signup while it is sending, so its confirmation is seen
+        if ($.model.status === "loading") return $.model
         return $.evolve({
           view: "main",
           viewMode: "back",
@@ -191,11 +197,13 @@ export const SubscribePrompt = Html.component({
         )
       ),
     ClickedBack: ($) =>
-      $.evolve({
-        view: "main",
-        viewMode: "back",
-        ...($.model.status === "error" ? { status: "idle" as const, message: "" } : {})
-      }).run(FocusElement.make({ id: WEEKLY_CARD_ID }).pipe(Command.asNoop)),
+      $.model.status === "loading"
+        ? $.model
+        : $.evolve({
+            view: "main",
+            viewMode: "back",
+            ...($.model.status === "error" ? { status: "idle" as const, message: "" } : {})
+          }).run(FocusElement.make({ id: WEEKLY_CARD_ID }).pipe(Command.asNoop)),
     UpdatedEmail: ($, { value }) =>
       $.model.status === "error" ? $.evolve({ email: value, status: "idle", message: "" }) : $.evolve({ email: value }),
     UpdatedWebsite: ($, { value }) => $.evolve({ website: value }),
@@ -388,8 +396,12 @@ export const SubscribePrompt = Html.component({
                 onMain
                   ? null
                   : h.button
-                      .class(cornerButton, "left-3")
-                      .attrs({ type: "button", "aria-label": "Back" })
+                      .class(cornerButton, "left-3 disabled:opacity-50")
+                      .attrs({
+                        type: "button",
+                        "aria-label": "Back",
+                        disabled: model.status === "loading" ? "" : undefined
+                      })
                       .on("click", SubscribePromptMessage.ClickedBack())
                       .children(Icon(h, ArrowLeftIcon, { class: "size-4" })),
                 h.button
