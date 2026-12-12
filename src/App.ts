@@ -1,6 +1,7 @@
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { SiteFooter, SiteHeader } from "#site/components/SiteHeader"
+import { SubscribePrompt } from "#site/components/SubscribePrompt"
 import { ComponentPage } from "#site/pages/docs/components/ComponentPage"
 import { ComponentsPage } from "#site/pages/docs/components/ComponentsPage"
 import { DocPage } from "#site/pages/docs/DocPage"
@@ -36,6 +37,8 @@ export const App = Html.component({
           h.p.class("text-muted-foreground").children("This page could not be found.")
         )
     })
-    return h.div.class("bg-background relative flex min-h-svh flex-col").children(SiteHeader(h, route), page, SiteFooter(h))
+    return h.div
+      .class("bg-background relative flex min-h-svh flex-col")
+      .children(SiteHeader(h, route), page, SiteFooter(h), SubscribePrompt(h, {}))
   }
 })
