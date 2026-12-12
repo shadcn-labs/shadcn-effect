@@ -127,7 +127,7 @@ const cornerButton =
  * Both views share one grid cell, so the card is always as tall as the taller
  * view and never resizes; the hidden one is invisible and inert. A view that
  * becomes active slides in from the direction of travel with a strong ease-out
- * (reduced motion only fades); Escape swaps instantly.
+ * (reduced motion only fades); the first open shows the main view as is.
  */
 const viewEnter = {
   forward:
@@ -177,7 +177,7 @@ export const SubscribePrompt = Html.component({
       if ($.model.view === "weekly") {
         return $.evolve({
           view: "main",
-          viewMode: "instant",
+          viewMode: "back",
           ...($.model.status === "error" ? { status: "idle" as const, message: "" } : {})
         }).run(FocusElement.make({ id: WEEKLY_CARD_ID }).pipe(Command.asNoop))
       }
