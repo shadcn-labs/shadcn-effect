@@ -430,7 +430,7 @@ export const TeamSwitcher = Html.component({
               ),
               DropdownMenuContent(h, menu, { class: "w-fit min-w-56" }).children(
                 DropdownMenuGroup(h, menu, { group: "teams" }).children(
-                  DropdownMenuLabel(h, menu, { class: "text-muted-foreground text-xs" }).children("Teams"),
+                  DropdownMenuLabel(h, menu, { group: "teams", class: "text-muted-foreground text-xs" }).children("Teams"),
                   teams.map((team, index) =>
                     DropdownMenuItem(h, menu, { value: team.name, class: "gap-2 p-2" }).key(team.name).children(
                       h.div.class("flex size-6 items-center justify-center rounded-md border").children(
