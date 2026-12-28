@@ -631,10 +631,12 @@ export const NavUser = Html.component({
                 ),
                 DropdownMenuSeparator(h, menu),
                 DropdownMenuGroup(h, menu, { group: "pro" }).children(
+                  DropdownMenuLabel(h, menu, { group: "pro", class: "sr-only" }).children("Upgrade"),
                   DropdownMenuItem(h, menu, { value: "upgrade" }).children(Icon(h, SparklesIcon), "Upgrade to Pro")
                 ),
                 DropdownMenuSeparator(h, menu),
                 DropdownMenuGroup(h, menu, { group: "account" }).children(
+                  DropdownMenuLabel(h, menu, { group: "account", class: "sr-only" }).children("Account"),
                   DropdownMenuItem(h, menu, { value: "account" }).children(Icon(h, BadgeCheckIcon), "Account"),
                   DropdownMenuItem(h, menu, { value: "billing" }).children(Icon(h, CreditCardIcon), "Billing"),
                   DropdownMenuItem(h, menu, { value: "notifications" }).children(Icon(h, BellIcon), "Notifications")
