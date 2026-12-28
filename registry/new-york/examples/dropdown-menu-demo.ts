@@ -72,8 +72,8 @@ export const DropdownMenuDemo = Html.component({
         h.div(
           Button(h, { variant: "outline", element: DropdownMenuTrigger(h, menu) }).children("Open"),
           DropdownMenuContent(h, menu, { class: "w-56" }).children(
-            DropdownMenuLabel(h, menu).children("My Account"),
             DropdownMenuGroup(h, menu, { group: "account" }).children(
+              DropdownMenuLabel(h, menu, { group: "account" }).children("My Account"),
               DropdownMenuItem(h, menu, { value: "profile" }).children(
                 "Profile",
                 DropdownMenuShortcut(h).children("⇧⌘P")
@@ -93,6 +93,7 @@ export const DropdownMenuDemo = Html.component({
             ),
             DropdownMenuSeparator(h, menu),
             DropdownMenuGroup(h, menu, { group: "team" }).children(
+              DropdownMenuLabel(h, menu, { group: "team", class: "sr-only" }).children("Team"),
               DropdownMenuItem(h, menu, { value: "team" }).children("Team"),
               DropdownMenuSub(h, {
                 props: { open: model.invite, items: inviteItems, parentItem: "invite" },
