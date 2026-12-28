@@ -1,8 +1,11 @@
+import { inject } from "@vercel/analytics"
 import { HtmlHydrate } from "effect/ui/html"
 import { Effect, Layer, Option } from "effect"
 import { App } from "#site/App"
 import { renderable } from "#site/registry"
 import { AppRoute } from "#site/routes"
+
+inject()
 
 const root = document.getElementById("root")!
 const state = JSON.parse(document.getElementById("state")!.textContent!)
