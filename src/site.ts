@@ -22,6 +22,7 @@ export const LINK = {
   PORTFOLIO: "https://aniketpawar.com",
   SHADCN_LABS: "https://shadcn-labs.com",
   X_SHADCN_LABS: "https://x.com/shadcnlabs",
+  SHADCN_WEEKLY_LATEST_ISSUE: "https://www.shadcnweekly.com/issue/latest",
   SPONSOR: `https://github.com/sponsors/${GITHUB.user}`
 } as const
 
